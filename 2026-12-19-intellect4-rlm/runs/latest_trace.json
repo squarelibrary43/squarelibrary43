@@ -1,0 +1,2526 @@
+{
+  "summary": {
+    "title": "Mini-RLM recreation of the INTELLECT-4 Recursive Language Model runtime",
+    "generated_at": "2026-12-19T19:40:41+08:00",
+    "python": "3.13.5",
+    "corpus_chars": 120014,
+    "documents": 48,
+    "questions": 6,
+    "budget_chars": 8000,
+    "docs_per_chunk": 2,
+    "planner": "LocalRulePlanner",
+    "baseline_accuracy": 0.3333,
+    "rlm_accuracy": 1.0,
+    "baseline_correct": "2/6",
+    "rlm_correct": "6/6",
+    "rlm_repl_steps": 27,
+    "rlm_subagent_calls": 24,
+    "rlm_compactions": 1,
+    "rlm_peak_working_context_chars": 8242,
+    "rlm_final_working_context_chars": 5717,
+    "baseline_runtime_ms": 0.774,
+    "rlm_runtime_ms": 60.11,
+    "total_runtime_ms": 76.372,
+    "free": true,
+    "api_key_required": false
+  },
+  "baseline": {
+    "method": "Direct Prompt Truncation",
+    "budget_chars": 8000,
+    "visible_chars": 8000,
+    "corpus_chars": 120014,
+    "visible_fraction": 0.0667,
+    "findings": [
+      {
+        "kind": "latency_spike",
+        "value": "1840",
+        "groups": [
+          "INC-2026-0142",
+          "1840"
+        ],
+        "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+        "chunk_id": 0,
+        "doc_range": "truncated prompt"
+      },
+      {
+        "kind": "ttft",
+        "value": "92",
+        "groups": [
+          "Helios-3",
+          "92"
+        ],
+        "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+        "chunk_id": 0,
+        "doc_range": "truncated prompt"
+      }
+    ],
+    "runtime_ms": 0.774,
+    "answers": [
+      {
+        "id": "q1",
+        "location": "beginning",
+        "doc_index": 2,
+        "char_start": 2676,
+        "question": "During incident INC-2026-0142, to how many milliseconds did the p99 latency on the Atlas inference gateway spike?",
+        "expected": "1840",
+        "answer": "1840",
+        "correct": true,
+        "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+        "source_chunk": 0
+      },
+      {
+        "id": "q2",
+        "location": "beginning",
+        "doc_index": 3,
+        "char_start": 5389,
+        "question": "In the Helios-3 release, to how many milliseconds was the median time-to-first-token cut?",
+        "expected": "92",
+        "answer": "92",
+        "correct": true,
+        "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+        "source_chunk": 0
+      },
+      {
+        "id": "q3",
+        "location": "middle",
+        "doc_index": 23,
+        "char_start": 55221,
+        "question": "After the quantized KV-cache migration, by what percent did serving cost fall?",
+        "expected": "37.5",
+        "answer": null,
+        "correct": false,
+        "evidence": null,
+        "source_chunk": null
+      },
+      {
+        "id": "q4",
+        "location": "middle",
+        "doc_index": 25,
+        "char_start": 60234,
+        "question": "Which incident ID identifies the regional outage that lasted 46 minutes in region eu-west?",
+        "expected": "INC-2026-0811",
+        "answer": null,
+        "correct": false,
+        "evidence": null,
+        "source_chunk": null
+      },
+      {
+        "id": "q5",
+        "location": "end",
+        "doc_index": 46,
+        "char_start": 112430,
+        "question": "Which model reached the 1M-token context milestone on 2026-11-28?",
+        "expected": "Nimbus-7",
+        "answer": null,
+        "correct": false,
+        "evidence": null,
+        "source_chunk": null
+      },
+      {
+        "id": "q6",
+        "location": "end",
+        "doc_index": 48,
+        "char_start": 117502,
+        "question": "In the final audit, what percent of dropped requests did checkpoint Aurora-12 recover?",
+        "expected": "99.2",
+        "answer": null,
+        "correct": false,
+        "evidence": null,
+        "source_chunk": null
+      }
+    ],
+    "stats": {
+      "correct": 2,
+      "total": 6,
+      "accuracy": 0.3333,
+      "by_location": {
+        "beginning": "2/2",
+        "middle": "0/2",
+        "end": "0/2"
+      }
+    }
+  },
+  "rlm": {
+    "planner": "LocalRulePlanner",
+    "planner_notes": [],
+    "budget_chars": 8000,
+    "corpus_chars": 120014,
+    "repl_steps": 27,
+    "subagent_calls": 24,
+    "compactions": 1,
+    "peak_working_context_chars": 8242,
+    "final_working_context_chars": 5717,
+    "findings": [
+      {
+        "kind": "latency_spike",
+        "value": "1840",
+        "groups": [
+          "INC-2026-0142",
+          "1840"
+        ],
+        "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+        "chunk_id": 0,
+        "doc_range": "DOC 01-DOC 02"
+      },
+      {
+        "kind": "ttft",
+        "value": "92",
+        "groups": [
+          "Helios-3",
+          "92"
+        ],
+        "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+        "chunk_id": 1,
+        "doc_range": "DOC 03-DOC 04"
+      },
+      {
+        "kind": "cost_reduction",
+        "value": "37.5",
+        "groups": [
+          "37.5"
+        ],
+        "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+        "chunk_id": 11,
+        "doc_range": "DOC 23-DOC 24"
+      },
+      {
+        "kind": "outage_id",
+        "value": "INC-2026-0811",
+        "groups": [
+          "INC-2026-0811",
+          "46",
+          "eu-west"
+        ],
+        "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+        "chunk_id": 12,
+        "doc_range": "DOC 25-DOC 26"
+      },
+      {
+        "kind": "context_milestone",
+        "value": "Nimbus-7",
+        "groups": [
+          "Nimbus-7"
+        ],
+        "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+        "chunk_id": 22,
+        "doc_range": "DOC 45-DOC 46"
+      },
+      {
+        "kind": "recovery",
+        "value": "99.2",
+        "groups": [
+          "Aurora-12",
+          "99.2"
+        ],
+        "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+        "chunk_id": 23,
+        "doc_range": "DOC 47-DOC 48"
+      }
+    ],
+    "answers": [
+      {
+        "id": "q1",
+        "question": "During incident INC-2026-0142, to how many milliseconds did the p99 latency on the Atlas inference gateway spike?",
+        "answer": "1840",
+        "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+        "source_chunk": 0,
+        "match_score": 0.778
+      },
+      {
+        "id": "q2",
+        "question": "In the Helios-3 release, to how many milliseconds was the median time-to-first-token cut?",
+        "answer": "92",
+        "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+        "source_chunk": 1,
+        "match_score": 0.833
+      },
+      {
+        "id": "q3",
+        "question": "After the quantized KV-cache migration, by what percent did serving cost fall?",
+        "answer": "37.5",
+        "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+        "source_chunk": 11,
+        "match_score": 0.875
+      },
+      {
+        "id": "q4",
+        "question": "Which incident ID identifies the regional outage that lasted 46 minutes in region eu-west?",
+        "answer": "INC-2026-0811",
+        "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+        "source_chunk": 12,
+        "match_score": 0.636
+      },
+      {
+        "id": "q5",
+        "question": "Which model reached the 1M-token context milestone on 2026-11-28?",
+        "answer": "Nimbus-7",
+        "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+        "source_chunk": 22,
+        "match_score": 1.0
+      },
+      {
+        "id": "q6",
+        "question": "In the final audit, what percent of dropped requests did checkpoint Aurora-12 recover?",
+        "answer": "99.2",
+        "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+        "source_chunk": 23,
+        "match_score": 0.875
+      }
+    ],
+    "runtime_ms": 60.11,
+    "final_working_context": "You are a Recursive Language Model (RLM) controller. A very long corpus is stored in the persistent Python REPL variable CONTEXT; you never read it directly. You inspect, index and slice it by writing Python code, delegate isolated chunks to sub-agents, and finally answer the questions.\n\nQuestions:\nq1: During incident INC-2026-0142, to how many milliseconds did the p99 latency on the Atlas inference gateway spike?\nq2: In the Helios-3 release, to how many milliseconds was the median time-to-first-token cut?\nq3: After the quantized KV-cache migration, by what percent did serving cost fall?\nq4: Which incident ID identifies the regional outage that lasted 46 minutes in region eu-west?\nq5: Which model reached the 1M-token context milestone on 2026-11-28?\nq6: In the final audit, what percent of dropped requests did checkpoint Aurora-12 recover?\n\nTrajectory:\n[COMPACTED SUMMARY #1] 30 earlier trajectory entries (steps 1..30) were compacted.\nProgress: load_context=1, repl=17, subagent=14; sub-agent calls=14.\nKey facts preserved (4):\n- [latency_spike] Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms. (from DOC 01-DOC 02)\n- [ttft] Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions. (from DOC 03-DOC 04)\n- [cost_reduction] Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733). (from DOC 23-DOC 24)\n- [outage_id] Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west. (from DOC 25-DOC 26)\n[SUBAGENT 14] chunk 13 (DOC 27-DOC 28, 4987 chars) -> no key facts\n[REPL step 17] 切片 chunk 14 (DOC 29-DOC 30)\n>>> code:\nc = CHUNKS[14]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 14 DOC 29-DOC 30: 4961 chars, 0 audit markers\n[SUBAGENT 15] chunk 14 (DOC 29-DOC 30, 4961 chars) -> no key facts\n[REPL step 18] 切片 chunk 15 (DOC 31-DOC 32)\n>>> code:\nc = CHUNKS[15]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 15 DOC 31-DOC 32: 4926 chars, 0 audit markers\n[SUBAGENT 16] chunk 15 (DOC 31-DOC 32, 4926 chars) -> no key facts\n[REPL step 19] 切片 chunk 16 (DOC 33-DOC 34)\n>>> code:\nc = CHUNKS[16]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 16 DOC 33-DOC 34: 4968 chars, 0 audit markers\n[SUBAGENT 17] chunk 16 (DOC 33-DOC 34, 4968 chars) -> no key facts\n[REPL step 20] 切片 chunk 17 (DOC 35-DOC 36)\n>>> code:\nc = CHUNKS[17]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 17 DOC 35-DOC 36: 5049 chars, 0 audit markers\n[SUBAGENT 18] chunk 17 (DOC 35-DOC 36, 5049 chars) -> no key facts\n[REPL step 21] 切片 chunk 18 (DOC 37-DOC 38)\n>>> code:\nc = CHUNKS[18]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 18 DOC 37-DOC 38: 4930 chars, 0 audit markers\n[SUBAGENT 19] chunk 18 (DOC 37-DOC 38, 4930 chars) -> no key facts\n[REPL step 22] 切片 chunk 19 (DOC 39-DOC 40)\n>>> code:\nc = CHUNKS[19]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 19 DOC 39-DOC 40: 4929 chars, 0 audit markers\n[SUBAGENT 20] chunk 19 (DOC 39-DOC 40, 4929 chars) -> no key facts\n[REPL step 23] 切片 chunk 20 (DOC 41-DOC 42)\n>>> code:\nc = CHUNKS[20]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 20 DOC 41-DOC 42: 4966 chars, 0 audit markers\n[SUBAGENT 21] chunk 20 (DOC 41-DOC 42, 4966 chars) -> no key facts\n[REPL step 24] 切片 chunk 21 (DOC 43-DOC 44)\n>>> code:\nc = CHUNKS[21]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 21 DOC 43-DOC 44: 4902 chars, 0 audit markers\n[SUBAGENT 22] chunk 21 (DOC 43-DOC 44, 4902 chars) -> no key facts\n[REPL step 25] 切片 chunk 22 (DOC 45-DOC 46)\n>>> code:\nc = CHUNKS[22]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 22 DOC 45-DOC 46: 5060 chars, 1 audit markers\n[SUBAGENT 23] chunk 22 (DOC 45-DOC 46, 5060 chars) -> context_milestone=Nimbus-7\n[REPL step 26] 切片 chunk 23 (DOC 47-DOC 48)\n>>> code:\nc = CHUNKS[23]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n<<< output:\nchunk 23 DOC 47-DOC 48: 5098 chars, 1 audit markers\n[SUBAGENT 24] chunk 23 (DOC 47-DOC 48, 5098 chars) -> recovery=99.2\n[REPL step 27] 确认所有分片都已处理\n>>> code:\nprint('chunks processed:', len(CHUNKS))\nprint('total chars covered:', sum(c['end'] - c['start'] for c in CHUNKS))\n<<< output:\nchunks processed: 24\ntotal chars covered: 120014\n[SYNTHESIS]\nq1: 1840\nq2: 92\nq3: 37.5\nq4: INC-2026-0811\nq5: Nimbus-7\nq6: 99.2",
+    "working_context_curve": [
+      {
+        "after_step": 1,
+        "chars": 955,
+        "event": "append"
+      },
+      {
+        "after_step": 2,
+        "chars": 1430,
+        "event": "append"
+      },
+      {
+        "after_step": 3,
+        "chars": 2706,
+        "event": "append"
+      },
+      {
+        "after_step": 4,
+        "chars": 3011,
+        "event": "append"
+      },
+      {
+        "after_step": 5,
+        "chars": 3082,
+        "event": "append"
+      },
+      {
+        "after_step": 6,
+        "chars": 3387,
+        "event": "append"
+      },
+      {
+        "after_step": 7,
+        "chars": 3447,
+        "event": "append"
+      },
+      {
+        "after_step": 8,
+        "chars": 3752,
+        "event": "append"
+      },
+      {
+        "after_step": 9,
+        "chars": 3817,
+        "event": "append"
+      },
+      {
+        "after_step": 10,
+        "chars": 4122,
+        "event": "append"
+      },
+      {
+        "after_step": 11,
+        "chars": 4187,
+        "event": "append"
+      },
+      {
+        "after_step": 12,
+        "chars": 4492,
+        "event": "append"
+      },
+      {
+        "after_step": 13,
+        "chars": 4557,
+        "event": "append"
+      },
+      {
+        "after_step": 14,
+        "chars": 4862,
+        "event": "append"
+      },
+      {
+        "after_step": 15,
+        "chars": 4927,
+        "event": "append"
+      },
+      {
+        "after_step": 16,
+        "chars": 5232,
+        "event": "append"
+      },
+      {
+        "after_step": 17,
+        "chars": 5297,
+        "event": "append"
+      },
+      {
+        "after_step": 18,
+        "chars": 5603,
+        "event": "append"
+      },
+      {
+        "after_step": 19,
+        "chars": 5668,
+        "event": "append"
+      },
+      {
+        "after_step": 20,
+        "chars": 5974,
+        "event": "append"
+      },
+      {
+        "after_step": 21,
+        "chars": 6039,
+        "event": "append"
+      },
+      {
+        "after_step": 22,
+        "chars": 6345,
+        "event": "append"
+      },
+      {
+        "after_step": 23,
+        "chars": 6411,
+        "event": "append"
+      },
+      {
+        "after_step": 24,
+        "chars": 6720,
+        "event": "append"
+      },
+      {
+        "after_step": 25,
+        "chars": 6787,
+        "event": "append"
+      },
+      {
+        "after_step": 26,
+        "chars": 7096,
+        "event": "append"
+      },
+      {
+        "after_step": 27,
+        "chars": 7170,
+        "event": "append"
+      },
+      {
+        "after_step": 28,
+        "chars": 7479,
+        "event": "append"
+      },
+      {
+        "after_step": 29,
+        "chars": 7557,
+        "event": "append"
+      },
+      {
+        "after_step": 30,
+        "chars": 7866,
+        "event": "append"
+      },
+      {
+        "after_step": 31,
+        "chars": 7933,
+        "event": "append"
+      },
+      {
+        "after_step": 32,
+        "chars": 8242,
+        "event": "append"
+      },
+      {
+        "after_step": 33,
+        "chars": 1963,
+        "event": "compaction"
+      },
+      {
+        "after_step": 34,
+        "chars": 2030,
+        "event": "append"
+      },
+      {
+        "after_step": 35,
+        "chars": 2339,
+        "event": "append"
+      },
+      {
+        "after_step": 36,
+        "chars": 2406,
+        "event": "append"
+      },
+      {
+        "after_step": 37,
+        "chars": 2715,
+        "event": "append"
+      },
+      {
+        "after_step": 38,
+        "chars": 2782,
+        "event": "append"
+      },
+      {
+        "after_step": 39,
+        "chars": 3091,
+        "event": "append"
+      },
+      {
+        "after_step": 40,
+        "chars": 3158,
+        "event": "append"
+      },
+      {
+        "after_step": 41,
+        "chars": 3467,
+        "event": "append"
+      },
+      {
+        "after_step": 42,
+        "chars": 3534,
+        "event": "append"
+      },
+      {
+        "after_step": 43,
+        "chars": 3843,
+        "event": "append"
+      },
+      {
+        "after_step": 44,
+        "chars": 3910,
+        "event": "append"
+      },
+      {
+        "after_step": 45,
+        "chars": 4219,
+        "event": "append"
+      },
+      {
+        "after_step": 46,
+        "chars": 4286,
+        "event": "append"
+      },
+      {
+        "after_step": 47,
+        "chars": 4595,
+        "event": "append"
+      },
+      {
+        "after_step": 48,
+        "chars": 4662,
+        "event": "append"
+      },
+      {
+        "after_step": 49,
+        "chars": 4971,
+        "event": "append"
+      },
+      {
+        "after_step": 50,
+        "chars": 5052,
+        "event": "append"
+      },
+      {
+        "after_step": 51,
+        "chars": 5361,
+        "event": "append"
+      },
+      {
+        "after_step": 52,
+        "chars": 5429,
+        "event": "append"
+      },
+      {
+        "after_step": 53,
+        "chars": 5640,
+        "event": "append"
+      },
+      {
+        "after_step": 54,
+        "chars": 5717,
+        "event": "append"
+      }
+    ],
+    "answers_graded": [
+      {
+        "id": "q1",
+        "location": "beginning",
+        "doc_index": 2,
+        "char_start": 2676,
+        "question": "During incident INC-2026-0142, to how many milliseconds did the p99 latency on the Atlas inference gateway spike?",
+        "expected": "1840",
+        "answer": "1840",
+        "correct": true,
+        "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+        "source_chunk": 0
+      },
+      {
+        "id": "q2",
+        "location": "beginning",
+        "doc_index": 3,
+        "char_start": 5389,
+        "question": "In the Helios-3 release, to how many milliseconds was the median time-to-first-token cut?",
+        "expected": "92",
+        "answer": "92",
+        "correct": true,
+        "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+        "source_chunk": 1
+      },
+      {
+        "id": "q3",
+        "location": "middle",
+        "doc_index": 23,
+        "char_start": 55221,
+        "question": "After the quantized KV-cache migration, by what percent did serving cost fall?",
+        "expected": "37.5",
+        "answer": "37.5",
+        "correct": true,
+        "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+        "source_chunk": 11
+      },
+      {
+        "id": "q4",
+        "location": "middle",
+        "doc_index": 25,
+        "char_start": 60234,
+        "question": "Which incident ID identifies the regional outage that lasted 46 minutes in region eu-west?",
+        "expected": "INC-2026-0811",
+        "answer": "INC-2026-0811",
+        "correct": true,
+        "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+        "source_chunk": 12
+      },
+      {
+        "id": "q5",
+        "location": "end",
+        "doc_index": 46,
+        "char_start": 112430,
+        "question": "Which model reached the 1M-token context milestone on 2026-11-28?",
+        "expected": "Nimbus-7",
+        "answer": "Nimbus-7",
+        "correct": true,
+        "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+        "source_chunk": 22
+      },
+      {
+        "id": "q6",
+        "location": "end",
+        "doc_index": 48,
+        "char_start": 117502,
+        "question": "In the final audit, what percent of dropped requests did checkpoint Aurora-12 recover?",
+        "expected": "99.2",
+        "answer": "99.2",
+        "correct": true,
+        "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+        "source_chunk": 23
+      }
+    ],
+    "stats": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0,
+      "by_location": {
+        "beginning": "2/2",
+        "middle": "2/2",
+        "end": "2/2"
+      }
+    }
+  },
+  "steps": [
+    {
+      "index": 1,
+      "kind": "load_context",
+      "title": "把完整语料载入 REPL 变量 CONTEXT",
+      "corpus_chars": 120014,
+      "note": "语料不进入工作上下文，只作为 Python 变量存在"
+    },
+    {
+      "index": 2,
+      "kind": "repl",
+      "title": "检查 CONTEXT：长度、文档数、标记数",
+      "repl_step": 1,
+      "code": "import re\ndoc_starts = [m.start() for m in re.finditer(r'^=== DOC (\\d+) \\|', CONTEXT, flags=re.M)]\nprint(f'CONTEXT chars={len(CONTEXT)}, documents={len(doc_starts)}')\nprint('first header:', CONTEXT.splitlines()[0])\nprint('audit markers:', CONTEXT.count('Audit marker:'))\n",
+      "stdout": "CONTEXT chars=120014, documents=48\nfirst header: === DOC 01 | 2026-01-08 | Infrastructure incident report | project Corvus-6 ===\naudit markers: 6\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.936,
+      "variables": [
+        "CONTEXT",
+        "doc_starts",
+        "re"
+      ],
+      "working_context_chars": 1430
+    },
+    {
+      "index": 3,
+      "kind": "repl",
+      "title": "按每片 2 份文档切分语料",
+      "repl_step": 2,
+      "code": "DOCS_PER_CHUNK = 2\nbounds = doc_starts + [len(CONTEXT)]\nCHUNKS = []\nfor i in range(0, len(doc_starts), DOCS_PER_CHUNK):\n    j = min(i + DOCS_PER_CHUNK, len(doc_starts))\n    CHUNKS.append({'chunk_id': len(CHUNKS), 'start': bounds[i], 'end': bounds[j],\n                   'doc_range': f'DOC {i + 1:02d}-DOC {j:02d}'})\nfor c in CHUNKS:\n    print(c['chunk_id'], c['doc_range'], c['start'], c['end'], c['end'] - c['start'])\n",
+      "stdout": "0 DOC 01-DOC 02 0 5317 5317\n1 DOC 03-DOC 04 5317 10668 5351\n2 DOC 05-DOC 06 10668 15833 5165\n3 DOC 07-DOC 08 15833 20775 4942\n4 DOC 09-DOC 10 20775 25621 4846\n5 DOC 11-DOC 12 25621 30592 4971\n6 DOC 13-DOC 14 30592 35496 4904\n7 DOC 15-DOC 16 35496 40396 4900\n8 DOC 17-DOC 18 40396 45311 4915\n9 DOC 19-DOC 20 45311 50217 4906\n10 DOC 21-DOC 22 50217 55147 4930\n11 DOC 23-DOC 24 55147 60154 5007\n12 DOC 25-DOC 26 60154 65238 5084\n13 DOC 27-DOC 28 65238 70225 4987\n14 DOC 29-DOC 30 70225 75186 4961\n15 DOC 31-DOC 32 75186 80112 4926\n16 DOC 33-DOC 34 80112 85080 4968\n17 DOC 35-DOC 36 85080 90129 5049\n18 DOC 37-DOC 38 90129 95059 4930\n19 DOC 39-DOC 40 95059 99988 4929\n20 DOC 41-DOC 42 99988 104954 4966\n21 DOC 43-DOC 44 104954 109856 4902\n22 DOC 45-DOC 46 109856 114916 5060\n23 DOC 47-DOC 48 114916 120014 5098\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.206,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 2706
+    },
+    {
+      "index": 4,
+      "kind": "repl",
+      "title": "切片 chunk 0 (DOC 01-DOC 02)",
+      "repl_step": 3,
+      "code": "c = CHUNKS[0]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 0 DOC 01-DOC 02: 5317 chars, 1 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.083,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 3011
+    },
+    {
+      "index": 5,
+      "kind": "subagent",
+      "title": "子代理 sub-00 处理分片 0 (DOC 01-DOC 02)",
+      "call_index": 1,
+      "chunk_id": 0,
+      "doc_range": "DOC 01-DOC 02",
+      "chunk_chars": 5317,
+      "findings": [
+        {
+          "kind": "latency_spike",
+          "value": "1840",
+          "groups": [
+            "INC-2026-0142",
+            "1840"
+          ],
+          "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+          "chunk_id": 0,
+          "doc_range": "DOC 01-DOC 02"
+        }
+      ],
+      "duration_ms": 0.038,
+      "working_context_chars": 3082
+    },
+    {
+      "index": 6,
+      "kind": "repl",
+      "title": "切片 chunk 1 (DOC 03-DOC 04)",
+      "repl_step": 4,
+      "code": "c = CHUNKS[1]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 1 DOC 03-DOC 04: 5351 chars, 1 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.092,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 3387
+    },
+    {
+      "index": 7,
+      "kind": "subagent",
+      "title": "子代理 sub-01 处理分片 1 (DOC 03-DOC 04)",
+      "call_index": 2,
+      "chunk_id": 1,
+      "doc_range": "DOC 03-DOC 04",
+      "chunk_chars": 5351,
+      "findings": [
+        {
+          "kind": "ttft",
+          "value": "92",
+          "groups": [
+            "Helios-3",
+            "92"
+          ],
+          "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+          "chunk_id": 1,
+          "doc_range": "DOC 03-DOC 04"
+        }
+      ],
+      "duration_ms": 0.025,
+      "working_context_chars": 3447
+    },
+    {
+      "index": 8,
+      "kind": "repl",
+      "title": "切片 chunk 2 (DOC 05-DOC 06)",
+      "repl_step": 5,
+      "code": "c = CHUNKS[2]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 2 DOC 05-DOC 06: 5165 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.086,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 3752
+    },
+    {
+      "index": 9,
+      "kind": "subagent",
+      "title": "子代理 sub-02 处理分片 2 (DOC 05-DOC 06)",
+      "call_index": 3,
+      "chunk_id": 2,
+      "doc_range": "DOC 05-DOC 06",
+      "chunk_chars": 5165,
+      "findings": [],
+      "duration_ms": 0.016,
+      "working_context_chars": 3817
+    },
+    {
+      "index": 10,
+      "kind": "repl",
+      "title": "切片 chunk 3 (DOC 07-DOC 08)",
+      "repl_step": 6,
+      "code": "c = CHUNKS[3]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 3 DOC 07-DOC 08: 4942 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.075,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 4122
+    },
+    {
+      "index": 11,
+      "kind": "subagent",
+      "title": "子代理 sub-03 处理分片 3 (DOC 07-DOC 08)",
+      "call_index": 4,
+      "chunk_id": 3,
+      "doc_range": "DOC 07-DOC 08",
+      "chunk_chars": 4942,
+      "findings": [],
+      "duration_ms": 0.014,
+      "working_context_chars": 4187
+    },
+    {
+      "index": 12,
+      "kind": "repl",
+      "title": "切片 chunk 4 (DOC 09-DOC 10)",
+      "repl_step": 7,
+      "code": "c = CHUNKS[4]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 4 DOC 09-DOC 10: 4846 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.071,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 4492
+    },
+    {
+      "index": 13,
+      "kind": "subagent",
+      "title": "子代理 sub-04 处理分片 4 (DOC 09-DOC 10)",
+      "call_index": 5,
+      "chunk_id": 4,
+      "doc_range": "DOC 09-DOC 10",
+      "chunk_chars": 4846,
+      "findings": [],
+      "duration_ms": 0.016,
+      "working_context_chars": 4557
+    },
+    {
+      "index": 14,
+      "kind": "repl",
+      "title": "切片 chunk 5 (DOC 11-DOC 12)",
+      "repl_step": 8,
+      "code": "c = CHUNKS[5]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 5 DOC 11-DOC 12: 4971 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.073,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 4862
+    },
+    {
+      "index": 15,
+      "kind": "subagent",
+      "title": "子代理 sub-05 处理分片 5 (DOC 11-DOC 12)",
+      "call_index": 6,
+      "chunk_id": 5,
+      "doc_range": "DOC 11-DOC 12",
+      "chunk_chars": 4971,
+      "findings": [],
+      "duration_ms": 0.023,
+      "working_context_chars": 4927
+    },
+    {
+      "index": 16,
+      "kind": "repl",
+      "title": "切片 chunk 6 (DOC 13-DOC 14)",
+      "repl_step": 9,
+      "code": "c = CHUNKS[6]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 6 DOC 13-DOC 14: 4904 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.07,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 5232
+    },
+    {
+      "index": 17,
+      "kind": "subagent",
+      "title": "子代理 sub-06 处理分片 6 (DOC 13-DOC 14)",
+      "call_index": 7,
+      "chunk_id": 6,
+      "doc_range": "DOC 13-DOC 14",
+      "chunk_chars": 4904,
+      "findings": [],
+      "duration_ms": 0.023,
+      "working_context_chars": 5297
+    },
+    {
+      "index": 18,
+      "kind": "repl",
+      "title": "切片 chunk 7 (DOC 15-DOC 16)",
+      "repl_step": 10,
+      "code": "c = CHUNKS[7]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 7 DOC 15-DOC 16: 4900 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.071,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 5603
+    },
+    {
+      "index": 19,
+      "kind": "subagent",
+      "title": "子代理 sub-07 处理分片 7 (DOC 15-DOC 16)",
+      "call_index": 8,
+      "chunk_id": 7,
+      "doc_range": "DOC 15-DOC 16",
+      "chunk_chars": 4900,
+      "findings": [],
+      "duration_ms": 0.018,
+      "working_context_chars": 5668
+    },
+    {
+      "index": 20,
+      "kind": "repl",
+      "title": "切片 chunk 8 (DOC 17-DOC 18)",
+      "repl_step": 11,
+      "code": "c = CHUNKS[8]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 8 DOC 17-DOC 18: 4915 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.066,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 5974
+    },
+    {
+      "index": 21,
+      "kind": "subagent",
+      "title": "子代理 sub-08 处理分片 8 (DOC 17-DOC 18)",
+      "call_index": 9,
+      "chunk_id": 8,
+      "doc_range": "DOC 17-DOC 18",
+      "chunk_chars": 4915,
+      "findings": [],
+      "duration_ms": 0.014,
+      "working_context_chars": 6039
+    },
+    {
+      "index": 22,
+      "kind": "repl",
+      "title": "切片 chunk 9 (DOC 19-DOC 20)",
+      "repl_step": 12,
+      "code": "c = CHUNKS[9]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 9 DOC 19-DOC 20: 4906 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.065,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 6345
+    },
+    {
+      "index": 23,
+      "kind": "subagent",
+      "title": "子代理 sub-09 处理分片 9 (DOC 19-DOC 20)",
+      "call_index": 10,
+      "chunk_id": 9,
+      "doc_range": "DOC 19-DOC 20",
+      "chunk_chars": 4906,
+      "findings": [],
+      "duration_ms": 0.014,
+      "working_context_chars": 6411
+    },
+    {
+      "index": 24,
+      "kind": "repl",
+      "title": "切片 chunk 10 (DOC 21-DOC 22)",
+      "repl_step": 13,
+      "code": "c = CHUNKS[10]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 10 DOC 21-DOC 22: 4930 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.073,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 6720
+    },
+    {
+      "index": 25,
+      "kind": "subagent",
+      "title": "子代理 sub-10 处理分片 10 (DOC 21-DOC 22)",
+      "call_index": 11,
+      "chunk_id": 10,
+      "doc_range": "DOC 21-DOC 22",
+      "chunk_chars": 4930,
+      "findings": [],
+      "duration_ms": 0.015,
+      "working_context_chars": 6787
+    },
+    {
+      "index": 26,
+      "kind": "repl",
+      "title": "切片 chunk 11 (DOC 23-DOC 24)",
+      "repl_step": 14,
+      "code": "c = CHUNKS[11]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 11 DOC 23-DOC 24: 5007 chars, 1 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.069,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 7096
+    },
+    {
+      "index": 27,
+      "kind": "subagent",
+      "title": "子代理 sub-11 处理分片 11 (DOC 23-DOC 24)",
+      "call_index": 12,
+      "chunk_id": 11,
+      "doc_range": "DOC 23-DOC 24",
+      "chunk_chars": 5007,
+      "findings": [
+        {
+          "kind": "cost_reduction",
+          "value": "37.5",
+          "groups": [
+            "37.5"
+          ],
+          "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+          "chunk_id": 11,
+          "doc_range": "DOC 23-DOC 24"
+        }
+      ],
+      "duration_ms": 0.029,
+      "working_context_chars": 7170
+    },
+    {
+      "index": 28,
+      "kind": "repl",
+      "title": "切片 chunk 12 (DOC 25-DOC 26)",
+      "repl_step": 15,
+      "code": "c = CHUNKS[12]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 12 DOC 25-DOC 26: 5084 chars, 1 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.067,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 7479
+    },
+    {
+      "index": 29,
+      "kind": "subagent",
+      "title": "子代理 sub-12 处理分片 12 (DOC 25-DOC 26)",
+      "call_index": 13,
+      "chunk_id": 12,
+      "doc_range": "DOC 25-DOC 26",
+      "chunk_chars": 5084,
+      "findings": [
+        {
+          "kind": "outage_id",
+          "value": "INC-2026-0811",
+          "groups": [
+            "INC-2026-0811",
+            "46",
+            "eu-west"
+          ],
+          "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+          "chunk_id": 12,
+          "doc_range": "DOC 25-DOC 26"
+        }
+      ],
+      "duration_ms": 0.024,
+      "working_context_chars": 7557
+    },
+    {
+      "index": 30,
+      "kind": "repl",
+      "title": "切片 chunk 13 (DOC 27-DOC 28)",
+      "repl_step": 16,
+      "code": "c = CHUNKS[13]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 13 DOC 27-DOC 28: 4987 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.086,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 7866
+    },
+    {
+      "index": 31,
+      "kind": "subagent",
+      "title": "子代理 sub-13 处理分片 13 (DOC 27-DOC 28)",
+      "call_index": 14,
+      "chunk_id": 13,
+      "doc_range": "DOC 27-DOC 28",
+      "chunk_chars": 4987,
+      "findings": [],
+      "duration_ms": 0.014,
+      "working_context_chars": 7933
+    },
+    {
+      "index": 32,
+      "kind": "repl",
+      "title": "切片 chunk 14 (DOC 29-DOC 30)",
+      "repl_step": 17,
+      "code": "c = CHUNKS[14]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 14 DOC 29-DOC 30: 4961 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.075,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 1963
+    },
+    {
+      "index": 33,
+      "kind": "compaction",
+      "title": "上下文压缩 #1",
+      "detail": {
+        "index": 1,
+        "at_step": 32,
+        "entries_compacted": 30,
+        "entries_kept": 2,
+        "before_chars": 8242,
+        "after_chars": 1963,
+        "before_tokens_est": 2061,
+        "after_tokens_est": 491,
+        "reduction_pct": 76.2,
+        "budget_chars": 8000,
+        "facts_preserved": 4
+      },
+      "summary": "[COMPACTED SUMMARY #1] 30 earlier trajectory entries (steps 1..30) were compacted.\nProgress: load_context=1, repl=17, subagent=14; sub-agent calls=14.\nKey facts preserved (4):\n- [latency_spike] Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms. (from DOC 01-DOC 02)\n- [ttft] Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions. (from DOC 03-DOC 04)\n- [cost_reduction] Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733). (from DOC 23-DOC 24)\n- [outage_id] Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west. (from DOC 25-DOC 26)",
+      "working_context_chars": 1963,
+      "working_context_tokens_est": 491
+    },
+    {
+      "index": 34,
+      "kind": "subagent",
+      "title": "子代理 sub-14 处理分片 14 (DOC 29-DOC 30)",
+      "call_index": 15,
+      "chunk_id": 14,
+      "doc_range": "DOC 29-DOC 30",
+      "chunk_chars": 4961,
+      "findings": [],
+      "duration_ms": 0.015,
+      "working_context_chars": 2030
+    },
+    {
+      "index": 35,
+      "kind": "repl",
+      "title": "切片 chunk 15 (DOC 31-DOC 32)",
+      "repl_step": 18,
+      "code": "c = CHUNKS[15]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 15 DOC 31-DOC 32: 4926 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.073,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 2339
+    },
+    {
+      "index": 36,
+      "kind": "subagent",
+      "title": "子代理 sub-15 处理分片 15 (DOC 31-DOC 32)",
+      "call_index": 16,
+      "chunk_id": 15,
+      "doc_range": "DOC 31-DOC 32",
+      "chunk_chars": 4926,
+      "findings": [],
+      "duration_ms": 0.017,
+      "working_context_chars": 2406
+    },
+    {
+      "index": 37,
+      "kind": "repl",
+      "title": "切片 chunk 16 (DOC 33-DOC 34)",
+      "repl_step": 19,
+      "code": "c = CHUNKS[16]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 16 DOC 33-DOC 34: 4968 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.066,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 2715
+    },
+    {
+      "index": 38,
+      "kind": "subagent",
+      "title": "子代理 sub-16 处理分片 16 (DOC 33-DOC 34)",
+      "call_index": 17,
+      "chunk_id": 16,
+      "doc_range": "DOC 33-DOC 34",
+      "chunk_chars": 4968,
+      "findings": [],
+      "duration_ms": 0.015,
+      "working_context_chars": 2782
+    },
+    {
+      "index": 39,
+      "kind": "repl",
+      "title": "切片 chunk 17 (DOC 35-DOC 36)",
+      "repl_step": 20,
+      "code": "c = CHUNKS[17]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 17 DOC 35-DOC 36: 5049 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.066,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 3091
+    },
+    {
+      "index": 40,
+      "kind": "subagent",
+      "title": "子代理 sub-17 处理分片 17 (DOC 35-DOC 36)",
+      "call_index": 18,
+      "chunk_id": 17,
+      "doc_range": "DOC 35-DOC 36",
+      "chunk_chars": 5049,
+      "findings": [],
+      "duration_ms": 0.014,
+      "working_context_chars": 3158
+    },
+    {
+      "index": 41,
+      "kind": "repl",
+      "title": "切片 chunk 18 (DOC 37-DOC 38)",
+      "repl_step": 21,
+      "code": "c = CHUNKS[18]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 18 DOC 37-DOC 38: 4930 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.066,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 3467
+    },
+    {
+      "index": 42,
+      "kind": "subagent",
+      "title": "子代理 sub-18 处理分片 18 (DOC 37-DOC 38)",
+      "call_index": 19,
+      "chunk_id": 18,
+      "doc_range": "DOC 37-DOC 38",
+      "chunk_chars": 4930,
+      "findings": [],
+      "duration_ms": 0.013,
+      "working_context_chars": 3534
+    },
+    {
+      "index": 43,
+      "kind": "repl",
+      "title": "切片 chunk 19 (DOC 39-DOC 40)",
+      "repl_step": 22,
+      "code": "c = CHUNKS[19]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 19 DOC 39-DOC 40: 4929 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.073,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 3843
+    },
+    {
+      "index": 44,
+      "kind": "subagent",
+      "title": "子代理 sub-19 处理分片 19 (DOC 39-DOC 40)",
+      "call_index": 20,
+      "chunk_id": 19,
+      "doc_range": "DOC 39-DOC 40",
+      "chunk_chars": 4929,
+      "findings": [],
+      "duration_ms": 0.017,
+      "working_context_chars": 3910
+    },
+    {
+      "index": 45,
+      "kind": "repl",
+      "title": "切片 chunk 20 (DOC 41-DOC 42)",
+      "repl_step": 23,
+      "code": "c = CHUNKS[20]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 20 DOC 41-DOC 42: 4966 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.069,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 4219
+    },
+    {
+      "index": 46,
+      "kind": "subagent",
+      "title": "子代理 sub-20 处理分片 20 (DOC 41-DOC 42)",
+      "call_index": 21,
+      "chunk_id": 20,
+      "doc_range": "DOC 41-DOC 42",
+      "chunk_chars": 4966,
+      "findings": [],
+      "duration_ms": 0.013,
+      "working_context_chars": 4286
+    },
+    {
+      "index": 47,
+      "kind": "repl",
+      "title": "切片 chunk 21 (DOC 43-DOC 44)",
+      "repl_step": 24,
+      "code": "c = CHUNKS[21]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 21 DOC 43-DOC 44: 4902 chars, 0 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.062,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 4595
+    },
+    {
+      "index": 48,
+      "kind": "subagent",
+      "title": "子代理 sub-21 处理分片 21 (DOC 43-DOC 44)",
+      "call_index": 22,
+      "chunk_id": 21,
+      "doc_range": "DOC 43-DOC 44",
+      "chunk_chars": 4902,
+      "findings": [],
+      "duration_ms": 0.014,
+      "working_context_chars": 4662
+    },
+    {
+      "index": 49,
+      "kind": "repl",
+      "title": "切片 chunk 22 (DOC 45-DOC 46)",
+      "repl_step": 25,
+      "code": "c = CHUNKS[22]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 22 DOC 45-DOC 46: 5060 chars, 1 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.07,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 4971
+    },
+    {
+      "index": 50,
+      "kind": "subagent",
+      "title": "子代理 sub-22 处理分片 22 (DOC 45-DOC 46)",
+      "call_index": 23,
+      "chunk_id": 22,
+      "doc_range": "DOC 45-DOC 46",
+      "chunk_chars": 5060,
+      "findings": [
+        {
+          "kind": "context_milestone",
+          "value": "Nimbus-7",
+          "groups": [
+            "Nimbus-7"
+          ],
+          "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+          "chunk_id": 22,
+          "doc_range": "DOC 45-DOC 46"
+        }
+      ],
+      "duration_ms": 0.029,
+      "working_context_chars": 5052
+    },
+    {
+      "index": 51,
+      "kind": "repl",
+      "title": "切片 chunk 23 (DOC 47-DOC 48)",
+      "repl_step": 26,
+      "code": "c = CHUNKS[23]\nchunk_text = CONTEXT[c['start']:c['end']]\nprint(f\"chunk {c['chunk_id']} {c['doc_range']}: {len(chunk_text)} chars, \"\n      f\"{chunk_text.count('Audit marker:')} audit markers\")\n",
+      "stdout": "chunk 23 DOC 47-DOC 48: 5098 chars, 1 audit markers\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.07,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 5361
+    },
+    {
+      "index": 52,
+      "kind": "subagent",
+      "title": "子代理 sub-23 处理分片 23 (DOC 47-DOC 48)",
+      "call_index": 24,
+      "chunk_id": 23,
+      "doc_range": "DOC 47-DOC 48",
+      "chunk_chars": 5098,
+      "findings": [
+        {
+          "kind": "recovery",
+          "value": "99.2",
+          "groups": [
+            "Aurora-12",
+            "99.2"
+          ],
+          "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+          "chunk_id": 23,
+          "doc_range": "DOC 47-DOC 48"
+        }
+      ],
+      "duration_ms": 0.023,
+      "working_context_chars": 5429
+    },
+    {
+      "index": 53,
+      "kind": "repl",
+      "title": "确认所有分片都已处理",
+      "repl_step": 27,
+      "code": "print('chunks processed:', len(CHUNKS))\nprint('total chars covered:', sum(c['end'] - c['start'] for c in CHUNKS))\n",
+      "stdout": "chunks processed: 24\ntotal chars covered: 120014\n",
+      "stderr": "",
+      "ok": true,
+      "error": null,
+      "timed_out": false,
+      "duration_ms": 0.091,
+      "variables": [
+        "CHUNKS",
+        "CONTEXT",
+        "DOCS_PER_CHUNK",
+        "bounds",
+        "c",
+        "chunk_text",
+        "doc_starts",
+        "i",
+        "j",
+        "re"
+      ],
+      "working_context_chars": 5640
+    },
+    {
+      "index": 54,
+      "kind": "synthesis",
+      "title": "汇总子代理发现并作答",
+      "answers": [
+        {
+          "id": "q1",
+          "question": "During incident INC-2026-0142, to how many milliseconds did the p99 latency on the Atlas inference gateway spike?",
+          "answer": "1840",
+          "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+          "source_chunk": 0,
+          "match_score": 0.778
+        },
+        {
+          "id": "q2",
+          "question": "In the Helios-3 release, to how many milliseconds was the median time-to-first-token cut?",
+          "answer": "92",
+          "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+          "source_chunk": 1,
+          "match_score": 0.833
+        },
+        {
+          "id": "q3",
+          "question": "After the quantized KV-cache migration, by what percent did serving cost fall?",
+          "answer": "37.5",
+          "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+          "source_chunk": 11,
+          "match_score": 0.875
+        },
+        {
+          "id": "q4",
+          "question": "Which incident ID identifies the regional outage that lasted 46 minutes in region eu-west?",
+          "answer": "INC-2026-0811",
+          "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+          "source_chunk": 12,
+          "match_score": 0.636
+        },
+        {
+          "id": "q5",
+          "question": "Which model reached the 1M-token context milestone on 2026-11-28?",
+          "answer": "Nimbus-7",
+          "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+          "source_chunk": 22,
+          "match_score": 1.0
+        },
+        {
+          "id": "q6",
+          "question": "In the final audit, what percent of dropped requests did checkpoint Aurora-12 recover?",
+          "answer": "99.2",
+          "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+          "source_chunk": 23,
+          "match_score": 0.875
+        }
+      ],
+      "working_context_chars": 5717
+    }
+  ],
+  "subagent_calls": [
+    {
+      "worker_id": "sub-00",
+      "chunk_id": 0,
+      "doc_range": "DOC 01-DOC 02",
+      "char_offset": 0,
+      "chunk_chars": 5317,
+      "lines_scanned": 39,
+      "extractor": "rules",
+      "findings": [
+        {
+          "kind": "latency_spike",
+          "value": "1840",
+          "groups": [
+            "INC-2026-0142",
+            "1840"
+          ],
+          "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+          "chunk_id": 0,
+          "doc_range": "DOC 01-DOC 02"
+        }
+      ],
+      "duration_ms": 0.038,
+      "call_index": 1
+    },
+    {
+      "worker_id": "sub-01",
+      "chunk_id": 1,
+      "doc_range": "DOC 03-DOC 04",
+      "char_offset": 5317,
+      "chunk_chars": 5351,
+      "lines_scanned": 39,
+      "extractor": "rules",
+      "findings": [
+        {
+          "kind": "ttft",
+          "value": "92",
+          "groups": [
+            "Helios-3",
+            "92"
+          ],
+          "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+          "chunk_id": 1,
+          "doc_range": "DOC 03-DOC 04"
+        }
+      ],
+      "duration_ms": 0.025,
+      "call_index": 2
+    },
+    {
+      "worker_id": "sub-02",
+      "chunk_id": 2,
+      "doc_range": "DOC 05-DOC 06",
+      "char_offset": 10668,
+      "chunk_chars": 5165,
+      "lines_scanned": 38,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.016,
+      "call_index": 3
+    },
+    {
+      "worker_id": "sub-03",
+      "chunk_id": 3,
+      "doc_range": "DOC 07-DOC 08",
+      "char_offset": 15833,
+      "chunk_chars": 4942,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.014,
+      "call_index": 4
+    },
+    {
+      "worker_id": "sub-04",
+      "chunk_id": 4,
+      "doc_range": "DOC 09-DOC 10",
+      "char_offset": 20775,
+      "chunk_chars": 4846,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.016,
+      "call_index": 5
+    },
+    {
+      "worker_id": "sub-05",
+      "chunk_id": 5,
+      "doc_range": "DOC 11-DOC 12",
+      "char_offset": 25621,
+      "chunk_chars": 4971,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.023,
+      "call_index": 6
+    },
+    {
+      "worker_id": "sub-06",
+      "chunk_id": 6,
+      "doc_range": "DOC 13-DOC 14",
+      "char_offset": 30592,
+      "chunk_chars": 4904,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.023,
+      "call_index": 7
+    },
+    {
+      "worker_id": "sub-07",
+      "chunk_id": 7,
+      "doc_range": "DOC 15-DOC 16",
+      "char_offset": 35496,
+      "chunk_chars": 4900,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.018,
+      "call_index": 8
+    },
+    {
+      "worker_id": "sub-08",
+      "chunk_id": 8,
+      "doc_range": "DOC 17-DOC 18",
+      "char_offset": 40396,
+      "chunk_chars": 4915,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.014,
+      "call_index": 9
+    },
+    {
+      "worker_id": "sub-09",
+      "chunk_id": 9,
+      "doc_range": "DOC 19-DOC 20",
+      "char_offset": 45311,
+      "chunk_chars": 4906,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.014,
+      "call_index": 10
+    },
+    {
+      "worker_id": "sub-10",
+      "chunk_id": 10,
+      "doc_range": "DOC 21-DOC 22",
+      "char_offset": 50217,
+      "chunk_chars": 4930,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.015,
+      "call_index": 11
+    },
+    {
+      "worker_id": "sub-11",
+      "chunk_id": 11,
+      "doc_range": "DOC 23-DOC 24",
+      "char_offset": 55147,
+      "chunk_chars": 5007,
+      "lines_scanned": 37,
+      "extractor": "rules",
+      "findings": [
+        {
+          "kind": "cost_reduction",
+          "value": "37.5",
+          "groups": [
+            "37.5"
+          ],
+          "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+          "chunk_id": 11,
+          "doc_range": "DOC 23-DOC 24"
+        }
+      ],
+      "duration_ms": 0.029,
+      "call_index": 12
+    },
+    {
+      "worker_id": "sub-12",
+      "chunk_id": 12,
+      "doc_range": "DOC 25-DOC 26",
+      "char_offset": 60154,
+      "chunk_chars": 5084,
+      "lines_scanned": 37,
+      "extractor": "rules",
+      "findings": [
+        {
+          "kind": "outage_id",
+          "value": "INC-2026-0811",
+          "groups": [
+            "INC-2026-0811",
+            "46",
+            "eu-west"
+          ],
+          "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+          "chunk_id": 12,
+          "doc_range": "DOC 25-DOC 26"
+        }
+      ],
+      "duration_ms": 0.024,
+      "call_index": 13
+    },
+    {
+      "worker_id": "sub-13",
+      "chunk_id": 13,
+      "doc_range": "DOC 27-DOC 28",
+      "char_offset": 65238,
+      "chunk_chars": 4987,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.014,
+      "call_index": 14
+    },
+    {
+      "worker_id": "sub-14",
+      "chunk_id": 14,
+      "doc_range": "DOC 29-DOC 30",
+      "char_offset": 70225,
+      "chunk_chars": 4961,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.015,
+      "call_index": 15
+    },
+    {
+      "worker_id": "sub-15",
+      "chunk_id": 15,
+      "doc_range": "DOC 31-DOC 32",
+      "char_offset": 75186,
+      "chunk_chars": 4926,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.017,
+      "call_index": 16
+    },
+    {
+      "worker_id": "sub-16",
+      "chunk_id": 16,
+      "doc_range": "DOC 33-DOC 34",
+      "char_offset": 80112,
+      "chunk_chars": 4968,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.015,
+      "call_index": 17
+    },
+    {
+      "worker_id": "sub-17",
+      "chunk_id": 17,
+      "doc_range": "DOC 35-DOC 36",
+      "char_offset": 85080,
+      "chunk_chars": 5049,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.014,
+      "call_index": 18
+    },
+    {
+      "worker_id": "sub-18",
+      "chunk_id": 18,
+      "doc_range": "DOC 37-DOC 38",
+      "char_offset": 90129,
+      "chunk_chars": 4930,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.013,
+      "call_index": 19
+    },
+    {
+      "worker_id": "sub-19",
+      "chunk_id": 19,
+      "doc_range": "DOC 39-DOC 40",
+      "char_offset": 95059,
+      "chunk_chars": 4929,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.017,
+      "call_index": 20
+    },
+    {
+      "worker_id": "sub-20",
+      "chunk_id": 20,
+      "doc_range": "DOC 41-DOC 42",
+      "char_offset": 99988,
+      "chunk_chars": 4966,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.013,
+      "call_index": 21
+    },
+    {
+      "worker_id": "sub-21",
+      "chunk_id": 21,
+      "doc_range": "DOC 43-DOC 44",
+      "char_offset": 104954,
+      "chunk_chars": 4902,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [],
+      "duration_ms": 0.014,
+      "call_index": 22
+    },
+    {
+      "worker_id": "sub-22",
+      "chunk_id": 22,
+      "doc_range": "DOC 45-DOC 46",
+      "char_offset": 109856,
+      "chunk_chars": 5060,
+      "lines_scanned": 37,
+      "extractor": "rules",
+      "findings": [
+        {
+          "kind": "context_milestone",
+          "value": "Nimbus-7",
+          "groups": [
+            "Nimbus-7"
+          ],
+          "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+          "chunk_id": 22,
+          "doc_range": "DOC 45-DOC 46"
+        }
+      ],
+      "duration_ms": 0.029,
+      "call_index": 23
+    },
+    {
+      "worker_id": "sub-23",
+      "chunk_id": 23,
+      "doc_range": "DOC 47-DOC 48",
+      "char_offset": 114916,
+      "chunk_chars": 5098,
+      "lines_scanned": 36,
+      "extractor": "rules",
+      "findings": [
+        {
+          "kind": "recovery",
+          "value": "99.2",
+          "groups": [
+            "Aurora-12",
+            "99.2"
+          ],
+          "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+          "chunk_id": 23,
+          "doc_range": "DOC 47-DOC 48"
+        }
+      ],
+      "duration_ms": 0.023,
+      "call_index": 24
+    }
+  ],
+  "compactions": [
+    {
+      "index": 1,
+      "at_step": 32,
+      "entries_compacted": 30,
+      "entries_kept": 2,
+      "before_chars": 8242,
+      "after_chars": 1963,
+      "before_tokens_est": 2061,
+      "after_tokens_est": 491,
+      "reduction_pct": 76.2,
+      "budget_chars": 8000,
+      "facts_preserved": 4,
+      "summary": "[COMPACTED SUMMARY #1] 30 earlier trajectory entries (steps 1..30) were compacted.\nProgress: load_context=1, repl=17, subagent=14; sub-agent calls=14.\nKey facts preserved (4):\n- [latency_spike] Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms. (from DOC 01-DOC 02)\n- [ttft] Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions. (from DOC 03-DOC 04)\n- [cost_reduction] Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733). (from DOC 23-DOC 24)\n- [outage_id] Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west. (from DOC 25-DOC 26)"
+    }
+  ],
+  "qa_results": [
+    {
+      "id": "q1",
+      "location": "beginning",
+      "doc_index": 2,
+      "char_start": 2676,
+      "question": "During incident INC-2026-0142, to how many milliseconds did the p99 latency on the Atlas inference gateway spike?",
+      "expected": "1840",
+      "baseline_answer": "1840",
+      "baseline_correct": true,
+      "rlm_answer": "1840",
+      "rlm_correct": true,
+      "rlm_evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms.",
+      "rlm_source_chunk": 0
+    },
+    {
+      "id": "q2",
+      "location": "beginning",
+      "doc_index": 3,
+      "char_start": 5389,
+      "question": "In the Helios-3 release, to how many milliseconds was the median time-to-first-token cut?",
+      "expected": "92",
+      "baseline_answer": "92",
+      "baseline_correct": true,
+      "rlm_answer": "92",
+      "rlm_correct": true,
+      "rlm_evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions.",
+      "rlm_source_chunk": 1
+    },
+    {
+      "id": "q3",
+      "location": "middle",
+      "doc_index": 23,
+      "char_start": 55221,
+      "question": "After the quantized KV-cache migration, by what percent did serving cost fall?",
+      "expected": "37.5",
+      "baseline_answer": null,
+      "baseline_correct": false,
+      "rlm_answer": "37.5",
+      "rlm_correct": true,
+      "rlm_evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733).",
+      "rlm_source_chunk": 11
+    },
+    {
+      "id": "q4",
+      "location": "middle",
+      "doc_index": 25,
+      "char_start": 60234,
+      "question": "Which incident ID identifies the regional outage that lasted 46 minutes in region eu-west?",
+      "expected": "INC-2026-0811",
+      "baseline_answer": null,
+      "baseline_correct": false,
+      "rlm_answer": "INC-2026-0811",
+      "rlm_correct": true,
+      "rlm_evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west.",
+      "rlm_source_chunk": 12
+    },
+    {
+      "id": "q5",
+      "location": "end",
+      "doc_index": 46,
+      "char_start": 112430,
+      "question": "Which model reached the 1M-token context milestone on 2026-11-28?",
+      "expected": "Nimbus-7",
+      "baseline_answer": null,
+      "baseline_correct": false,
+      "rlm_answer": "Nimbus-7",
+      "rlm_correct": true,
+      "rlm_evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone.",
+      "rlm_source_chunk": 22
+    },
+    {
+      "id": "q6",
+      "location": "end",
+      "doc_index": 48,
+      "char_start": 117502,
+      "question": "In the final audit, what percent of dropped requests did checkpoint Aurora-12 recover?",
+      "expected": "99.2",
+      "baseline_answer": null,
+      "baseline_correct": false,
+      "rlm_answer": "99.2",
+      "rlm_correct": true,
+      "rlm_evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests.",
+      "rlm_source_chunk": 23
+    }
+  ],
+  "corpus_meta": {
+    "documents": 48,
+    "doc_offsets": [
+      {
+        "doc_index": 1,
+        "start": 0,
+        "end": 2609
+      },
+      {
+        "doc_index": 2,
+        "start": 2611,
+        "end": 5315
+      },
+      {
+        "doc_index": 3,
+        "start": 5317,
+        "end": 8021
+      },
+      {
+        "doc_index": 4,
+        "start": 8023,
+        "end": 10666
+      },
+      {
+        "doc_index": 5,
+        "start": 10668,
+        "end": 13226
+      },
+      {
+        "doc_index": 6,
+        "start": 13228,
+        "end": 15831
+      },
+      {
+        "doc_index": 7,
+        "start": 15833,
+        "end": 18295
+      },
+      {
+        "doc_index": 8,
+        "start": 18297,
+        "end": 20773
+      },
+      {
+        "doc_index": 9,
+        "start": 20775,
+        "end": 23189
+      },
+      {
+        "doc_index": 10,
+        "start": 23191,
+        "end": 25619
+      },
+      {
+        "doc_index": 11,
+        "start": 25621,
+        "end": 28041
+      },
+      {
+        "doc_index": 12,
+        "start": 28043,
+        "end": 30590
+      },
+      {
+        "doc_index": 13,
+        "start": 30592,
+        "end": 33057
+      },
+      {
+        "doc_index": 14,
+        "start": 33059,
+        "end": 35494
+      },
+      {
+        "doc_index": 15,
+        "start": 35496,
+        "end": 37934
+      },
+      {
+        "doc_index": 16,
+        "start": 37936,
+        "end": 40394
+      },
+      {
+        "doc_index": 17,
+        "start": 40396,
+        "end": 42861
+      },
+      {
+        "doc_index": 18,
+        "start": 42863,
+        "end": 45309
+      },
+      {
+        "doc_index": 19,
+        "start": 45311,
+        "end": 47793
+      },
+      {
+        "doc_index": 20,
+        "start": 47795,
+        "end": 50215
+      },
+      {
+        "doc_index": 21,
+        "start": 50217,
+        "end": 52723
+      },
+      {
+        "doc_index": 22,
+        "start": 52725,
+        "end": 55145
+      },
+      {
+        "doc_index": 23,
+        "start": 55147,
+        "end": 57735
+      },
+      {
+        "doc_index": 24,
+        "start": 57737,
+        "end": 60152
+      },
+      {
+        "doc_index": 25,
+        "start": 60154,
+        "end": 62749
+      },
+      {
+        "doc_index": 26,
+        "start": 62751,
+        "end": 65236
+      },
+      {
+        "doc_index": 27,
+        "start": 65238,
+        "end": 67685
+      },
+      {
+        "doc_index": 28,
+        "start": 67687,
+        "end": 70223
+      },
+      {
+        "doc_index": 29,
+        "start": 70225,
+        "end": 72721
+      },
+      {
+        "doc_index": 30,
+        "start": 72723,
+        "end": 75184
+      },
+      {
+        "doc_index": 31,
+        "start": 75186,
+        "end": 77677
+      },
+      {
+        "doc_index": 32,
+        "start": 77679,
+        "end": 80110
+      },
+      {
+        "doc_index": 33,
+        "start": 80112,
+        "end": 82599
+      },
+      {
+        "doc_index": 34,
+        "start": 82601,
+        "end": 85078
+      },
+      {
+        "doc_index": 35,
+        "start": 85080,
+        "end": 87613
+      },
+      {
+        "doc_index": 36,
+        "start": 87615,
+        "end": 90127
+      },
+      {
+        "doc_index": 37,
+        "start": 90129,
+        "end": 92617
+      },
+      {
+        "doc_index": 38,
+        "start": 92619,
+        "end": 95057
+      },
+      {
+        "doc_index": 39,
+        "start": 95059,
+        "end": 97508
+      },
+      {
+        "doc_index": 40,
+        "start": 97510,
+        "end": 99986
+      },
+      {
+        "doc_index": 41,
+        "start": 99988,
+        "end": 102478
+      },
+      {
+        "doc_index": 42,
+        "start": 102480,
+        "end": 104952
+      },
+      {
+        "doc_index": 43,
+        "start": 104954,
+        "end": 107420
+      },
+      {
+        "doc_index": 44,
+        "start": 107422,
+        "end": 109854
+      },
+      {
+        "doc_index": 45,
+        "start": 109856,
+        "end": 112364
+      },
+      {
+        "doc_index": 46,
+        "start": 112366,
+        "end": 114914
+      },
+      {
+        "doc_index": 47,
+        "start": 114916,
+        "end": 117433
+      },
+      {
+        "doc_index": 48,
+        "start": 117435,
+        "end": 120014
+      }
+    ],
+    "planted_facts": [
+      {
+        "id": "q1",
+        "location": "beginning",
+        "doc_index": 2,
+        "char_start": 2676,
+        "char_end": 2785,
+        "evidence": "Audit marker: during incident INC-2026-0142 the p99 latency on the Atlas inference gateway spiked to 1840 ms."
+      },
+      {
+        "id": "q2",
+        "location": "beginning",
+        "doc_index": 3,
+        "char_start": 5389,
+        "char_end": 5483,
+        "evidence": "Audit marker: the Helios-3 release cut median time-to-first-token to 92 ms across all regions."
+      },
+      {
+        "id": "q3",
+        "location": "middle",
+        "doc_index": 23,
+        "char_start": 55221,
+        "char_end": 55334,
+        "evidence": "Audit marker: after the quantized KV-cache migration, serving cost fell by 37.5 percent (incident INC-2026-0733)."
+      },
+      {
+        "id": "q4",
+        "location": "middle",
+        "doc_index": 25,
+        "char_start": 60234,
+        "char_end": 60318,
+        "evidence": "Audit marker: the regional outage INC-2026-0811 lasted 46 minutes in region eu-west."
+      },
+      {
+        "id": "q5",
+        "location": "end",
+        "doc_index": 46,
+        "char_start": 112430,
+        "char_end": 112513,
+        "evidence": "Audit marker: on 2026-11-28, model Nimbus-7 reached the 1M-token context milestone."
+      },
+      {
+        "id": "q6",
+        "location": "end",
+        "doc_index": 48,
+        "char_start": 117502,
+        "char_end": 117600,
+        "evidence": "Audit marker: in the final audit, checkpoint Aurora-12 recovered 99.2 percent of dropped requests."
+      }
+    ]
+  }
+}
