@@ -139,3 +139,15 @@ tests/test_rlm.py        unittest 测试
 runs/latest_trace.json   最近一次运行的完整轨迹
 README.md                本说明
 ```
+
+## 交互式可视化页面
+
+`visualizer.html` 是纯静态单文件页面（免费、零 API Key、无需构建），展示基线 vs Mini-RLM 对比、工作上下文曲线（含自动压缩标注）、可按类型筛选的步骤/子代理时间线，以及 6 道题的逐题对比。两种打开方式：
+
+```bash
+# 方式一：在本目录起静态服务，页面会自动加载 ./runs/latest_trace.json
+python3 -m http.server 8000
+# 然后在浏览器打开 http://localhost:8000/visualizer.html
+```
+
+方式二：直接双击打开 `visualizer.html`，再点页面上的「选择 latest_trace.json」按钮手动选择 `runs/latest_trace.json`（也可以把该文件拖到页面上）即可渲染。

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-RLM 轨迹可视化 · INTELLECT-4 复刻</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --panel2:#0f1730; --line:#26335f;
+    --text:#eef2ff; --muted:#a8b3d9; --accent:#6ee7b7; --accent2:#7dd3fc;
+    --warn:#fbbf24; --bad:#fb7185; --good:#34d399; --chip:#1b2750;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#1d2b5e 0,transparent 60%),var(--bg);
+    color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+  header h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:0 0 8px}
+  header p{color:var(--muted);margin:0 0 18px;max-width:860px}
+  .loader{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .loader.dragover{outline:2px dashed var(--accent2);outline-offset:-8px}
+  .status{color:var(--muted);flex:1 1 320px}
+  .status strong{color:var(--text)}
+  label.file{display:inline-block;cursor:pointer;background:var(--accent);color:#06251a;font-weight:700;
+    padding:9px 16px;border-radius:999px;border:0}
+  label.file:hover{filter:brightness(1.07)}
+  input[type=file]{position:absolute;left:-9999px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+    font-size:13px;color:var(--muted)}
+  .chip b{color:var(--text);font-weight:600}
+  section{margin-top:34px}
+  h2{font-size:22px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:18px;padding:20px}
+  .card.win{border-color:#14532d;box-shadow:0 0 0 1px #14532d,0 14px 34px rgba(0,0,0,.35)}
+  .card h3{margin:0 0 2px;font-size:18px}
+  .card .method{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .accuracy{font-size:52px;font-weight:800;line-height:1;letter-spacing:-1px}
+  .accuracy small{font-size:20px;color:var(--muted);font-weight:600}
+  .correct{color:var(--muted);margin:6px 0 16px}
+  .loc{display:grid;grid-template-columns:64px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+  .bar{height:10px;background:#0a0f22;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px}
+  .bar i.zero{background:var(--bad)}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-top:16px;font-size:14px}
+  .kv span{color:var(--muted)} .kv b{text-align:right;font-weight:600}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .chart-box{overflow-x:auto}
+  svg.chart{min-width:720px;width:100%;height:auto;display:block}
+  .axis{stroke:#3b4a7d;stroke-width:1}
+  .grid{stroke:#22305c;stroke-width:1;stroke-dasharray:3 5}
+  .budget{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:7 5}
+  .curve{fill:none;stroke:var(--accent2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+  .area{fill:rgba(125,211,252,.10)}
+  .pt{fill:#0b1020;stroke:var(--accent2);stroke-width:2}
+  .pt:hover{fill:var(--accent)}
+  .compact-pt{fill:var(--warn);stroke:#0b1020;stroke-width:2}
+  .lbl{fill:var(--muted);font-size:12px}
+  .lbl-strong{fill:var(--text);font-size:13px;font-weight:700}
+  .lbl-warn{fill:var(--warn);font-size:13px;font-weight:700}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .filters button{background:var(--chip);color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+  .filters button:hover{color:var(--text)}
+  .filters button.active{background:var(--accent);color:#06251a;border-color:var(--accent);font-weight:700}
+  .timeline{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto;padding-right:4px}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .step-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .idx{color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px}
+  .kind{font-size:12px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;
+    background:var(--chip);border:1px solid var(--line);color:var(--accent2);text-transform:uppercase}
+  .kind.subagent{color:var(--accent)} .kind.compaction{color:var(--warn)}
+  .kind.synthesis{color:#f0abfc} .kind.load_context{color:#fda4af}
+  .step-title{font-weight:600;flex:1 1 260px}
+  .step-meta{color:var(--muted);font-size:13px}
+  details{margin-top:6px} summary{cursor:pointer;color:var(--accent2);font-size:14px}
+  pre{background:#070b18;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;
+    font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  .finding{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:8px 0;color:var(--muted)}
+  .finding b{color:var(--text)}
+  .qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .qa-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--chip);
+    border:1px solid var(--line);color:var(--accent2)}
+  .badge.beginning{color:var(--accent)} .badge.middle{color:var(--warn)} .badge.end{color:#f0abfc}
+  .pos{color:var(--muted);font-size:13px}
+  .question{margin:6px 0 12px}
+  .posbar{position:relative;height:8px;background:#0a0f22;border:1px solid var(--line);border-radius:999px;margin:4px 0 14px}
+  .posbar i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--accent);
+    transform:translate(-50%,-50%);border:2px solid #06251a}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ans{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2)}
+  .ans .who{color:var(--muted);font-size:13px}
+  .ans .val{font-size:19px;font-weight:750;word-break:break-word}
+  .ok{color:var(--good);font-weight:700}.miss{color:var(--bad);font-weight:700}
+  .expected{margin-top:10px;color:var(--muted);font-size:14px}
+  .expected b{color:var(--text)}
+  .evidence{margin-top:10px;color:var(--muted);font-size:13.5px;border-left:3px solid var(--line);padding-left:10px}
+  .hidden{display:none!important}
+  footer{color:var(--muted);font-size:13.5px;margin-top:44px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:640px){.answers{grid-template-columns:1fr}.accuracy{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Mini-RLM 轨迹可视化</h1>
+    <p>INTELLECT-4 递归语言模型（RLM）运行机制的本地复刻：完整语料留在持久 Python REPL 变量里，
+       模型写代码切分、委派子代理、自动压缩工作上下文。本页是纯静态单文件，免费、零 API Key、无需构建。</p>
+  </header>
+
+  <div class="loader" id="loader">
+    <div class="status" id="status"><strong>正在尝试自动加载</strong> <code>./runs/latest_trace.json</code> …</div>
+    <label class="file" for="fileInput">选择 latest_trace.json</label>
+    <input type="file" id="fileInput" accept=".json,application/json">
+  </div>
+  <div class="meta" id="meta"></div>
+
+  <main id="app" class="hidden">
+    <section aria-labelledby="h-compare">
+      <h2 id="h-compare">直接截断基线 vs Mini-RLM</h2>
+      <p class="sub">同样的 8,000 字符工作预算：基线只能看到语料开头，Mini-RLM 通过 REPL 变量 + 分片 + 子代理 + 压缩覆盖全文。</p>
+      <div class="cards" id="compareCards"></div>
+    </section>
+
+    <section aria-labelledby="h-curve">
+      <h2 id="h-curve">工作上下文大小随步骤变化</h2>
+      <p class="sub" id="curveSub"></p>
+      <div class="panel chart-box" id="chartBox"></div>
+    </section>
+
+    <section aria-labelledby="h-timeline">
+      <h2 id="h-timeline">步骤与子代理调用时间线</h2>
+      <p class="sub">按类型筛选；展开任意一步可查看代码、输出、子代理发现或压缩摘要。</p>
+      <div class="filters" id="filters" role="group" aria-label="按步骤类型筛选"></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section aria-labelledby="h-qa">
+      <h2 id="h-qa">6 道题逐题对比</h2>
+      <p class="sub">事实分别埋在语料的开头、中间和结尾；圆点标出事实在 120,014 字符语料中的位置。</p>
+      <div class="qa-grid" id="qaGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    数据来源：<code>runs/latest_trace.json</code>（由 <code>python3 demo_benchmark.py</code> 生成）。
+    本地起静态服务时本页会自动加载该文件；直接双击打开（<code>file://</code>）时浏览器不允许自动读取，
+    请点上方按钮手动选择 <code>latest_trace.json</code>，也可以把文件拖到页面上。
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n) => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("en-US");
+const pct = (x) => (x === null || x === undefined) ? "—" : (Number(x) * 100).toFixed(1).replace(/\.0$/, "") + "%";
+const LOC = {beginning:"开头", middle:"中间", end:"结尾"};
+
+function parseRatio(s){
+  const m = String(s ?? "").match(/(\d+)\s*\/\s*(\d+)/);
+  return m ? {hit:+m[1], total:+m[2]} : {hit:0, total:0};
+}
+
+function locationBars(stats){
+  const by = (stats && stats.by_location) || {};
+  return ["beginning","middle","end"].map(loc => {
+    const r = parseRatio(by[loc]);
+    const rate = r.total ? Math.round(r.hit / r.total * 100) : 0;
+    return `<div class="loc"><span>${LOC[loc]}命中</span>
+      <div class="bar"><i class="${rate === 0 ? "zero" : ""}" style="width:${rate}%"></i></div>
+      <span>${esc(by[loc] ?? "—")}</span></div>`;
+  }).join("");
+}
+
+function renderCompare(d){
+  const s = d.summary || {}, b = d.baseline || {}, r = d.rlm || {};
+  const cards = [
+    {win:false, title:"Baseline · 直接截断", method:"只把语料前 8,000 字符放进提示词",
+     acc:s.baseline_accuracy ?? b.stats?.accuracy, correct:s.baseline_correct, stats:b.stats,
+     rows:[["可见输入", `${fmt(b.visible_chars)} / ${fmt(b.corpus_chars)} 字符`],
+           ["可见比例", pct(b.visible_fraction)],
+           ["发现的事实", `${(b.findings || []).length} 条`],
+           ["运行时间", `${fmt(b.runtime_ms)} ms`]]},
+    {win:true, title:"Mini-RLM · 递归语言模型", method:"语料留在 REPL 变量里，写代码切分、委派子代理、自动压缩",
+     acc:s.rlm_accuracy ?? r.stats?.accuracy, correct:s.rlm_correct, stats:r.stats,
+     rows:[["可见输入", `${fmt(r.corpus_chars)} / ${fmt(r.corpus_chars)} 字符（在 REPL 中）`],
+           ["REPL 步骤 / 子代理调用", `${fmt(r.repl_steps)} / ${fmt(r.subagent_calls)}`],
+           ["上下文压缩", `${fmt(r.compactions)} 次`],
+           ["峰值 → 最终工作上下文", `${fmt(r.peak_working_context_chars)} → ${fmt(r.final_working_context_chars)} 字符`],
+           ["运行时间", `${fmt(r.runtime_ms)} ms`]]}
+  ];
+  $("compareCards").innerHTML = cards.map(c => `
+    <article class="card ${c.win ? "win" : ""}">
+      <h3>${esc(c.title)}</h3><div class="method">${esc(c.method)}</div>
+      <div class="accuracy">${pct(c.acc)}<small> 准确率</small></div>
+      <div class="correct">答对 ${esc(c.correct ?? "—")} 题</div>
+      ${locationBars(c.stats)}
+      <div class="kv">${c.rows.map(([k,v]) => `<span>${esc(k)}</span><b>${esc(v)}</b>`).join("")}</div>
+    </article>`).join("");
+}
+
+function renderChart(d){
+  const curve = (d.rlm && d.rlm.working_context_curve) || [];
+  const comp = (d.compactions || [])[0];
+  const budget = d.summary?.budget_chars ?? d.rlm?.budget_chars ?? 8000;
+  if (!curve.length){ $("chartBox").innerHTML = "<p>轨迹中没有 working_context_curve 数据。</p>"; return; }
+  $("curveSub").textContent = comp
+    ? `基于 rlm.working_context_curve（共 ${curve.length} 个点）。第 ${comp.at_step} 步后触发自动压缩：` +
+      `${fmt(comp.before_chars)} 字符压到 ${fmt(comp.after_chars)} 字符（缩减 ${comp.reduction_pct}%，保留 ${comp.facts_preserved} 条事实）。` +
+      `虚线为 ${fmt(budget)} 字符预算。把鼠标停在点上可看每一步的数值。`
+    : `基于 rlm.working_context_curve（共 ${curve.length} 个点），虚线为 ${fmt(budget)} 字符预算。`;
+
+  const W = 1060, H = 380, L = 72, R = 24, T = 34, B = 46;
+  const maxStep = Math.max(...curve.map(p => p.after_step));
+  const maxChars = Math.max(budget, ...curve.map(p => p.chars)) * 1.12;
+  const x = (step) => L + (step / maxStep) * (W - L - R);
+  const y = (chars) => T + (1 - chars / maxChars) * (H - T - B);
+  const pts = curve.map(p => [x(p.after_step), y(p.chars)]);
+  const line = pts.map((p,i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const area = `${line} L${pts[pts.length-1][0].toFixed(1)},${y(0)} L${pts[0][0].toFixed(1)},${y(0)} Z`;
+
+  let g = "";
+  for (let i = 0; i <= 4; i++){
+    const v = maxChars / 1.12 / 4 * i, yy = y(v);
+    g += `<line class="grid" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/>
+          <text class="lbl" x="${L-8}" y="${yy+4}" text-anchor="end">${fmt(Math.round(v))}</text>`;
+  }
+  for (let step = 0; step <= maxStep; step += 10){
+    g += `<text class="lbl" x="${x(step)}" y="${H-18}" text-anchor="middle">${step}</text>`;
+  }
+  g += `<text class="lbl" x="${(L+W-R)/2}" y="${H-2}" text-anchor="middle">步骤（after_step）</text>
+        <text class="lbl" x="16" y="${(T+H-B)/2}" text-anchor="middle" transform="rotate(-90 16 ${(T+H-B)/2})">工作上下文（字符）</text>
+        <line class="budget" x1="${L}" y1="${y(budget)}" x2="${W-R}" y2="${y(budget)}"/>
+        <text class="lbl-warn" x="${W-R}" y="${y(budget)-8}" text-anchor="end">预算 ${fmt(budget)} 字符</text>
+        <path class="area" d="${area}"/><path class="curve" d="${line}"/>`;
+
+  curve.forEach(p => {
+    const isComp = p.event === "compaction";
+    g += `<circle class="${isComp ? "compact-pt" : "pt"}" cx="${x(p.after_step)}" cy="${y(p.chars)}" r="${isComp ? 6 : 3.5}">
+            <title>第 ${p.after_step} 步后：${fmt(p.chars)} 字符（${esc(p.event)}）</title></circle>`;
+  });
+
+  if (comp){
+    const peak = curve.find(p => p.after_step === comp.at_step) || curve.reduce((a,p) => p.chars > a.chars ? p : a);
+    const after = curve.find(p => p.event === "compaction");
+    g += `<line class="budget" x1="${x(peak.after_step)}" y1="${y(peak.chars)}" x2="${x(peak.after_step)}" y2="${y(0)}"/>
+          <text class="lbl-warn" x="${x(peak.after_step)-8}" y="${y(peak.chars)-26}" text-anchor="end">第 ${comp.at_step} 步自动压缩</text>
+          <text class="lbl-strong" x="${x(peak.after_step)-8}" y="${y(peak.chars)-8}" text-anchor="end">${fmt(comp.before_chars)} → ${fmt(comp.after_chars)} 字符</text>`;
+    if (after) g += `<text class="lbl" x="${x(after.after_step)+10}" y="${y(after.chars)+4}">压缩后 ${fmt(after.chars)}</text>`;
+  }
+  g += `<line class="axis" x1="${L}" y1="${y(0)}" x2="${W-R}" y2="${y(0)}"/>
+        <line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${y(0)}"/>`;
+  $("chartBox").innerHTML =
+    `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="工作上下文大小随步骤变化的折线图">${g}</svg>`;
+}
+
+const KIND_LABEL = {all:"全部", load_context:"载入语料", repl:"REPL 代码", subagent:"子代理",
+                    compaction:"上下文压缩", synthesis:"汇总作答"};
+let currentTrace = null, currentFilter = "all";
+
+function stepDetail(step, d){
+  const parts = [];
+  if (step.kind === "repl"){
+    if (step.code) parts.push(`<pre>${esc(step.code)}</pre>`);
+    if (step.stdout) parts.push(`<pre>stdout:\n${esc(step.stdout)}</pre>`);
+    if (step.stderr) parts.push(`<pre>stderr:\n${esc(step.stderr)}</pre>`);
+    if (step.error) parts.push(`<pre>error: ${esc(step.error)}</pre>`);
+    if (step.variables?.length) parts.push(`<div class="step-meta">变量：${esc(step.variables.join(", "))}</div>`);
+  } else if (step.kind === "subagent"){
+    const call = (d.subagent_calls || []).find(c => c.call_index === step.call_index) || {};
+    parts.push(`<div class="step-meta">worker ${esc(call.worker_id ?? "—")} · 分片 ${esc(step.chunk_id)}` +
+      `（${esc(step.doc_range)}）· 字符偏移 ${fmt(call.char_offset)} · 分片 ${fmt(step.chunk_chars)} 字符` +
+      ` · 扫描 ${fmt(call.lines_scanned)} 行 · 抽取器 ${esc(call.extractor ?? "—")}</div>`);
+    const findings = step.findings || call.findings || [];
+    parts.push(findings.length
+      ? findings.map(f => `<div class="finding"><b>${esc(f.kind)} = ${esc(f.value)}</b><br>${esc(f.evidence)}</div>`).join("")
+      : `<div class="finding">本分片未发现审计标记事实。</div>`);
+  } else if (step.kind === "compaction"){
+    const c = step.detail || {};
+    parts.push(`<div class="step-meta">${fmt(c.before_chars)} → ${fmt(c.after_chars)} 字符` +
+      `（约 ${fmt(c.before_tokens_est)} → ${fmt(c.after_tokens_est)} tokens，缩减 ${esc(c.reduction_pct)}%）` +
+      ` · 压缩 ${fmt(c.entries_compacted)} 条、保留 ${fmt(c.entries_kept)} 条 · 保留事实 ${fmt(c.facts_preserved)} 条</div>`);
+    if (step.summary) parts.push(`<pre>${esc(step.summary)}</pre>`);
+  } else if (step.kind === "load_context"){
+    parts.push(`<div class="step-meta">${esc(step.note ?? "")}（语料 ${fmt(step.corpus_chars)} 字符）</div>`);
+  } else if (step.kind === "synthesis"){
+    parts.push((step.answers || []).map(a =>
+      `<div class="finding"><b>${esc(a.id)}</b>：${esc(a.answer ?? "（未找到）")}</div>`).join(""));
+  }
+  return parts.length ? `<details><summary>查看详情</summary>${parts.join("")}</details>` : "";
+}
+
+function renderTimeline(d){
+  const steps = d.steps || [];
+  const kinds = ["all", ...Object.keys(KIND_LABEL).filter(k => k !== "all" && steps.some(s => s.kind === k))];
+  $("filters").innerHTML = kinds.map(k => {
+    const n = k === "all" ? steps.length : steps.filter(s => s.kind === k).length;
+    return `<button data-kind="${k}" class="${k === currentFilter ? "active" : ""}">${KIND_LABEL[k]}（${n}）</button>`;
+  }).join("");
+  $("filters").querySelectorAll("button").forEach(btn =>
+    btn.addEventListener("click", () => { currentFilter = btn.dataset.kind; renderTimeline(currentTrace); }));
+
+  const shown = steps.filter(s => currentFilter === "all" || s.kind === currentFilter);
+  $("timeline").innerHTML = shown.map(s => `
+    <article class="step">
+      <div class="step-head">
+        <span class="idx">#${esc(s.index)}</span>
+        <span class="kind ${esc(s.kind)}">${esc(KIND_LABEL[s.kind] || s.kind)}</span>
+        <span class="step-title">${esc(s.title)}</span>
+        <span class="step-meta">${s.duration_ms !== undefined ? fmt(s.duration_ms) + " ms · " : ""}${
+          s.working_context_chars !== undefined ? "工作上下文 " + fmt(s.working_context_chars) + " 字符" : ""}</span>
+      </div>${stepDetail(s, d)}
+    </article>`).join("") || "<p>该类型下没有步骤。</p>";
+}
+
+function answerBox(who, value, correct){
+  const shown = (value === null || value === undefined || value === "") ? "（未找到）" : value;
+  return `<div class="ans"><div class="who">${who}</div><div class="val">${esc(shown)}</div>
+    <div class="${correct ? "ok" : "miss"}">${correct ? "✓ 答对" : "✗ 答错 / 未找到"}</div></div>`;
+}
+
+function renderQA(d){
+  const corpus = d.summary?.corpus_chars || d.baseline?.corpus_chars || 120014;
+  $("qaGrid").innerHTML = (d.qa_results || []).map(q => `
+    <article class="qa">
+      <div class="qa-top"><span class="badge ${esc(q.location)}">${esc(q.id)} · ${LOC[q.location] || esc(q.location)}</span>
+        <span class="pos">字符位置 ${fmt(q.char_start)} / ${fmt(corpus)} · 文档 ${esc(q.doc_index)} · 来源分片 ${esc(q.rlm_source_chunk)}</span></div>
+      <div class="posbar" title="事实在语料中的位置"><i style="left:${Math.min(100, q.char_start / corpus * 100)}%"></i></div>
+      <p class="question">${esc(q.question)}</p>
+      <div class="answers">
+        ${answerBox("Baseline（直接截断）", q.baseline_answer, q.baseline_correct)}
+        ${answerBox("Mini-RLM", q.rlm_answer, q.rlm_correct)}
+      </div>
+      <div class="expected">标准答案：<b>${esc(q.expected)}</b></div>
+      ${q.rlm_evidence ? `<div class="evidence">Mini-RLM 证据：${esc(q.rlm_evidence)}</div>` : ""}
+    </article>`).join("");
+}
+
+function render(d, sourceLabel){
+  currentTrace = d; currentFilter = "all";
+  const s = d.summary || {};
+  $("status").innerHTML = `<strong>已加载轨迹</strong>（${esc(sourceLabel)}）。也可以选择另一个 latest_trace.json 重新渲染。`;
+  $("meta").innerHTML = [
+    ["语料", `${fmt(s.corpus_chars)} 字符 / ${fmt(s.documents)} 份文档`],
+    ["问题", `${fmt(s.questions)} 道`],
+    ["工作预算", `${fmt(s.budget_chars)} 字符`],
+    ["规划器", s.planner],
+    ["生成时间", s.generated_at],
+    ["免费 / 无需 API Key", s.free && !s.api_key_required ? "是" : "见轨迹 summary"]
+  ].filter(([,v]) => v !== undefined && v !== null && v !== "")
+   .map(([k,v]) => `<span class="chip">${esc(k)} <b>${esc(v)}</b></span>`).join("");
+  renderCompare(d); renderChart(d); renderTimeline(d); renderQA(d);
+  $("app").classList.remove("hidden");
+}
+
+function loadFile(file){
+  if (!file) return;
+  file.text().then(text => {
+    try { render(JSON.parse(text), "手动选择：" + file.name); }
+    catch (e) { $("status").innerHTML = `<strong>解析失败：</strong>${esc(e.message)}。请确认选择的是 latest_trace.json。`; }
+  }).catch(e => { $("status").innerHTML = `<strong>读取失败：</strong>${esc(e.message)}`; });
+}
+
+$("fileInput").addEventListener("change", (e) => loadFile(e.target.files[0]));
+["dragenter","dragover"].forEach(ev => document.addEventListener(ev, (e) => {
+  e.preventDefault(); $("loader").classList.add("dragover");
+}));
+["dragleave","drop"].forEach(ev => document.addEventListener(ev, (e) => {
+  e.preventDefault(); $("loader").classList.remove("dragover");
+}));
+document.addEventListener("drop", (e) => loadFile(e.dataTransfer.files[0]));
+
+if (location.protocol === "http:" || location.protocol === "https:"){
+  fetch("./runs/latest_trace.json", {cache:"no-store"})
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(d => render(d, "自动加载 ./runs/latest_trace.json"))
+    .catch(() => {
+      $("status").innerHTML = "<strong>未能自动加载</strong> <code>./runs/latest_trace.json</code>。" +
+        "请确认静态服务根目录是本目录，或点右侧按钮手动选择该文件。";
+    });
+} else {
+  $("status").innerHTML = "<strong>当前是直接打开的本地文件（file://）</strong>，浏览器不允许自动读取同目录 JSON。" +
+    "请点右侧按钮选择 <code>runs/latest_trace.json</code>，或把文件拖到页面上；" +
+    "也可以在本目录起静态服务后刷新，本页会自动加载。";
+}
+</script>
+</body>
+</html>
