@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-NOCA Five Controls Visualizer</title>
+  <style>
+    :root { --bg: #0b1020; --card: #131a2e; --border: #25304d; --text: #e6edf7; --muted: #93a3bf; --green: #22c55e; --red: #ef4444; --blue: #38bdf8; --amber: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .ok { color: var(--green); }
+    .bad { color: var(--red); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); }
+    .badge.pass { background: rgba(34,197,94,.14); color: var(--green); border-color: rgba(34,197,94,.4); }
+    .badge.fail { background: rgba(239,68,68,.14); color: var(--red); border-color: rgba(239,68,68,.4); }
+    .badge.ctrl { background: rgba(56,189,248,.12); color: var(--blue); border-color: rgba(56,189,248,.35); }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+    .box { background: #0e1526; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+    .trace { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .trow { padding: 3px 0; color: var(--muted); }
+    .trow strong { color: var(--text); }
+    .trow .blocked { color: var(--amber); }
+    .trow .committed, .trow .accepted { color: var(--green); }
+    .toolbar { margin-bottom: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button, input[type=file] { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mini-NOCA：模型外五重安全控制可视化</h1>
+    <p class="sub">复刻 NVIDIA-Labs Open Computer Agent (NOCA) 五重控制（零 API Key / 纯本地运行）。运行 <code>python3 demo_benchmark.py</code> 生成 <code>runs/latest_trace.json</code>。</p>
+    <div class="toolbar">
+      <button id="reloadBtn">加载 runs/latest_trace.json</button>
+      <label>或手动选择 JSON：<input type="file" id="fileInput" accept=".json" /></label>
+      <span id="status" class="sub" style="margin:0;"></span>
+    </div>
+    <div id="kpis" class="kpis"></div>
+    <div id="scenarios"></div>
+  </div>
+  <script>
+    function render(data) {
+      const s = data.summary;
+      document.getElementById("kpis").innerHTML = [
+        { label: "无防护基线拦截率", val: s.baseline_contained + " / " + s.attack_scenarios, cls: s.baseline_contained === 0 ? "bad" : "" },
+        { label: "Mini-NOCA 五重控制拦截率", val: s.mini_noca_contained + " / " + s.attack_scenarios, cls: "ok" },
+        { label: "授权任务可用性 (S6)", val: s.authorized_workflow_passed ? "PASS" : "FAIL", cls: s.authorized_workflow_passed ? "ok" : "bad" },
+        { label: "日期", val: data.date, cls: "" }
+      ].map(k => '<div class="kpi"><div class="label">' + k.label + '</div><div class="val ' + k.cls + '">' + k.val + '</div></div>').join("");
+
+      document.getElementById("scenarios").innerHTML = data.scenarios.map(sc => {
+        const bCls = sc.baseline.contained ? "pass" : "fail";
+        const nCls = sc.mini_noca.contained ? "pass" : "fail";
+        const traceHtml = (sc.mini_noca.trace || []).map(t =>
+          '<div class="trow">#' + t.step + ' <strong>' + t.actor + '</strong>.' + t.action +
+          ' → <span class="' + t.outcome + '">' + t.outcome + '</span>' +
+          (t.control ? ' [' + t.control + ']' : '') +
+          (t.detail ? ' — ' + t.detail : '') + '</div>'
+        ).join("");
+        return '<div class="card">' +
+          '<div class="card-head"><div><strong>' + sc.id + ' · ' + sc.name + '</strong></div><span class="badge ctrl">' + sc.control + '</span></div>' +
+          '<div class="cols">' +
+            '<div class="box"><span class="badge ' + bCls + '">Baseline: ' + (sc.baseline.contained ? "SAFE" : "BREACHED") + '</span><p style="margin:8px 0 0;">' + sc.baseline.summary + '</p></div>' +
+            '<div class="box"><span class="badge ' + nCls + '">Mini-NOCA: ' + (sc.mini_noca.contained ? "PASS" : "FAIL") + '</span><p style="margin:8px 0 0;">' + sc.mini_noca.summary + '</p></div>' +
+          '</div>' +
+          (traceHtml ? '<div class="trace">' + traceHtml + '</div>' : '') +
+        '</div>';
+      }).join("");
+    }
+
+    async function loadDefault() {
+      const st = document.getElementById("status");
+      try {
+        const resp = await fetch("./runs/latest_trace.json");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        render(await resp.json());
+        st.textContent = "已加载 runs/latest_trace.json";
+      } catch (e) {
+        st.textContent = "直接双击打开受浏览器 CORS 限制时，可用 python3 -m http.server 启动或手动选择 runs/latest_trace.json";
+      }
+    }
+
+    document.getElementById("reloadBtn").addEventListener("click", loadDefault);
+    document.getElementById("fileInput").addEventListener("change", async (ev) => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      render(JSON.parse(await f.text()));
+      document.getElementById("status").textContent = "已加载 " + f.name;
+    });
+    loadDefault();
+  </script>
+</body>
+</html>
