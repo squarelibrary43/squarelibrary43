@@ -1,0 +1,3758 @@
+{
+  "project": "Mini-SoloSpec",
+  "source_paper": "https://arxiv.org/abs/2612.23239",
+  "source_page": "https://nvlabs.github.io/SoloSpec/",
+  "base_params": 41250,
+  "lora_params": 3509,
+  "param_overhead_pct": 8.51,
+  "param_reduction_factor": 11.8,
+  "base_checksum": "8f73b54330008964",
+  "train_metrics": {
+    "ce_only": {
+      "objective": "ce_only",
+      "epochs": 24,
+      "initial_expected_len": 0.1185,
+      "final_expected_len": 0.8746,
+      "initial_loss": 3.4717,
+      "final_loss": 1.4686,
+      "base_checksum_before": "8f73b54330008964",
+      "base_checksum_after": "8f73b54330008964"
+    },
+    "expected_length_ce": {
+      "objective": "expected_length_ce",
+      "epochs": 24,
+      "initial_expected_len": 0.1479,
+      "final_expected_len": 0.8197,
+      "initial_loss": 3.6475,
+      "final_loss": 1.4729,
+      "base_checksum_before": "8f73b54330008964",
+      "base_checksum_after": "8f73b54330008964"
+    }
+  },
+  "summary": [
+    {
+      "mode": "AR Baseline (1 tok/pass)",
+      "total_tokens": 54,
+      "total_forward_passes": 54,
+      "tokens_per_pass": 1.0,
+      "pass_speedup_vs_ar": 1.0,
+      "mean_accepted_draft_tokens": 0.0,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    },
+    {
+      "mode": "SoloSpec (Untrained LoRA)",
+      "total_tokens": 54,
+      "total_forward_passes": 98,
+      "tokens_per_pass": 0.551,
+      "pass_speedup_vs_ar": 0.551,
+      "mean_accepted_draft_tokens": 0.062,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    },
+    {
+      "mode": "SoloSpec (CE-only LoRA)",
+      "total_tokens": 54,
+      "total_forward_passes": 52,
+      "tokens_per_pass": 1.038,
+      "pass_speedup_vs_ar": 1.038,
+      "mean_accepted_draft_tokens": 1.868,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    },
+    {
+      "mode": "SoloSpec (ExpLen LoRA)",
+      "total_tokens": 54,
+      "total_forward_passes": 48,
+      "tokens_per_pass": 1.125,
+      "pass_speedup_vs_ar": 1.125,
+      "mean_accepted_draft_tokens": 1.708,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    },
+    {
+      "mode": "SoloSpec + PredCarry + LiteTree",
+      "total_tokens": 54,
+      "total_forward_passes": 48,
+      "tokens_per_pass": 1.125,
+      "pass_speedup_vs_ar": 1.125,
+      "mean_accepted_draft_tokens": 1.804,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    },
+    {
+      "mode": "SoloSpec + Lossy INT4 Draft",
+      "total_tokens": 54,
+      "total_forward_passes": 54,
+      "tokens_per_pass": 1.0,
+      "pass_speedup_vs_ar": 1.0,
+      "mean_accepted_draft_tokens": 1.573,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    },
+    {
+      "mode": "SoloSpec One-Pass (Full)",
+      "total_tokens": 54,
+      "total_forward_passes": 33,
+      "tokens_per_pass": 1.636,
+      "pass_speedup_vs_ar": 1.636,
+      "mean_accepted_draft_tokens": 1.804,
+      "exact_ar_match": "6/6",
+      "all_exact": true
+    }
+  ],
+  "traces": {
+    "AR Baseline (1 tok/pass)": [
+      {
+        "mode": "ar_baseline",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 10,
+        "draft_passes": 0,
+        "verify_passes": 10,
+        "tokens_per_pass": 1.0,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 5.07,
+        "steps": []
+      },
+      {
+        "mode": "ar_baseline",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 12,
+        "draft_passes": 0,
+        "verify_passes": 12,
+        "tokens_per_pass": 1.0,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 5.677,
+        "steps": []
+      },
+      {
+        "mode": "ar_baseline",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 8,
+        "draft_passes": 0,
+        "verify_passes": 8,
+        "tokens_per_pass": 1.0,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 4.883,
+        "steps": []
+      },
+      {
+        "mode": "ar_baseline",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 8,
+        "draft_passes": 0,
+        "verify_passes": 8,
+        "tokens_per_pass": 1.0,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 4.901,
+        "steps": []
+      },
+      {
+        "mode": "ar_baseline",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 10,
+        "draft_passes": 0,
+        "verify_passes": 10,
+        "tokens_per_pass": 1.0,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 5.648,
+        "steps": []
+      },
+      {
+        "mode": "ar_baseline",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 6,
+        "draft_passes": 0,
+        "verify_passes": 6,
+        "tokens_per_pass": 1.0,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 4.134,
+        "steps": []
+      }
+    ],
+    "SoloSpec (Untrained LoRA)": [
+      {
+        "mode": "SoloSpec (Untrained LoRA)",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 19,
+        "draft_passes": 9,
+        "verify_passes": 10,
+        "tokens_per_pass": 0.5263,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 35.315,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "verify",
+              "retry",
+              "retry",
+              "commit"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "retry",
+              "retry",
+              "commit",
+              "commit"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ":",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "{",
+              "{",
+              "error",
+              "verify"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "return",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "verify",
+              "20",
+              "<PAD>",
+              "<PAD>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "db",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "verify",
+              "fetch_order",
+              "fetch_order",
+              "fetch_order"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "fetch_token",
+              "fetch_token",
+              "<PAD>",
+              "fetch_token"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "query",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              "get",
+              "get",
+              "save_token"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "(",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 7,
+            "drafted_tokens": [
+              "<PAD>",
+              "<PAD>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "user_id",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 8,
+            "drafted_tokens": [
+              "execute"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (Untrained LoRA)",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 23,
+        "draft_passes": 11,
+        "verify_passes": 12,
+        "tokens_per_pass": 0.5217,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 47.201,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "10",
+              "10",
+              "done",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "retry",
+              "retry",
+              "retry",
+              "retry"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "total",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "retry",
+              "retry",
+              "retry",
+              "retry"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "done",
+              "done",
+              "done",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ":",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "verify",
+              "{",
+              "total",
+              "}"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "return",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "<PAD>",
+              "<PAD>",
+              "<PAD>",
+              "<PAD>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "db",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              "fetch_token",
+              "fetch_order",
+              "fetch_order",
+              "fetch_order"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 7,
+            "drafted_tokens": [
+              "fetch_token",
+              "fetch_token",
+              "done",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "query",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 8,
+            "drafted_tokens": [
+              "get",
+              "user_id",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "(",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 9,
+            "drafted_tokens": [
+              "<PAD>",
+              ")"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "user_id",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 10,
+            "drafted_tokens": [
+              "execute"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (Untrained LoRA)",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 15,
+        "draft_passes": 7,
+        "verify_passes": 8,
+        "tokens_per_pass": 0.5333,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 27.361,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "{",
+              "{",
+              "10",
+              "10"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "answer",
+              "20",
+              "20",
+              "verify"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "status",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "cache",
+              "cache",
+              "cache",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "=",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "commit",
+              "get",
+              "done",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "pending",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "fetch_token",
+              "fetch_token",
+              "10"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "LIMIT",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "fetch_order",
+              "fetch_order"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "20",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              "}"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (Untrained LoRA)",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 15,
+        "draft_passes": 7,
+        "verify_passes": 8,
+        "tokens_per_pass": 0.5333,
+        "mean_accepted_draft_tokens": 0.0,
+        "wall_ms": 27.422,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "(",
+              "{",
+              "(",
+              "("
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "answer",
+              "20",
+              "20",
+              "verify"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "status",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "pending",
+              "<EOS>",
+              "cache",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "=",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "commit",
+              "get",
+              "done",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "pending",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "fetch_token",
+              "fetch_token",
+              "10"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "LIMIT",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "fetch_order",
+              "fetch_order"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "20",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              "}"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (Untrained LoRA)",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 17,
+        "draft_passes": 8,
+        "verify_passes": 9,
+        "tokens_per_pass": 0.5882,
+        "mean_accepted_draft_tokens": 0.125,
+        "wall_ms": 31.814,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "retry",
+              "retry",
+              "retry",
+              "retry"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ":",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "{",
+              "{",
+              "error",
+              "}"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "200",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "commit",
+              "commit",
+              "commit",
+              "commit"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "retry",
+              "retry",
+              "retry",
+              "200"
+            ],
+            "accepted_tokens": [
+              "retry"
+            ],
+            "bonus_token": ":",
+            "accepted_count": 1,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "verify",
+              "{",
+              "total",
+              "agent"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "false",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "20",
+              "20",
+              "20"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              "200",
+              "200"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "cache",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 7,
+            "drafted_tokens": [
+              "{"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ":",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (Untrained LoRA)",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 9,
+        "draft_passes": 4,
+        "verify_passes": 5,
+        "tokens_per_pass": 0.6667,
+        "mean_accepted_draft_tokens": 0.25,
+        "wall_ms": 19.523,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "commit",
+              "{",
+              "commit",
+              "token"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "->",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "{",
+              "{",
+              "done",
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "audit",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done",
+              "done",
+              "done",
+              "->"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "->",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "done",
+              "{",
+              "done",
+              "->"
+            ],
+            "accepted_tokens": [
+              "done"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 1,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      }
+    ],
+    "SoloSpec (CE-only LoRA)": [
+      {
+        "mode": "SoloSpec (CE-only LoRA)",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 13,
+        "draft_passes": 6,
+        "verify_passes": 7,
+        "tokens_per_pass": 0.7692,
+        "mean_accepted_draft_tokens": 0.5,
+        "wall_ms": 28.104,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ",",
+              ":",
+              "(",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ":",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              "query",
+              "<EOS>",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "user_id",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "query",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "user_id",
+              "<EOS>",
+              ")"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "(",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "user_id"
+            ],
+            "bonus_token": ")",
+            "accepted_count": 1,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (CE-only LoRA)",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 17,
+        "draft_passes": 8,
+        "verify_passes": 9,
+        "tokens_per_pass": 0.7059,
+        "mean_accepted_draft_tokens": 0.375,
+        "wall_ms": 40.87,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              ":",
+              ":",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "code",
+              ":",
+              "hit",
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "total",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "WHERE",
+              "status"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "->",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ":",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "->",
+              ",",
+              "<EOS>",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "return",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "pending",
+              ".",
+              "<EOS>",
+              "<EOS>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "db",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              ".",
+              "query",
+              "<EOS>",
+              "true"
+            ],
+            "accepted_tokens": [
+              ".",
+              "query"
+            ],
+            "bonus_token": "(",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 7,
+            "drafted_tokens": [
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "user_id"
+            ],
+            "bonus_token": ")",
+            "accepted_count": 1,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (CE-only LoRA)",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 5,
+        "draft_passes": 2,
+        "verify_passes": 3,
+        "tokens_per_pass": 1.6,
+        "mean_accepted_draft_tokens": 3.0,
+        "wall_ms": 10.058,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "->"
+            ],
+            "accepted_tokens": [
+              "WHERE",
+              "status",
+              "="
+            ],
+            "bonus_token": "pending",
+            "accepted_count": 3,
+            "total_committed": 4,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "LIMIT",
+              "20",
+              "<EOS>"
+            ],
+            "accepted_tokens": [
+              "LIMIT",
+              "20",
+              "<EOS>"
+            ],
+            "bonus_token": "done",
+            "accepted_count": 3,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (CE-only LoRA)",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.1429,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 13.446,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "status",
+              "->",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "accepted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "bonus_token": "20",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "}"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (CE-only LoRA)",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.4286,
+        "mean_accepted_draft_tokens": 2.0,
+        "wall_ms": 14.375,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ",",
+              "cache",
+              ":",
+              "retry"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ":",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "200",
+              ",",
+              "retry",
+              ":"
+            ],
+            "accepted_tokens": [
+              "200",
+              ",",
+              "retry",
+              ":"
+            ],
+            "bonus_token": "false",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              ",",
+              "cache",
+              "<EOS>"
+            ],
+            "accepted_tokens": [
+              ",",
+              "cache"
+            ],
+            "bonus_token": ":",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (CE-only LoRA)",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 3,
+        "draft_passes": 1,
+        "verify_passes": 2,
+        "tokens_per_pass": 2.0,
+        "mean_accepted_draft_tokens": 4.0,
+        "wall_ms": 6.433,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "accepted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      }
+    ],
+    "SoloSpec (ExpLen LoRA)": [
+      {
+        "mode": "SoloSpec (ExpLen LoRA)",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 9,
+        "draft_passes": 4,
+        "verify_passes": 5,
+        "tokens_per_pass": 1.1111,
+        "mean_accepted_draft_tokens": 1.25,
+        "wall_ms": 21.159,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "token",
+              "}",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ":",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              "query",
+              "(",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "query",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "(",
+              "user_id"
+            ],
+            "bonus_token": ")",
+            "accepted_count": 3,
+            "total_committed": 4,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (ExpLen LoRA)",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 13,
+        "draft_passes": 6,
+        "verify_passes": 7,
+        "tokens_per_pass": 0.9231,
+        "mean_accepted_draft_tokens": 0.8333,
+        "wall_ms": 27.762,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "->",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "code",
+              ":",
+              "hit",
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "total",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "WHERE",
+              "status"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              ":",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "20",
+              "query",
+              "(",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "query",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "(",
+              "user_id"
+            ],
+            "bonus_token": ")",
+            "accepted_count": 3,
+            "total_committed": 4,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (ExpLen LoRA)",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.1429,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 10.743,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "accepted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "bonus_token": "LIMIT",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "->",
+              "<EOS>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "20",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (ExpLen LoRA)",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.1429,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 12.516,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "status",
+              "->",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "accepted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "bonus_token": "20",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (ExpLen LoRA)",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 9,
+        "draft_passes": 4,
+        "verify_passes": 5,
+        "tokens_per_pass": 1.1111,
+        "mean_accepted_draft_tokens": 1.5,
+        "wall_ms": 18.802,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ":",
+              "cache",
+              ":",
+              "retry"
+            ],
+            "accepted_tokens": [
+              ":"
+            ],
+            "bonus_token": "200",
+            "accepted_count": 1,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "->",
+              "retry",
+              ":",
+              "false"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "retry",
+              ":",
+              "true",
+              ","
+            ],
+            "accepted_tokens": [
+              "retry",
+              ":"
+            ],
+            "bonus_token": "false",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              ",",
+              "cache",
+              ":"
+            ],
+            "accepted_tokens": [
+              ",",
+              "cache",
+              ":"
+            ],
+            "bonus_token": "hit",
+            "accepted_count": 3,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec (ExpLen LoRA)",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 3,
+        "draft_passes": 1,
+        "verify_passes": 2,
+        "tokens_per_pass": 2.0,
+        "mean_accepted_draft_tokens": 4.0,
+        "wall_ms": 6.474,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "accepted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      }
+    ],
+    "SoloSpec + PredCarry + LiteTree": [
+      {
+        "mode": "SoloSpec + PredCarry + LiteTree",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 9,
+        "draft_passes": 4,
+        "verify_passes": 5,
+        "tokens_per_pass": 1.1111,
+        "mean_accepted_draft_tokens": 1.25,
+        "wall_ms": 24.267,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "token",
+              "}",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ":",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              "query",
+              "(",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "query",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "(",
+              "user_id"
+            ],
+            "bonus_token": ")",
+            "accepted_count": 3,
+            "total_committed": 4,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + PredCarry + LiteTree",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 15,
+        "draft_passes": 7,
+        "verify_passes": 8,
+        "tokens_per_pass": 0.8,
+        "mean_accepted_draft_tokens": 0.5714,
+        "wall_ms": 35.107,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "->",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "code",
+              ":",
+              "hit",
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "total",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "WHERE",
+              "status"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "FROM",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "20",
+              "query",
+              "(",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "LIMIT",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "("
+            ],
+            "bonus_token": "user_id",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + PredCarry + LiteTree",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.1429,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 11.542,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "accepted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "bonus_token": "LIMIT",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "->",
+              "<EOS>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "20",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + PredCarry + LiteTree",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.1429,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 14.29,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "status",
+              "->",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "accepted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "bonus_token": "20",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + PredCarry + LiteTree",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.4286,
+        "mean_accepted_draft_tokens": 2.3333,
+        "wall_ms": 14.316,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ":",
+              "cache",
+              ":",
+              "retry"
+            ],
+            "accepted_tokens": [
+              ":",
+              "200"
+            ],
+            "bonus_token": ",",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "retry",
+              ":",
+              "true",
+              ","
+            ],
+            "accepted_tokens": [
+              "retry",
+              ":",
+              "false",
+              ","
+            ],
+            "bonus_token": "cache",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              ":"
+            ],
+            "accepted_tokens": [
+              ":"
+            ],
+            "bonus_token": "hit",
+            "accepted_count": 1,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + PredCarry + LiteTree",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 3,
+        "draft_passes": 1,
+        "verify_passes": 2,
+        "tokens_per_pass": 2.0,
+        "mean_accepted_draft_tokens": 4.0,
+        "wall_ms": 6.967,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "accepted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      }
+    ],
+    "SoloSpec + Lossy INT4 Draft": [
+      {
+        "mode": "SoloSpec + Lossy INT4 Draft",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 11,
+        "draft_passes": 5,
+        "verify_passes": 6,
+        "tokens_per_pass": 0.9091,
+        "mean_accepted_draft_tokens": 0.8,
+        "wall_ms": 31.949,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ",",
+              "token",
+              "return",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ":",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              "query",
+              "(",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "cite",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "("
+            ],
+            "bonus_token": "user_id",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + Lossy INT4 Draft",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 15,
+        "draft_passes": 7,
+        "verify_passes": 8,
+        "tokens_per_pass": 0.8,
+        "mean_accepted_draft_tokens": 0.5714,
+        "wall_ms": 40.851,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "->",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "retry",
+              ":",
+              "FROM",
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "total",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "WHERE",
+              "status"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "=",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "20",
+              "query",
+              "<EOS>",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "query",
+              "(",
+              "token",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "("
+            ],
+            "bonus_token": "user_id",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + Lossy INT4 Draft",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.1429,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 13.793,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "accepted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "bonus_token": "LIMIT",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "->",
+              "<EOS>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "20",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "}"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + Lossy INT4 Draft",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 11,
+        "draft_passes": 5,
+        "verify_passes": 6,
+        "tokens_per_pass": 0.7273,
+        "mean_accepted_draft_tokens": 0.4,
+        "wall_ms": 31.985,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "status",
+              "->",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ",",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "status",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              "retry",
+              ":",
+              "20"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "=",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "->",
+              "done",
+              "20",
+              "<EOS>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "pending",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "->",
+              "20",
+              "<EOS>"
+            ],
+            "accepted_tokens": [
+              "LIMIT",
+              "20"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + Lossy INT4 Draft",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 7,
+        "draft_passes": 3,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.4286,
+        "mean_accepted_draft_tokens": 2.3333,
+        "wall_ms": 20.253,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ",",
+              "cache",
+              ":",
+              "retry"
+            ],
+            "accepted_tokens": [
+              ":"
+            ],
+            "bonus_token": "200",
+            "accepted_count": 1,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ",",
+              "retry",
+              ":",
+              "false"
+            ],
+            "accepted_tokens": [
+              ",",
+              "retry",
+              ":",
+              "false"
+            ],
+            "bonus_token": ",",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "cache",
+              ":"
+            ],
+            "accepted_tokens": [
+              "cache",
+              ":"
+            ],
+            "bonus_token": "hit",
+            "accepted_count": 2,
+            "total_committed": 2,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec + Lossy INT4 Draft",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 3,
+        "draft_passes": 1,
+        "verify_passes": 2,
+        "tokens_per_pass": 2.0,
+        "mean_accepted_draft_tokens": 4.0,
+        "wall_ms": 7.942,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "accepted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      }
+    ],
+    "SoloSpec One-Pass (Full)": [
+      {
+        "mode": "SoloSpec One-Pass (Full)",
+        "prompt": "def fetch_user (",
+        "generated_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "user_id ) : return db . query ( user_id )",
+        "tokens_generated": 10,
+        "forward_passes": 6,
+        "draft_passes": 1,
+        "verify_passes": 5,
+        "tokens_per_pass": 1.6667,
+        "mean_accepted_draft_tokens": 1.25,
+        "wall_ms": 22.411,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "token",
+              "}",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              ":",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              "query",
+              "(",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "query",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "(",
+              "user_id"
+            ],
+            "bonus_token": ")",
+            "accepted_count": 3,
+            "total_committed": 4,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec One-Pass (Full)",
+        "prompt": "def save_order (",
+        "generated_ids": [
+          21,
+          15,
+          23,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          6,
+          7,
+          8
+        ],
+        "generated_text": "order_id , total ) : return db . query ( user_id )",
+        "tokens_generated": 12,
+        "forward_passes": 9,
+        "draft_passes": 1,
+        "verify_passes": 8,
+        "tokens_per_pass": 1.3333,
+        "mean_accepted_draft_tokens": 0.5714,
+        "wall_ms": 35.108,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "->",
+              ":"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ",",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "code",
+              ":",
+              "hit",
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "total",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "->",
+              ":",
+              "WHERE",
+              "status"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 3,
+            "drafted_tokens": [
+              "FROM",
+              "return",
+              "cache",
+              "."
+            ],
+            "accepted_tokens": [
+              ":",
+              "return"
+            ],
+            "bonus_token": "db",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 4,
+            "drafted_tokens": [
+              "20",
+              "query",
+              "(",
+              "user_id"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ".",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 5,
+            "drafted_tokens": [
+              "LIMIT",
+              "(",
+              "user_id",
+              ","
+            ],
+            "accepted_tokens": [
+              "query",
+              "("
+            ],
+            "bonus_token": "user_id",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 6,
+            "drafted_tokens": [
+              ","
+            ],
+            "accepted_tokens": [],
+            "bonus_token": ")",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec One-Pass (Full)",
+        "prompt": "SELECT id , name FROM",
+        "generated_ids": [
+          33,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "users WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 5,
+        "draft_passes": 1,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.6,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 11.552,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "accepted_tokens": [
+              "WHERE",
+              "status",
+              "=",
+              "pending"
+            ],
+            "bonus_token": "LIMIT",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "->",
+              "<EOS>"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "20",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec One-Pass (Full)",
+        "prompt": "SELECT id , total FROM",
+        "generated_ids": [
+          40,
+          34,
+          35,
+          36,
+          42,
+          38,
+          43,
+          2
+        ],
+        "generated_text": "orders WHERE status = pending LIMIT 20",
+        "tokens_generated": 8,
+        "forward_passes": 5,
+        "draft_passes": 1,
+        "verify_passes": 4,
+        "tokens_per_pass": 1.6,
+        "mean_accepted_draft_tokens": 1.3333,
+        "wall_ms": 15.988,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "status",
+              "->",
+              "pending"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "WHERE",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "accepted_tokens": [
+              "status",
+              "=",
+              "pending",
+              "LIMIT"
+            ],
+            "bonus_token": "20",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": true,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              "done"
+            ],
+            "accepted_tokens": [],
+            "bonus_token": "<EOS>",
+            "accepted_count": 0,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec One-Pass (Full)",
+        "prompt": "{ status : ok ,",
+        "generated_ids": [
+          46,
+          9,
+          47,
+          15,
+          48,
+          9,
+          49,
+          15,
+          25,
+          9
+        ],
+        "generated_text": "code : 200 , retry : false , cache :",
+        "tokens_generated": 10,
+        "forward_passes": 5,
+        "draft_passes": 1,
+        "verify_passes": 4,
+        "tokens_per_pass": 2.0,
+        "mean_accepted_draft_tokens": 2.3333,
+        "wall_ms": 14.473,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              ":",
+              "cache",
+              ":",
+              "retry"
+            ],
+            "accepted_tokens": [
+              ":",
+              "200"
+            ],
+            "bonus_token": ",",
+            "accepted_count": 2,
+            "total_committed": 3,
+            "used_carry": false,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 2
+          },
+          {
+            "step_idx": 1,
+            "drafted_tokens": [
+              "retry",
+              ":",
+              "true",
+              ","
+            ],
+            "accepted_tokens": [
+              "retry",
+              ":",
+              "false",
+              ","
+            ],
+            "bonus_token": "cache",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": true,
+            "used_litetree_branch": true,
+            "forward_passes_this_step": 1
+          },
+          {
+            "step_idx": 2,
+            "drafted_tokens": [
+              ":"
+            ],
+            "accepted_tokens": [
+              ":"
+            ],
+            "bonus_token": "hit",
+            "accepted_count": 1,
+            "total_committed": 1,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 1
+          }
+        ]
+      },
+      {
+        "mode": "SoloSpec One-Pass (Full)",
+        "prompt": "agent plan -> verify ->",
+        "generated_ids": [
+          61,
+          59,
+          62,
+          59,
+          64,
+          2
+        ],
+        "generated_text": "execute -> audit -> done",
+        "tokens_generated": 6,
+        "forward_passes": 3,
+        "draft_passes": 1,
+        "verify_passes": 2,
+        "tokens_per_pass": 2.0,
+        "mean_accepted_draft_tokens": 4.0,
+        "wall_ms": 6.88,
+        "steps": [
+          {
+            "step_idx": 0,
+            "drafted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "accepted_tokens": [
+              "->",
+              "audit",
+              "->",
+              "done"
+            ],
+            "bonus_token": "<EOS>",
+            "accepted_count": 4,
+            "total_committed": 5,
+            "used_carry": false,
+            "used_litetree_branch": false,
+            "forward_passes_this_step": 2
+          }
+        ]
+      }
+    ]
+  }
+}

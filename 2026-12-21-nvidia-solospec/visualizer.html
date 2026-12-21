@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini-SoloSpec Trace Visualizer (arXiv:2612.23239)</title>
+  <style>
+    :root {
+      --bg: #0d1117; --card: #161b22; --border: #30363d;
+      --text: #e6edf3; --muted: #8b949e; --green: #3fb950;
+      --amber: #d29922; --blue: #58a6ff; --red: #f85149; --purple: #bc8cff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--blue); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .bar-bg { background: #21262d; border-radius: 4px; height: 10px; width: 120px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .bar-fill { background: linear-gradient(90deg, var(--blue), var(--green)); height: 100%; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; align-items: center; }
+    select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; }
+    .step { background: #0f141b; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+    .tok { display: inline-block; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin: 2px 3px 2px 0; border: 1px solid var(--border); }
+    .tok.acc { background: rgba(63,185,80,.18); border-color: var(--green); color: #7ee787; }
+    .tok.rej { background: rgba(248,81,73,.14); border-color: var(--red); color: #ffa198; text-decoration: line-through; }
+    .tok.bonus { background: rgba(210,153,34,.18); border-color: var(--amber); color: #f2cc60; }
+    .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 999px; margin-left: 6px; border: 1px solid var(--border); color: var(--purple); }
+    .err { color: var(--amber); padding: 14px; border: 1px dashed var(--amber); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mini-SoloSpec Trace Visualizer</h1>
+    <div class="sub">NVIDIA Research SoloSpec (arXiv:2612.23239) — 自草稿 LoRA + 共享 KV Cache + 无损推测解码本地复刻</div>
+    <div id="app">正在加载 runs/latest_trace.json ...</div>
+  </div>
+  <script>
+    async function load() {
+      const app = document.getElementById("app");
+      try {
+        const res = await fetch("./runs/latest_trace.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        render(data);
+      } catch (e) {
+        app.innerHTML = '<div class="err">无法直接读取 <code>runs/latest_trace.json</code>（请先运行 <code>python3 demo_benchmark.py</code>，再执行 <code>python3 -m http.server 8765</code> 后打开 <code>http://localhost:8765/visualizer.html</code>）。错误：' + e + '</div>';
+      }
+    }
+
+    function render(data) {
+      const app = document.getElementById("app");
+      const best = data.summary[data.summary.length - 1];
+      const maxSpd = Math.max(...data.summary.map(r => r.pass_speedup_vs_ar), 1);
+
+      let html = '<div class="grid">';
+      html += '<div class="card"><div class="kpi-label">Frozen AR Base Params</div><div class="kpi-val">' + data.base_params.toLocaleString() + '</div></div>';
+      html += '<div class="card"><div class="kpi-label">Self-Draft LoRA Params</div><div class="kpi-val">' + data.lora_params.toLocaleString() + ' (' + data.param_overhead_pct + '%)</div></div>';
+      html += '<div class="card"><div class="kpi-label">One-Pass Speedup vs AR</div><div class="kpi-val" style="color:var(--green)">' + best.pass_speedup_vs_ar.toFixed(2) + 'x</div></div>';
+      html += '<div class="card"><div class="kpi-label">Lossless Exact AR Match</div><div class="kpi-val" style="color:var(--green)">' + best.exact_ar_match + '</div></div>';
+      html += '</div>';
+
+      html += '<div class="card" style="margin-bottom:20px"><table><thead><tr><th>Mode</th><th>Tokens</th><th>Passes</th><th>Tok/Pass</th><th>Speedup</th><th>Mean Accepted</th><th>Exact AR</th></tr></thead><tbody>';
+      for (const r of data.summary) {
+        const pct = Math.round((r.pass_speedup_vs_ar / maxSpd) * 100);
+        html += '<tr><td>' + r.mode + '</td><td>' + r.total_tokens + '</td><td>' + r.total_forward_passes + '</td><td>' + r.tokens_per_pass.toFixed(2) + '</td><td><span class="bar-bg"><span class="bar-fill" style="width:' + pct + '%"></span></span>' + r.pass_speedup_vs_ar.toFixed(2) + 'x</td><td>' + r.mean_accepted_draft_tokens.toFixed(2) + '</td><td style="color:var(--green)">' + r.exact_ar_match + '</td></tr>';
+      }
+      html += '</tbody></table></div>';
+
+      const modes = Object.keys(data.traces).filter(m => m !== "AR Baseline (1 tok/pass)");
+      html += '<div class="card"><div class="controls"><strong>逐块草稿与验证 Trace：</strong><select id="modeSel">' + modes.map(m => '<option>' + m + '</option>').join('') + '</select><select id="promptSel"></select></div><div id="traceBox"></div></div>';
+      app.innerHTML = html;
+
+      const modeSel = document.getElementById("modeSel");
+      const promptSel = document.getElementById("promptSel");
+      const traceBox = document.getElementById("traceBox");
+      modeSel.value = modes[modes.length - 1];
+
+      function populatePrompts() {
+        const list = data.traces[modeSel.value];
+        promptSel.innerHTML = list.map((r, i) => '<option value="' + i + '">Prompt #' + (i + 1) + ': ' + r.prompt + '</option>').join('');
+        renderTrace();
+      }
+      function renderTrace() {
+        const item = data.traces[modeSel.value][Number(promptSel.value)];
+        let out = '<div style="margin-bottom:10px;color:var(--muted);font-size:13px">生成结果：<code>' + item.generated_text + '</code> ｜ 总前向次数：<b>' + item.forward_passes + '</b> ｜ 均值接收：<b>' + item.mean_accepted_draft_tokens + '</b></div>';
+        for (const st of item.steps) {
+          const accSetLen = st.accepted_tokens.length;
+          let badges = '';
+          if (st.used_carry) badges += '<span class="badge">PredCarry</span>';
+          if (st.used_litetree_branch) badges += '<span class="badge">LiteTree Hit</span>';
+          out += '<div class="step"><div style="font-size:12px;color:var(--muted);margin-bottom:5px">Step #' + (st.step_idx + 1) + ' (passes=' + st.forward_passes_this_step + ', accepted=' + st.accepted_count + '/' + st.drafted_tokens.length + ')' + badges + '</div>';
+          st.drafted_tokens.forEach((tk, idx) => {
+            const cls = idx < accSetLen ? 'acc' : 'rej';
+            out += '<span class="tok ' + cls + '">' + tk + '</span>';
+          });
+          if (st.bonus_token) out += '<span class="tok bonus">+ ' + st.bonus_token + ' (verifier)</span>';
+          out += '</div>';
+        }
+        traceBox.innerHTML = out;
+      }
+      modeSel.onchange = populatePrompts;
+      promptSel.onchange = renderTrace;
+      populatePrompts();
+    }
+    load();
+  <\/script>
+</body>
+</html>
