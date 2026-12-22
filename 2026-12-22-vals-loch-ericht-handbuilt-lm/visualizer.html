@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Loch-Ericht Visualizer — 零训练手写权重 Transformer</title>
+  <style>
+    :root { --bg: #0b1020; --card: #131b31; --text: #e6ecf8; --muted: #93a3c7; --accent: #5eead4; --accent2: #60a5fa; --warn: #fbbf24; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 26px; color: var(--accent); }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid #243154; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .metric { font-size: 26px; font-weight: 700; color: var(--accent2); }
+    .label { font-size: 13px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #243154; }
+    th { color: var(--muted); }
+    .zorv { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 2.1; }
+    .ch { display: inline-block; padding: 1px 3px; border-radius: 4px; margin: 1px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    .bar-label { width: 220px; font-size: 13px; color: var(--muted); }
+    .bar-track { flex: 1; background: #1c2747; height: 18px; border-radius: 9px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    code { background: #1c2747; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mini-Loch-Ericht：零训练手写权重 Transformer 可视化</h1>
+    <div class="sub">复刻 Vals AI × GPT-Ada "A Language Model Built by Hand"（纯 NumPy float32，零 PyTorch，零梯度，零 API Key）</div>
+    <div id="root">正在加载 <code>runs/latest_report.json</code> ...</div>
+  </div>
+  <script>
+    fetch("./runs/latest_report.json")
+      .then((r) => r.json())
+      .then((d) => {
+        const m = d.model;
+        const z = d.zorvantis;
+        const a = d.arithmetic;
+        const pw = d.position_and_washout;
+
+        const charSpans = z.text.split("").map((ch, idx) => {
+          const bits = z.per_char_bits[idx] ?? 0;
+          const intensity = Math.min(1, bits / 10);
+          const bg = bits < 1.5
+            ? "rgba(94, 234, 212, 0.35)"
+            : `rgba(251, 191, 36, ${(0.15 + intensity * 0.55).toFixed(2)})`;
+          const isZ1 = idx >= z.first_start && idx < z.first_start + 9;
+          const isZ2 = idx >= z.second_start && idx < z.second_start + 9;
+          const border = isZ1 ? "1px solid #fbbf24" : isZ2 ? "1px solid #5eead4" : "none";
+          const disp = ch === " " ? "&nbsp;" : ch;
+          return `<span class="ch" title="${ch}: ${bits} bits" style="background:${bg};border:${border}">${disp}</span>`;
+        }).join("");
+
+        document.getElementById("root").innerHTML = `
+          <div class="grid">
+            <div class="card"><div class="label">总参数 / 非零参数</div><div class="metric">${m.total_params.toLocaleString()} / ${m.nonzero_params.toLocaleString()}</div><div class="label">稀疏度 ${m.sparsity_pct}% 全零</div></div>
+            <div class="card"><div class="label">5-40 位精确加法（静默 Token）</div><div class="metric">${a.correct}/${a.total} (${a.accuracy_pct}%)</div><div class="label">平均 ${a.avg_silent_tokens} 个静默 Token</div></div>
+            <div class="card"><div class="label">新造词 Zorvantis 比特降幅</div><div class="metric">-${z.reduction_pct}%</div><div class="label">首次 ${z.first_bits} bits → 二次 ${z.second_bits} bits</div></div>
+            <div class="card"><div class="label">无位置编码 BOS 计数误差</div><div class="metric">${pw.max_pos_abs_error.toFixed(6)}</div><div class="label">±2^124 清洗: ${pw.scratch_before} → ${pw.scratch_after}</div></div>
+          </div>
+
+          <div class="card">
+            <h3>1. 新造词 "Zorvantis" 逐字符比特热力图（金框=首次出现，青框=二次出现）</h3>
+            <p class="label">模型权重全程冻结，仅靠 Layer 2 多阶后缀拷贝归纳头（Induction Heads）在上下文中锁住前文模式。</p>
+            <div class="zorv">${charSpans}</div>
+          </div>
+
+          <div class="card">
+            <h3>2. 字节级压缩对比（bits per byte，越低越好）</h3>
+            <table>
+              <thead><tr><th>数据集</th><th>字节数</th><th>Uniform</th><th>gzip -9</th><th>仅手写英文先验</th><th>完整手写 Transformer</th></tr></thead>
+              <tbody>
+                ${d.compression_bpb.map((r) => `
+                  <tr>
+                    <td>${r.name}</td><td>${r.bytes}</td><td>${r.uniform_bpb.toFixed(3)}</td>
+                    <td>${r.gzip_bpb.toFixed(3)}</td><td>${r.prior_only_bpb.toFixed(3)}</td>
+                    <td><strong>${r.full_model_bpb.toFixed(3)}</strong></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>3. 静默 Token 多位数精确加法抽样 Trace</h3>
+            <table>
+              <thead><tr><th>算式</th><th>输出</th><th>静默 Token 数</th><th>精确匹配</th></tr></thead>
+              <tbody>
+                ${a.samples.map((s) => `
+                  <tr>
+                    <td><code>${s.prompt}</code></td>
+                    <td><code>${s.predicted}</code></td>
+                    <td>${s.silent_token_count}</td>
+                    <td>${s.exact_match ? "✅ True" : "❌ False"}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>4. 逐层稀疏权重审计</h3>
+            <table>
+              <thead><tr><th>层名</th><th>注意力头数</th><th>总参数</th><th>非零参数</th><th>全零稀疏度</th></tr></thead>
+              <tbody>
+                ${m.per_layer.map((l) => `
+                  <tr>
+                    <td>${l.name}</td><td>${l.heads}</td><td>${l.total_params.toLocaleString()}</td>
+                    <td>${l.nonzero_params.toLocaleString()}</td><td>${l.sparsity_pct}%</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      })
+      .catch((e) => {
+        document.getElementById("root").textContent = "加载失败（请通过 python3 -m http.server 启动本地预览）: " + e;
+      });
+  </script>
+</body>
+</html>
