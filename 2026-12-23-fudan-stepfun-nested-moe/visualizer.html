@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Nested-MoE Visualizer (arXiv:2612.37744v1)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a30;
+      --border: #253055;
+      --text: #e6ecff;
+      --muted: #93a3cc;
+      --accent: #5eead4;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 26px; color: var(--accent); }
+    .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #fff; }
+    .metric-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-value { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .metric-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.highlight { background: rgba(94, 234, 212, 0.09); font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .controls { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+    button {
+      background: #1c2747; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 12px;
+    }
+    button.active { background: var(--accent); color: #09111f; font-weight: 700; border-color: var(--accent); }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .heatmap-wrap { overflow-x: auto; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .err { color: var(--rose); padding: 16px; background: #2a121c; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mini-Nested-MoE 实测可视化看板</h1>
+    <div class="subtitle" id="meta-line">Loading runs/latest_report.json ...</div>
+
+    <div class="grid" id="summary-cards"></div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2>精度-显存前沿曲线（Accuracy vs Routed-Expert Memory）</h2>
+        <div id="frontier-chart"></div>
+        <div class="legend" id="frontier-legend"></div>
+      </div>
+      <div class="card">
+        <h2>带符号跨专家 Gram 交互热力图（Eq. 2–3）</h2>
+        <div class="controls" id="layer-buttons"></div>
+        <div class="heatmap-wrap" id="gram-heatmap"></div>
+        <div class="metric-sub mono" id="gram-meta"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2>Stage 1（免训练）对比：Exact-Match / Closure / Ending-Position Retention</h2>
+      <div id="stage1-table"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2>Stage 2（轻量恢复）对比：Exact-Match / 教师准确率保持率</h2>
+        <div id="stage2-table"></div>
+      </div>
+      <div class="card">
+        <h2>前缀权重导出审计（Bit-Exact Check）</h2>
+        <div id="export-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const METHOD_LABELS = {
+      frequency_pruning: "Frequency Pruning",
+      routing_norm_pruning: "Routing-Norm Pruning",
+      width_sliced_supernet: "Width-Sliced Supernet",
+      static_backward_ablation: "Static Backward (No Recal/Eq.5)",
+      nested_moe_stage1: "Nested-MoE Stage 1",
+      width_sliced_joint_kd: "Width-Sliced + Joint KD",
+      conventional_joint_kd: "Conventional Joint KD",
+      nested_moe_stage2: "Nested-MoE Stage 2 (Eq. 6-7)"
+    };
+
+    function pct(v) { return (v * 100).toFixed(1) + "%"; }
+
+    function renderFrontierSVG(report) {
+      const budgets = report.config.budget_ladder;
+      const series = [
+        { key: "frequency_pruning", src: report.stage1, color: "#94a3b8", dash: "4,4", label: "S1 Frequency" },
+        { key: "static_backward_ablation", src: report.stage1, color: "#fbbf24", dash: "4,4", label: "S1 Static Backward" },
+        { key: "nested_moe_stage1", src: report.stage1, color: "#60a5fa", dash: "", label: "S1 Nested-MoE" },
+        { key: "conventional_joint_kd", src: report.stage2, color: "#c084fc", dash: "6,3", label: "S2 Conventional KD" },
+        { key: "nested_moe_stage2", src: report.stage2, color: "#5eead4", dash: "", label: "S2 Nested-MoE (Eq.7)" }
+      ];
+
+      const W = 520, H = 260, padL = 48, padR = 20, padT = 18, padB = 38;
+      const maxKB = Math.max(...budgets.map(b => report.stage1.nested_moe_stage1[String(b)].routed_kb));
+      const xOf = kb => padL + (kb / maxKB) * (W - padL - padR);
+      const yOf = em => H - padB - em * (H - padT - padB);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="260">`;
+      for (const yv of [0, 0.25, 0.5, 0.75, 1.0]) {
+        const y = yOf(yv);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#253055" stroke-width="1"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" fill="#93a3cc" font-size="11" text-anchor="end">${Math.round(yv * 100)}%</text>`;
+      }
+      for (const b of budgets) {
+        const kb = report.stage1.nested_moe_stage1[String(b)].routed_kb;
+        const x = xOf(kb);
+        svg += `<text x="${x}" y="${H - 14}" fill="#93a3cc" font-size="11" text-anchor="middle">M${b} (${Math.round(kb)}KB)</text>`;
+      }
+
+      for (const s of series) {
+        const pts = budgets.slice().reverse().map(b => {
+          const m = s.src[s.key][String(b)];
+          return [xOf(m.routed_kb), yOf(m.exact_match)];
+        });
+        const d = pts.map((p, i) => (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+        svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-dasharray="${s.dash}"/>`;
+        for (const [x, y] of pts) {
+          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${s.color}"/>`;
+        }
+      }
+      svg += "</svg>";
+      document.getElementById("frontier-chart").innerHTML = svg;
+      document.getElementById("frontier-legend").innerHTML = series
+        .map(s => `<span><span class="dot" style="background:${s.color}"></span>${s.label}</span>`)
+        .join("");
+    }
+
+    function renderGramHeatmap(diag) {
+      const G = diag.gram_matrix;
+      const E = G.length;
+      let maxAbs = 1e-6;
+      for (let i = 0; i < E; i++) {
+        for (let j = 0; j < E; j++) {
+          if (i !== j) maxAbs = Math.max(maxAbs, Math.abs(G[i][j]));
+        }
+      }
+      const cell = 16, pad = 22, size = pad + E * cell + 6;
+      let svg = `<svg viewBox="0 0 ${size} ${size}" width="${Math.min(size, 320)}" height="${Math.min(size, 320)}">`;
+      for (let i = 0; i < E; i++) {
+        svg += `<text x="${pad + i * cell + cell / 2}" y="14" fill="#93a3cc" font-size="9" text-anchor="middle">${i}</text>`;
+        svg += `<text x="16" y="${pad + i * cell + 11}" fill="#93a3cc" font-size="9" text-anchor="end">${i}</text>`;
+        for (let j = 0; j < E; j++) {
+          const v = G[i][j];
+          let fill = "#1e293b";
+          if (i === j) {
+            fill = "#38bdf8";
+          } else if (v < 0) {
+            const a = Math.min(1, Math.abs(v) / maxAbs);
+            fill = `rgba(251, 113, 133, ${(0.18 + 0.82 * a).toFixed(2)})`;
+          } else if (v > 0) {
+            const a = Math.min(1, v / maxAbs);
+            fill = `rgba(94, 234, 212, ${(0.15 + 0.75 * a).toFixed(2)})`;
+          }
+          svg += `<rect x="${pad + j * cell}" y="${pad + i * cell}" width="${cell - 1}" height="${cell - 1}" fill="${fill}"><title>G[${i},${j}] = ${v}</title></rect>`;
+        }
+      }
+      svg += "</svg>";
+      document.getElementById("gram-heatmap").innerHTML = svg;
+      document.getElementById("gram-meta").textContent =
+        `Layer ${diag.layer}: 负交互专家对 = ${diag.negative_offdiag_pairs}（粉红=负交互，青绿=正交互，蓝=对角线） | 嵌套前缀序 pi = [${diag.order_pi.join(", ")}]`;
+    }
+
+    function renderStage1Table(report) {
+      const budgets = report.config.budget_ladder;
+      let html = "<table><thead><tr><th>Method</th>";
+      for (const b of budgets) html += `<th>M${b} (EM / Cl / R_end)</th>`;
+      html += "</tr></thead><tbody>";
+      for (const [k, res] of Object.entries(report.stage1)) {
+        const cls = k === "nested_moe_stage1" ? "highlight" : "";
+        html += `<tr class="${cls}"><td>${METHOD_LABELS[k] || k}</td>`;
+        for (const b of budgets) {
+          const m = res[String(b)];
+          html += `<td>${pct(m.exact_match)} / ${pct(m.closure_rate)} / ${Number(m.end_retention).toFixed(3)}</td>`;
+        }
+        html += "</tr>";
+      }
+      html += "</tbody></table>";
+      document.getElementById("stage1-table").innerHTML = html;
+    }
+
+    function renderStage2Table(report) {
+      const budgets = report.config.budget_ladder;
+      let html = "<table><thead><tr><th>Method</th>";
+      for (const b of budgets) html += `<th>M${b} (EM / Ret)</th>`;
+      html += "</tr></thead><tbody>";
+      for (const [k, res] of Object.entries(report.stage2)) {
+        const cls = k === "nested_moe_stage2" ? "highlight" : "";
+        html += `<tr class="${cls}"><td>${METHOD_LABELS[k] || k}</td>`;
+        for (const b of budgets) {
+          const m = res[String(b)];
+          html += `<td>${pct(m.exact_match)} / ${m.teacher_acc_retention_pct.toFixed(1)}%</td>`;
+        }
+        html += "</tr>";
+      }
+      html += "</tbody></table>";
+      document.getElementById("stage2-table").innerHTML = html;
+    }
+
+    function renderExportTable(report) {
+      const ea = report.export_audit;
+      let html = "<table><thead><tr><th>Prefix</th><th>File</th><th>Size (KB)</th><th>Max Logit Diff</th><th>Bit-Exact</th></tr></thead><tbody>";
+      for (const p of ea.standalone_prefixes) {
+        html += `<tr><td>M${p.budget}</td><td class="mono">${p.path}</td><td>${p.kb}</td><td class="mono">${p.max_abs_logit_diff}</td><td>${p.bit_exact ? "YES" : "NO"}</td></tr>`;
+      }
+      html += `<tr class="highlight"><td>Shared (1x)</td><td class="mono">${ea.shared_checkpoint}</td><td>${ea.shared_kb}</td><td colspan="2">Saved ${ea.storage_saved_pct}% vs 4x (${ea.four_separate_kb} KB)</td></tr>`;
+      html += "</tbody></table>";
+      document.getElementById("export-table").innerHTML = html;
+    }
+
+    fetch("runs/latest_report.json")
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(report => {
+        document.getElementById("meta-line").textContent =
+          `${report.meta.paper} | Python ${report.meta.python_version} + NumPy ${report.meta.numpy_version} | Runtime ${report.meta.runtime_seconds.total}s`;
+
+        const tEval = report.teacher.test_eval;
+        const s1m4 = report.stage1.nested_moe_stage1["4"];
+        const s2m8 = report.stage2.nested_moe_stage2["8"];
+        const prot = report.stage2_protection_stats.nested_moe_stage2;
+        const ea = report.export_audit;
+
+        const cards = [
+          { label: "Teacher T_0 (M16)", val: pct(tEval.exact_match), sub: `Closure ${pct(tEval.closure_rate)} | L=${report.config.n_layers}, E=${report.config.n_experts}, k=${report.config.top_k}` },
+          { label: "Stage 1 M4 Closure", val: pct(s1m4.closure_rate), sub: `R_end=${s1m4.end_retention} (vs Freq 57.0%)` },
+          { label: "Stage 2 M8 (50% Mem)", val: pct(s2m8.exact_match), sub: `Teacher Retention ${s2m8.teacher_acc_retention_pct}%` },
+          { label: "Verifier Mask Rate", val: pct(prot.mask_activation_rate), sub: `Disruptions ${prot.small_budget_disruptions}/${prot.disruption_checks}` },
+          { label: "Shared Storage Saved", val: ea.storage_saved_pct + "%", sub: `${ea.shared_kb} KB vs ${ea.four_separate_kb} KB | bit-exact=${ea.all_bit_exact}` }
+        ];
+        document.getElementById("summary-cards").innerHTML = cards
+          .map(c => `<div class="card"><div class="metric-label">${c.label}</div><div class="metric-value">${c.val}</div><div class="metric-sub">${c.sub}</div></div>`)
+          .join("");
+
+        renderFrontierSVG(report);
+        renderStage1Table(report);
+        renderStage2Table(report);
+        renderExportTable(report);
+
+        const btnWrap = document.getElementById("layer-buttons");
+        report.stage1_diagnostics.forEach((d, i) => {
+          const btn = document.createElement("button");
+          btn.textContent = "Layer " + d.layer;
+          if (i === 0) btn.classList.add("active");
+          btn.onclick = () => {
+            btnWrap.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderGramHeatmap(d);
+          };
+          btnWrap.appendChild(btn);
+        });
+        renderGramHeatmap(report.stage1_diagnostics[0]);
+      })
+      .catch(err => {
+        document.getElementById("meta-line").innerHTML =
+          `<div class="err">无法加载 runs/latest_report.json（${err.message}）。请先运行 python3 demo_benchmark.py 并通过 python3 -m http.server 打开本页面。</div>`;
+      });
+  </script>
+</body>
+</html>
