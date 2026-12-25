@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mini-Puli-1.5 — Ternary (-1, 0, +1) Compression Visualizer</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; --orange:#d29922; --red:#f85149; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .sub { color:var(--muted); margin-bottom:20px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .kpi { font-size:28px; font-weight:700; color:var(--accent); }
+  .kpi.green { color:var(--green); }
+  .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  .bar-wrap { background:#21262d; border-radius:4px; height:10px; overflow:hidden; display:flex; }
+  .b-neg { background:#58a6ff; }
+  .b-zero { background:#484f58; }
+  .b-pos { background:#3fb950; }
+  .sample { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:10px; margin-top:10px; white-space:pre-wrap; }
+  .tag { display:inline-block; padding:2px 7px; border-radius:12px; font-size:11px; font-weight:600; margin-right:6px; }
+  .tag.ok { background:rgba(63,185,80,.2); color:var(--green); }
+  .tag.fail { background:rgba(248,81,73,.2); color:var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mini-Puli-1.5：三值权重（-1, 0, +1）压缩与工具调用复刻看板</h1>
+  <div class="sub">纯 Python + NumPy 复刻 Loyal Puli 1.5（2026-12-24）核心机制 · 零 API Key · 零 PyTorch</div>
+
+  <div class="grid" id="kpis"></div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3 style="margin-top:0;">模型方案对比（210 条未见测试题）</h3>
+    <table id="cmp-table">
+      <thead>
+        <tr>
+          <th>方案</th><th>体积 (KB)</th><th>整包压缩比</th><th>Exact%</th><th>Tool%</th><th>TOOL</th><th>RULE</th><th>REASON</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3 style="margin-top:0;">三值权重分布（-1 蓝 / 0 灰 / +1 绿）</h3>
+    <div id="sparsity-bars"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Mini-Puli-1.5 无乘法 Add/Sub 推理轨迹样本</h3>
+    <div id="samples"></div>
+  </div>
+</div>
+<script>
+const FALLBACK = {"date":"2026-12-25","total_elapsed_sec":83.49,"config":{"vocab_size":57,"max_seq_len":40,"d_model":64,"n_heads":4,"n_layers":3,"d_ff":192,"eps":0.00001},"parameters":{"total_params":170048,"ternary_linear_params":159744,"non_ternary_params":10304,"ternary_share_pct":93.94},"training":{"teacher_fp32":{"steps":540,"elapsed_sec":39.44,"initial_loss":4.3006,"final_loss":0.0015,"loss_curve":[4.3006,0.6087,0.1793,0.1873,0.1365,0.171,0.1357,0.0993,0.0737,0.0571,0.0428,0.0395,0.0272,0.0147,0.0062,0.0065,0.007,0.0025,0.0012,0.0008]},"puli_qat_kl":{"steps":340,"elapsed_sec":38.05,"initial_loss":1.8892,"final_loss":0.0012,"loss_curve":[1.8892,0.0575,0.0322,0.0446,0.0309,0.0121,0.0178,0.0152,0.0165,0.0097,0.0079,0.0118,0.0077,0.0015,0.0028,0.0032,0.0009,0.0009,0.0009,0.0015]}},"artifacts":{"fp16_bytes":340859,"q4_bytes":121435,"puli_2bit_bytes":66008,"puli_5trit_bytes":58036,"total_ratio_q4":2.81,"total_ratio_2bit":5.16,"total_ratio_5trit":5.87,"linear_only_ratio_2bit":8,"linear_only_ratio_5trit":10},"audit":{"max_abs_diff_addsub_vs_float":0.0000023172238612367835,"max_abs_diff_5trit_vs_2bit":0,"sparsity_overall":{"total":159744,"neg_frac":0.34376252003205127,"zero_frac":0.31371444310897434,"pos_frac":0.34252303685897434},"sparsity_per_tensor":{"l0.wq":{"total":4096,"neg_frac":0.3505859375,"zero_frac":0.3134765625,"pos_frac":0.3359375},"l0.wk":{"total":4096,"neg_frac":0.335205078125,"zero_frac":0.309326171875,"pos_frac":0.35546875},"l0.wv":{"total":4096,"neg_frac":0.3271484375,"zero_frac":0.31640625,"pos_frac":0.3564453125},"l0.wo":{"total":4096,"neg_frac":0.323486328125,"zero_frac":0.325927734375,"pos_frac":0.3505859375},"l0.w_gate":{"total":12288,"neg_frac":0.3467610677083333,"zero_frac":0.3123372395833333,"pos_frac":0.3409016927083333},"l0.w_up":{"total":12288,"neg_frac":0.346923828125,"zero_frac":0.3187662760416667,"pos_frac":0.3343098958333333},"l0.w_down":{"total":12288,"neg_frac":0.3474934895833333,"zero_frac":0.3153483072916667,"pos_frac":0.337158203125},"l1.wq":{"total":4096,"neg_frac":0.340576171875,"zero_frac":0.310546875,"pos_frac":0.348876953125},"l1.wk":{"total":4096,"neg_frac":0.345458984375,"zero_frac":0.3095703125,"pos_frac":0.344970703125},"l1.wv":{"total":4096,"neg_frac":0.34228515625,"zero_frac":0.315673828125,"pos_frac":0.342041015625},"l1.wo":{"total":4096,"neg_frac":0.35302734375,"zero_frac":0.3076171875,"pos_frac":0.33935546875},"l1.w_gate":{"total":12288,"neg_frac":0.3463541666666667,"zero_frac":0.3138020833333333,"pos_frac":0.33984375},"l1.w_up":{"total":12288,"neg_frac":0.3509114583333333,"zero_frac":0.3077799479166667,"pos_frac":0.34130859375},"l1.w_down":{"total":12288,"neg_frac":0.3401692708333333,"zero_frac":0.31396484375,"pos_frac":0.3458658854166667},"l2.wq":{"total":4096,"neg_frac":0.345458984375,"zero_frac":0.31396484375,"pos_frac":0.340576171875},"l2.wk":{"total":4096,"neg_frac":0.347412109375,"zero_frac":0.31005859375,"pos_frac":0.342529296875},"l2.wv":{"total":4096,"neg_frac":0.34521484375,"zero_frac":0.3193359375,"pos_frac":0.33544921875},"l2.wo":{"total":4096,"neg_frac":0.3466796875,"zero_frac":0.31201171875,"pos_frac":0.34130859375},"l2.w_gate":{"total":12288,"neg_frac":0.3394368489583333,"zero_frac":0.314453125,"pos_frac":0.3461100260416667},"l2.w_up":{"total":12288,"neg_frac":0.3433430989583333,"zero_frac":0.3099772135416667,"pos_frac":0.3466796875},"l2.w_down":{"total":12288,"neg_frac":0.3400065104166667,"zero_frac":0.3172200520833333,"pos_frac":0.3427734375}}},"results":{"fp16_teacher":{"overall":{"exact_pct":80,"tool_pct":86.7,"format_pct":100,"ans_pct":80},"by_task":{"TOOL":{"exact_pct":80,"tool_pct":100,"format_pct":100,"ans_pct":80},"RULE":{"exact_pct":100,"tool_pct":100,"format_pct":100,"ans_pct":100},"REASON":{"exact_pct":60,"tool_pct":60,"format_pct":100,"ans_pct":60}},"eval_sec":1.01,"samples":[{"task":"REASON","prompt":"TASK REASON ADD 2 1","gold":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","pred":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","exact":true,"tool_ok":true},{"task":"RULE","prompt":"TASK RULE TIER VIP ITEM PHY DAYS 3 13","gold":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","pred":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL ADD 3 7 ADD 2","gold":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","pred":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL SUB 3 8 ADD 4","gold":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","pred":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL MAX 5 4 ADD 6","gold":"<think> STEP1 5 STEP2 11 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 11 </ans>","pred":"<think> STEP1 5 STEP2 13 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 13 </ans>","exact":false,"tool_ok":true},{"task":"REASON","prompt":"TASK REASON ADD 6 8","gold":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","pred":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","exact":true,"tool_ok":true}]},"ptq_naive_ternary":{"overall":{"exact_pct":0,"tool_pct":0,"format_pct":3.3,"ans_pct":0},"by_task":{"TOOL":{"exact_pct":0,"tool_pct":0,"format_pct":7.1,"ans_pct":0},"RULE":{"exact_pct":0,"tool_pct":0,"format_pct":0,"ans_pct":0},"REASON":{"exact_pct":0,"tool_pct":0,"format_pct":2.9,"ans_pct":0}},"eval_sec":1.84,"samples":[{"task":"REASON","prompt":"TASK REASON ADD 2 1","gold":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","pred":"4 DENY 6 DENY 4 STEP2 8 ADD 6 6 STEP2 4 2 </ans>","exact":false,"tool_ok":false},{"task":"RULE","prompt":"TASK RULE TIER VIP ITEM PHY DAYS 3 13","gold":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","pred":"<think> DIG ESCALATE ESCALATE </think> <call> DENY DIG ESCALATE 1 </call> ESCALATE </ans>","exact":false,"tool_ok":false},{"task":"TOOL","prompt":"TASK TOOL ADD 3 7 ADD 2","gold":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","pred":"<think> 6 9 <call> 11 </think> <call> 9 1 3 8 1 </call> 10 9 9 </think> 1 </think> 1 1 1 1 1","exact":false,"tool_ok":false},{"task":"TOOL","prompt":"TASK TOOL SUB 3 8 ADD 4","gold":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","pred":"<think> STEP1 10 STEP2 6 3 DENY </ans>","exact":false,"tool_ok":false},{"task":"TOOL","prompt":"TASK TOOL MAX 5 4 ADD 6","gold":"<think> STEP1 5 STEP2 11 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 11 </ans>","pred":"10 STEP2 11 </think> <call> verify 11 8 0 </call> 6 0 </ans>","exact":false,"tool_ok":false},{"task":"REASON","prompt":"TASK REASON ADD 6 8","gold":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","pred":"<think>","exact":false,"tool_ok":false}]},"ptq_plain_q4":{"overall":{"exact_pct":81.9,"tool_pct":86.7,"format_pct":100,"ans_pct":81.9},"by_task":{"TOOL":{"exact_pct":85.7,"tool_pct":100,"format_pct":100,"ans_pct":85.7},"RULE":{"exact_pct":100,"tool_pct":100,"format_pct":100,"ans_pct":100},"REASON":{"exact_pct":60,"tool_pct":60,"format_pct":100,"ans_pct":60}},"eval_sec":1.08,"samples":[{"task":"REASON","prompt":"TASK REASON ADD 2 1","gold":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","pred":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","exact":true,"tool_ok":true},{"task":"RULE","prompt":"TASK RULE TIER VIP ITEM PHY DAYS 3 13","gold":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","pred":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL ADD 3 7 ADD 2","gold":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","pred":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL SUB 3 8 ADD 4","gold":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","pred":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL MAX 5 4 ADD 6","gold":"<think> STEP1 5 STEP2 11 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 11 </ans>","pred":"<think> STEP1 5 STEP2 13 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 13 </ans>","exact":false,"tool_ok":true},{"task":"REASON","prompt":"TASK REASON ADD 6 8","gold":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","pred":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","exact":true,"tool_ok":true}]},"mini_puli_ternary":{"overall":{"exact_pct":85.2,"tool_pct":91,"format_pct":100,"ans_pct":85.2},"by_task":{"TOOL":{"exact_pct":82.9,"tool_pct":100,"format_pct":100,"ans_pct":82.9},"RULE":{"exact_pct":98.6,"tool_pct":98.6,"format_pct":100,"ans_pct":98.6},"REASON":{"exact_pct":74.3,"tool_pct":74.3,"format_pct":100,"ans_pct":74.3}},"eval_sec":0.96,"samples":[{"task":"REASON","prompt":"TASK REASON ADD 2 1","gold":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","pred":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","exact":true,"tool_ok":true},{"task":"RULE","prompt":"TASK RULE TIER VIP ITEM PHY DAYS 3 13","gold":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","pred":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL ADD 3 7 ADD 2","gold":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","pred":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL SUB 3 8 ADD 4","gold":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","pred":"<think> STEP1 11 STEP2 13 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 13 </ans>","exact":false,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL MAX 5 4 ADD 6","gold":"<think> STEP1 5 STEP2 11 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 11 </ans>","pred":"<think> STEP1 5 STEP2 13 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 13 </ans>","exact":false,"tool_ok":true},{"task":"REASON","prompt":"TASK REASON ADD 6 8","gold":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","pred":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","exact":true,"tool_ok":true}]},"mini_puli_ternary_q8kv":{"overall":{"exact_pct":85.2,"tool_pct":91,"format_pct":100,"ans_pct":85.2},"by_task":{"TOOL":{"exact_pct":82.9,"tool_pct":100,"format_pct":100,"ans_pct":82.9},"RULE":{"exact_pct":98.6,"tool_pct":98.6,"format_pct":100,"ans_pct":98.6},"REASON":{"exact_pct":74.3,"tool_pct":74.3,"format_pct":100,"ans_pct":74.3}},"eval_sec":1.07,"samples":[{"task":"REASON","prompt":"TASK REASON ADD 2 1","gold":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","pred":"<think> STEP1 3 STEP2 5 </think> <call> verify 5 1 </call> <ans> 5 </ans>","exact":true,"tool_ok":true},{"task":"RULE","prompt":"TASK RULE TIER VIP ITEM PHY DAYS 3 13","gold":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","pred":"<think> VIP PHY REFUND </think> <call> route REFUND 1 </call> <ans> REFUND </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL ADD 3 7 ADD 2","gold":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","pred":"<think> STEP1 10 STEP2 12 </think> <call> calc_a ADD 3 7 ; calc_b ADD 10 2 </call> <ans> 12 </ans>","exact":true,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL SUB 3 8 ADD 4","gold":"<think> STEP1 11 STEP2 15 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 15 </ans>","pred":"<think> STEP1 11 STEP2 13 </think> <call> calc_a SUB 3 8 ; calc_b ADD 11 4 </call> <ans> 13 </ans>","exact":false,"tool_ok":true},{"task":"TOOL","prompt":"TASK TOOL MAX 5 4 ADD 6","gold":"<think> STEP1 5 STEP2 11 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 11 </ans>","pred":"<think> STEP1 5 STEP2 13 </think> <call> calc_a MAX 5 4 ; calc_b ADD 5 6 </call> <ans> 13 </ans>","exact":false,"tool_ok":true},{"task":"REASON","prompt":"TASK REASON ADD 6 8","gold":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","pred":"<think> STEP1 14 STEP2 0 </think> <call> verify 0 0 </call> <ans> 0 </ans>","exact":true,"tool_ok":true}]}},"retention_vs_fp16":{"exact_pct_kept":106.5,"tool_pct_kept":105,"by_task_exact_kept":{"TOOL":103.6,"RULE":98.6,"REASON":123.8},"by_task_tool_kept":{"TOOL":100,"RULE":98.6,"REASON":123.8}}};
+function render(data) {
+  const art = data.artifacts;
+  const puli = data.results.mini_puli_ternary;
+  const fp16 = data.results.fp16_teacher;
+  const ptq = data.results.ptq_naive_ternary;
+  const sp = data.audit.sparsity_overall;
+
+  document.getElementById("kpis").innerHTML = [
+    ["线性层压缩比 (2-bit / 5-trit)", art.linear_only_ratio_2bit + "× / " + art.linear_only_ratio_5trit + "×", ""],
+    ["Mini-Puli-1.5 工具调用准确率", puli.overall.tool_pct + "% (FP16: " + fp16.overall.tool_pct + "%)", "green"],
+    ["朴素 PTQ 三值 Exact (对照)", ptq.overall.exact_pct + "% (无 QAT 直接坍塌)", ""],
+    ["精确零权重稀疏度", (sp.zero_frac * 100).toFixed(1) + "%", "green"],
+  ].map(([l, v, c]) => '<div class="card"><div class="label">' + l + '</div><div class="kpi ' + c + '">' + v + '</div></div>').join("");
+
+  const rows = [
+    ["FP16 Teacher (16-bit)", art.fp16_bytes, 1.0, fp16],
+    ["Plain PTQ Q4 (4-bit)", art.q4_bytes, art.total_ratio_q4, data.results.ptq_plain_q4],
+    ["Naive PTQ Ternary (无 QAT)", art.puli_2bit_bytes, art.total_ratio_2bit, ptq],
+    ["Mini-Puli-1.5 (2-bit Add/Sub)", art.puli_2bit_bytes, art.total_ratio_2bit, puli],
+    ["Mini-Puli-1.5 (5-trit Add/Sub)", art.puli_5trit_bytes, art.total_ratio_5trit, puli],
+    ["Mini-Puli-1.5 (+ Q8 KV Cache)", art.puli_2bit_bytes, art.total_ratio_2bit, data.results.mini_puli_ternary_q8kv],
+  ];
+  document.querySelector("#cmp-table tbody").innerHTML = rows.map(([name, bytes, ratio, ev]) =>
+    "<tr><td>" + name + "</td><td>" + (bytes / 1024).toFixed(1) + "</td><td>" + ratio.toFixed(2) + "×</td><td>" +
+    ev.overall.exact_pct + "%</td><td>" + ev.overall.tool_pct + "%</td><td>" +
+    ev.by_task.TOOL.exact_pct + "%</td><td>" + ev.by_task.RULE.exact_pct + "%</td><td>" +
+    ev.by_task.REASON.exact_pct + "%</td></tr>"
+  ).join("");
+
+  const perT = data.audit.sparsity_per_tensor;
+  document.getElementById("sparsity-bars").innerHTML = Object.entries(perT).slice(0, 12).map(([k, s]) =>
+    '<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:12px;color:#8b949e;margin-bottom:3px;"><span>' + k + '</span><span>-1: ' +
+    (s.neg_frac*100).toFixed(1) + '% | 0: ' + (s.zero_frac*100).toFixed(1) + '% | +1: ' + (s.pos_frac*100).toFixed(1) + '%</span></div>' +
+    '<div class="bar-wrap"><div class="b-neg" style="width:' + (s.neg_frac*100) + '%"></div><div class="b-zero" style="width:' +
+    (s.zero_frac*100) + '%"></div><div class="b-pos" style="width:' + (s.pos_frac*100) + '%"></div></div></div>'
+  ).join("");
+
+  document.getElementById("samples").innerHTML = (puli.samples || []).map(s =>
+    '<div class="sample"><span class="tag ' + (s.exact ? "ok" : "fail") + '">' + s.task + (s.exact ? " EXACT" : " DIFF") + '</span>
+' +
+    'PROMPT: ' + s.prompt + '
+GOLD:   ' + s.gold + '
+PRED:   ' + s.pred + '</div>'
+  ).join("");
+}
+fetch("runs/latest_report.json").then(r => r.ok ? r.json() : FALLBACK).then(render).catch(() => render(FALLBACK));
+</script>
+</body>
+</html>
