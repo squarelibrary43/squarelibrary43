@@ -1,0 +1,459 @@
+{
+  "task": "Mini-Elastic-Quants recreation of Magnitude Elastic Quants EQ1-EQ4 nested planes",
+  "date": "2026-12-27",
+  "seed": 20261227,
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "teacher": {
+    "architecture": "MLP 256-256-256-8 (ReLU), synthetic 8-class data, 3 input outlier channels",
+    "params": 133120,
+    "fp32_eval_accuracy": 0.966796875,
+    "eval_samples": 2048,
+    "calibration_samples": 1024
+  },
+  "official_block_layout": {
+    "EQ1": {
+      "bytes_per_256_block": 35,
+      "bpw": 1.0938
+    },
+    "EQ2": {
+      "bytes_per_256_block": 68,
+      "bpw": 2.125
+    },
+    "EQ3": {
+      "bytes_per_256_block": 101,
+      "bpw": 3.1562
+    },
+    "EQ4": {
+      "bytes_per_256_block": 134,
+      "bpw": 4.1875
+    }
+  },
+  "rht256": {
+    "gaussian_with_outliers": {
+      "before": {
+        "max_abs": 83.66808319091797,
+        "rms": 2.4426823030670897,
+        "max_abs_over_rms": 34.252544052029336,
+        "excess_kurtosis": 276.9397382374061
+      },
+      "after": {
+        "max_abs": 10.194513320922852,
+        "rms": 2.442682300976937,
+        "max_abs_over_rms": 4.1734912955506385,
+        "excess_kurtosis": 0.07417406473429367
+      }
+    },
+    "teacher_weights": {
+      "before": {
+        "max_abs": 0.8949295920558948,
+        "rms": 0.09195720865368194,
+        "max_abs_over_rms": 9.732022156373514,
+        "excess_kurtosis": 1.4500052304297988
+      },
+      "after": {
+        "max_abs": 0.40824878215789795,
+        "rms": 0.09195720857848187,
+        "max_abs_over_rms": 4.439551705285547,
+        "excess_kurtosis": 0.022331535989391416
+      }
+    },
+    "eval_activations": {
+      "before": {
+        "max_abs": 1282.9527587890625,
+        "rms": 3.734211100948486,
+        "max_abs_over_rms": 343.56728211299935,
+        "excess_kurtosis": 27868.06755746228
+      },
+      "after": {
+        "max_abs": 88.55975341796875,
+        "rms": 3.734211101692455,
+        "max_abs_over_rms": 23.715786549354654,
+        "excess_kurtosis": 108.03680000018728
+      }
+    },
+    "roundtrip_max_abs_err_weights": 8.421297037486397e-08,
+    "roundtrip_max_abs_err_activations": 4.8041343688964844e-05,
+    "roundtrip_max_abs_err_activations_float64": 0.0
+  },
+  "results": {
+    "nested_EQ1_rht": {
+      "weight_mse": 0.003706488320419742,
+      "weight_rel_mse": 0.4383197868468018,
+      "before_qad": {
+        "forward_kl": 3.6806879826356016,
+        "top1_agreement": 0.470703125,
+        "ear": 0.4547017248358092,
+        "accuracy": 0.4736328125
+      },
+      "after_qad_ls": {
+        "forward_kl": 2.00853215176356,
+        "top1_agreement": 0.46875,
+        "ear": 0.40791532786511076,
+        "accuracy": 0.470703125
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.3063425445092207,
+        "top1_agreement": 0.92333984375,
+        "ear": 0.8543674286667878,
+        "accuracy": 0.9248046875
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.0484254360198975,
+        0.7523114681243896,
+        0.636688232421875
+      ]
+    },
+    "rtn_1bit_rht": {
+      "weight_mse": 0.003078534918504241,
+      "weight_rel_mse": 0.3640596307413708,
+      "metrics": {
+        "forward_kl": 2.4916961317913353,
+        "top1_agreement": 0.4443359375,
+        "ear": 0.391236490332149,
+        "accuracy": 0.44677734375
+      },
+      "file_bytes": 17160
+    },
+    "nested_EQ2_rht": {
+      "weight_mse": 0.0010380434670095647,
+      "weight_rel_mse": 0.12275635368677526,
+      "before_qad": {
+        "forward_kl": 0.676857231649646,
+        "top1_agreement": 0.873046875,
+        "ear": 0.8576416534443467,
+        "accuracy": 0.87548828125
+      },
+      "after_qad_ls": {
+        "forward_kl": 0.3993108603263129,
+        "top1_agreement": 0.90771484375,
+        "ear": 0.8820859500853042,
+        "accuracy": 0.8984375
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.09137611812152482,
+        "top1_agreement": 0.970703125,
+        "ear": 0.9633411360465499,
+        "accuracy": 0.96044921875
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.0740842819213867,
+        0.9622757434844971,
+        0.833251953125
+      ]
+    },
+    "rtn_2bit_rht": {
+      "weight_mse": 0.0016308342472541426,
+      "weight_rel_mse": 0.1928582684857751,
+      "metrics": {
+        "forward_kl": 1.124835987787288,
+        "top1_agreement": 0.787109375,
+        "ear": 0.7465708940195878,
+        "accuracy": 0.78759765625
+      },
+      "file_bytes": 33800
+    },
+    "nested_EQ3_rht": {
+      "weight_mse": 0.0003380336840533228,
+      "weight_rel_mse": 0.03997499507148383,
+      "before_qad": {
+        "forward_kl": 0.16258250173247293,
+        "top1_agreement": 0.9599609375,
+        "ear": 0.9537186468666778,
+        "accuracy": 0.95458984375
+      },
+      "after_qad_ls": {
+        "forward_kl": 0.16209980262178536,
+        "top1_agreement": 0.95751953125,
+        "ear": 0.9542268931664062,
+        "accuracy": 0.9462890625
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.025199472142832146,
+        "top1_agreement": 0.98486328125,
+        "ear": 0.9810716695645387,
+        "accuracy": 0.9677734375
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.0432243347167969,
+        1.0091381072998047,
+        0.943603515625
+      ]
+    },
+    "rtn_3bit_rht": {
+      "weight_mse": 0.00038746973565604974,
+      "weight_rel_mse": 0.045821175533372054,
+      "metrics": {
+        "forward_kl": 0.22434032006160123,
+        "top1_agreement": 0.947265625,
+        "ear": 0.9365359831128386,
+        "accuracy": 0.93798828125
+      },
+      "file_bytes": 50440
+    },
+    "nested_EQ4_rht": {
+      "weight_mse": 0.0001396176339215052,
+      "weight_rel_mse": 0.016510822711454994,
+      "before_qad": {
+        "forward_kl": 0.07680275719023008,
+        "top1_agreement": 0.9736328125,
+        "ear": 0.9709880367136259,
+        "accuracy": 0.970703125
+      },
+      "after_qad_ls": {
+        "forward_kl": 0.07617694196992374,
+        "top1_agreement": 0.97705078125,
+        "ear": 0.9745479477946835,
+        "accuracy": 0.96728515625
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.016313310520538967,
+        "top1_agreement": 0.98828125,
+        "ear": 0.9862644833335296,
+        "accuracy": 0.96484375
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.03326416015625,
+        1.0112590789794922,
+        0.9775390625
+      ]
+    },
+    "rtn_4bit_rht": {
+      "weight_mse": 0.00010292151211713491,
+      "weight_rel_mse": 0.012171233618786723,
+      "metrics": {
+        "forward_kl": 0.06427630021154929,
+        "top1_agreement": 0.98095703125,
+        "ear": 0.977073892338352,
+        "accuracy": 0.9658203125
+      },
+      "file_bytes": 67080
+    },
+    "nested_EQ1_no_rht": {
+      "weight_mse": 0.005040070176007514,
+      "weight_rel_mse": 0.596025751132101,
+      "before_qad": {
+        "forward_kl": 3.9271956989537715,
+        "top1_agreement": 0.39501953125,
+        "ear": 0.3841534062098588,
+        "accuracy": 0.3818359375
+      },
+      "after_qad_ls": {
+        "forward_kl": 1.879870287262481,
+        "top1_agreement": 0.4677734375,
+        "ear": 0.4176829940719824,
+        "accuracy": 0.4541015625
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.34645106224199834,
+        "top1_agreement": 0.91845703125,
+        "ear": 0.8311578704207293,
+        "accuracy": 0.91748046875
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.1891615390777588,
+        0.6776528358459473,
+        0.7371826171875
+      ]
+    },
+    "rtn_1bit_no_rht": {
+      "weight_mse": 0.00325835462571646,
+      "weight_rel_mse": 0.38532464736151995,
+      "metrics": {
+        "forward_kl": 0.8182651510941269,
+        "top1_agreement": 0.77587890625,
+        "ear": 0.6080538967861899,
+        "accuracy": 0.794921875
+      },
+      "file_bytes": 17160
+    },
+    "nested_EQ2_no_rht": {
+      "weight_mse": 0.001539293333082176,
+      "weight_rel_mse": 0.1820328751433582,
+      "before_qad": {
+        "forward_kl": 1.3992296412410674,
+        "top1_agreement": 0.80615234375,
+        "ear": 0.7785784684176966,
+        "accuracy": 0.79638671875
+      },
+      "after_qad_ls": {
+        "forward_kl": 0.7477108063989036,
+        "top1_agreement": 0.859375,
+        "ear": 0.8362791479825955,
+        "accuracy": 0.853515625
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.10346837084797625,
+        "top1_agreement": 0.96484375,
+        "ear": 0.9521213792128828,
+        "accuracy": 0.95751953125
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.1719980239868164,
+        0.8991427421569824,
+        0.88983154296875
+      ]
+    },
+    "rtn_2bit_no_rht": {
+      "weight_mse": 0.0023335500215587945,
+      "weight_rel_mse": 0.2759596306862687,
+      "metrics": {
+        "forward_kl": 0.970246789083623,
+        "top1_agreement": 0.82568359375,
+        "ear": 0.7970121824246263,
+        "accuracy": 0.83984375
+      },
+      "file_bytes": 33800
+    },
+    "nested_EQ3_no_rht": {
+      "weight_mse": 0.0004991142433455511,
+      "weight_rel_mse": 0.05902396819927113,
+      "before_qad": {
+        "forward_kl": 0.20492547568766567,
+        "top1_agreement": 0.95263671875,
+        "ear": 0.9449122563171665,
+        "accuracy": 0.95068359375
+      },
+      "after_qad_ls": {
+        "forward_kl": 0.21605080056538917,
+        "top1_agreement": 0.95361328125,
+        "ear": 0.9495617256384755,
+        "accuracy": 0.95166015625
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.05679991517505694,
+        "top1_agreement": 0.974609375,
+        "ear": 0.9727360506962993,
+        "accuracy": 0.96728515625
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.1424732208251953,
+        0.9883151054382324,
+        0.93621826171875
+      ]
+    },
+    "rtn_3bit_no_rht": {
+      "weight_mse": 0.0005474978434782696,
+      "weight_rel_mse": 0.06474568845405192,
+      "metrics": {
+        "forward_kl": 0.30177100226064707,
+        "top1_agreement": 0.95556640625,
+        "ear": 0.948447281588157,
+        "accuracy": 0.9697265625
+      },
+      "file_bytes": 50440
+    },
+    "nested_EQ4_no_rht": {
+      "weight_mse": 0.0002058352632066591,
+      "weight_rel_mse": 0.024341549438386192,
+      "before_qad": {
+        "forward_kl": 0.16807666222726353,
+        "top1_agreement": 0.96484375,
+        "ear": 0.9582871437970166,
+        "accuracy": 0.96484375
+      },
+      "after_qad_ls": {
+        "forward_kl": 0.15244087785661098,
+        "top1_agreement": 0.9677734375,
+        "ear": 0.9647005975968848,
+        "accuracy": 0.9677734375
+      },
+      "after_qad_ls_kl": {
+        "forward_kl": 0.039418559168017175,
+        "top1_agreement": 0.9814453125,
+        "ear": 0.9791996329112771,
+        "accuracy": 0.96484375
+      },
+      "qad_private_row_scale_bytes_fp16": 1040,
+      "qad_row_scale_mean": [
+        1.1267566680908203,
+        1.0133790969848633,
+        0.97222900390625
+      ]
+    },
+    "rtn_4bit_no_rht": {
+      "weight_mse": 0.00017799161323910667,
+      "weight_rel_mse": 0.021048830923241255,
+      "metrics": {
+        "forward_kl": 0.26538204303846963,
+        "top1_agreement": 0.94970703125,
+        "ear": 0.9438196716699555,
+        "accuracy": 0.951171875
+      },
+      "file_bytes": 67080
+    }
+  },
+  "storage": {
+    "nested_prefix_check": {
+      "file_bytes": {
+        "EQ1": 18200,
+        "EQ2": 35360,
+        "EQ3": 52520,
+        "EQ4": 69680
+      },
+      "prefix": {
+        "EQ1_is_byte_prefix_of_EQ2": true,
+        "EQ2_is_byte_prefix_of_EQ3": true,
+        "EQ3_is_byte_prefix_of_EQ4": true,
+        "EQ1_is_byte_prefix_of_EQ4": true,
+        "EQ2_is_byte_prefix_of_EQ4": true
+      },
+      "decode_from_file_matches": {
+        "EQ1": true,
+        "EQ2": true,
+        "EQ3": true,
+        "EQ4": true
+      },
+      "blocks_total": 520,
+      "bytes_per_block_measured": {
+        "EQ1": 35.0,
+        "EQ2": 68.0,
+        "EQ3": 101.0,
+        "EQ4": 134.0
+      },
+      "bpw_measured": {
+        "EQ1": 1.09375,
+        "EQ2": 2.125,
+        "EQ3": 3.15625,
+        "EQ4": 4.1875
+      },
+      "upgrade_by_appending_planes": {
+        "EQ1_bytes": 18200,
+        "append_plane1_bytes": 17160,
+        "append_plane2_bytes": 17160,
+        "append_plane3_bytes": 17160
+      },
+      "companion_bytes": {
+        "scale.f32": 12,
+        "row_scale.f16": 1040
+      }
+    },
+    "rtn_separate_file_bytes_rht": {
+      "1bit": 17160,
+      "2bit": 33800,
+      "3bit": 50440,
+      "4bit": 67080
+    },
+    "rtn_separate_total_bytes_rht": 168480,
+    "nested_single_EQ4_file_bytes_rht": 69680,
+    "rtn_separate_file_bytes_no_rht": {
+      "1bit": 17160,
+      "2bit": 33800,
+      "3bit": 50440,
+      "4bit": 67080
+    },
+    "rtn_separate_total_bytes_no_rht": 168480,
+    "nested_single_EQ4_file_bytes_no_rht": 69680
+  },
+  "timing_seconds": {
+    "train": 1.227,
+    "total": 4.492
+  }
+}

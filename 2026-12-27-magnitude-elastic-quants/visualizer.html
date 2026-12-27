@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Mini-Elastic-Quants 实测结果</title>
+<style>
+body{font-family:sans-serif;margin:24px;max-width:1100px}
+table{border-collapse:collapse;margin:8px 0 20px}
+td,th{border:1px solid #ccc;padding:4px 8px;font-size:13px}
+th{background:#f3f3f3}
+.bar{height:12px;background:#4a7bd0;display:inline-block}
+</style>
+</head>
+<body>
+<h1>Mini-Elastic-Quants（2026-12-27）</h1>
+<p>数据来自 <code>runs/latest_report.json</code>。请通过 <code>python3 -m http.server</code> 打开本页。</p>
+<div id="app">加载中…</div>
+<script>
+fetch("runs/latest_report.json").then(r=>r.json()).then(rep=>{
+  const R=rep.results; let h="";
+  for (const [tag,title] of [["rht","有 RHT256"],["no_rht","无 RHT256"]]){
+    h+=`<h2>${title}</h2><table><tr><th>方案</th><th>权重 MSE</th><th>Forward KL</th><th>KL 条形</th><th>Top-1</th><th>EAR</th><th>准确率</th></tr>`;
+    const rows=[];
+    for(let k=1;k<=4;k++){const r=R[`nested_EQ${k}_${tag}`];
+      rows.push([`嵌套 EQ${k} 未拟合`,r.weight_mse,r.before_qad]);
+      rows.push([`嵌套 EQ${k} +QAD-lite`,r.weight_mse,r.after_qad_ls_kl]);}
+    for(let k=1;k<=4;k++){const r=R[`rtn_${k}bit_${tag}`];rows.push([`独立 RTN ${k}-bit`,r.weight_mse,r.metrics]);}
+    for(const [n,mse,m] of rows){
+      h+=`<tr><td>${n}</td><td>${mse.toFixed(6)}</td><td>${m.forward_kl.toFixed(4)}</td><td><span class="bar" style="width:${Math.min(300,m.forward_kl*80)}px"></span></td><td>${(100*m.top1_agreement).toFixed(2)}%</td><td>${(100*m.ear).toFixed(2)}%</td><td>${(100*m.accuracy).toFixed(2)}%</td></tr>`;}
+    h+="</table>";
+  }
+  const pc=rep.storage.nested_prefix_check;
+  h+="<h2>前缀检查</h2><pre>"+JSON.stringify(pc,null,2)+"</pre>";
+  document.getElementById("app").innerHTML=h;
+}).catch(e=>{document.getElementById("app").textContent="无法读取 runs/latest_report.json："+e;});
+</script>
+</body>
+</html>
