@@ -1,0 +1,77 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>Mini-DT-OCR benchmark</title>
+<style>body{font-family:sans-serif;margin:24px;background:#fafafa;color:#222}table{border-collapse:collapse;background:#fff}
+td,th{border:1px solid #ccc;padding:6px 10px;text-align:right}td:first-child,td:nth-child(2){text-align:left}
+.avg{font-weight:bold;background:#eef}.pair{display:flex;gap:12px;flex-wrap:wrap}figure{margin:0}img{max-width:460px;border:1px solid #ddd}
+pre{background:#fff;border:1px solid #ddd;padding:10px;overflow:auto;white-space:pre-wrap}</style></head><body>
+<h1>Mini-DT-OCR：DT-OCR-1.0 两阶段文档解析本地复刻</h1>
+<p>Two-Stage Mini-DT-OCR vs Naive Single-Stage Baseline。阅读顺序准确率、TEDS、公式相似度越高越好；文本 NED 越低越好。</p>
+<table><tr><th>document</th><th>system</th><th>reading order</th><th>text NED</th><th>TEDS-S</th><th>TEDS</th><th>formula</th></tr>
+<tr><td>two_column_paper</td><td>two_stage</td><td>100.00%</td><td>0.0000</td><td>-</td><td>-</td><td>100.00%</td></tr><tr><td>two_column_paper</td><td>naive</td><td>60.00%</td><td>0.6235</td><td>-</td><td>-</td><td>50.00%</td></tr><tr><td>financial_merged_table</td><td>two_stage</td><td>100.00%</td><td>0.0000</td><td>100.00%</td><td>100.00%</td><td>-</td></tr><tr><td>financial_merged_table</td><td>naive</td><td>100.00%</td><td>0.1101</td><td>23.08%</td><td>17.14%</td><td>-</td></tr><tr><td>delivery_slip_rowspan</td><td>two_stage</td><td>100.00%</td><td>0.0000</td><td>100.00%</td><td>100.00%</td><td>-</td></tr><tr><td>delivery_slip_rowspan</td><td>naive</td><td>100.00%</td><td>0.1938</td><td>34.38%</td><td>22.49%</td><td>-</td></tr><tr><td>mixed_table_and_columns</td><td>two_stage</td><td>100.00%</td><td>0.0000</td><td>100.00%</td><td>100.00%</td><td>-</td></tr><tr><td>mixed_table_and_columns</td><td>naive</td><td>100.00%</td><td>0.4836</td><td>21.74%</td><td>10.41%</td><td>-</td></tr><tr><td>math_formula_sheet</td><td>two_stage</td><td>100.00%</td><td>0.0192</td><td>-</td><td>-</td><td>100.00%</td></tr><tr><td>math_formula_sheet</td><td>naive</td><td>10.00%</td><td>0.1827</td><td>-</td><td>-</td><td>30.92%</td></tr><tr class='avg'><td>AVERAGE</td><td>two_stage</td><td>100.00%</td><td>0.0038</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr class='avg'><td>AVERAGE</td><td>naive</td><td>74.00%</td><td>0.3187</td><td>26.40%</td><td>16.68%</td><td>40.46%</td></tr></table>
+<p>吞吐：two-stage 4.00 pages/s，naive 3.59 pages/s（CPU，含本机实测）。</p>
+<h2>Region mode</h2><ul><li><b>region_table</b> (table): <code>&lt;table&gt;&lt;tr&gt;&lt;th colspan=&quot;4&quot;&gt;Financial Summary 2026&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Q1&lt;/th&gt;&lt;th&gt;Q2&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Income&lt;/td&gt;&lt;td&gt;Sales&lt;/td&gt;&lt;td&gt;1,250&lt;/td&gt;&lt;td&gt;1,480&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Services&lt;/td&gt;&lt;td&gt;640&lt;/td&gt;&lt;td&gt;705&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Cost&lt;/td&gt;&lt;td&gt;Salaries&lt;/td&gt;&lt;td&gt;520&lt;/td&gt;&lt;td&gt;530&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Rent&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></li><li><b>region_formula</b> (formula): <code>\frac{a+b}{c}</code></li><li><b>region_text</b> (text): <code>Region mode reads one crop
+without running layout.</code></li></ul>
+<section><h3>two_column_paper</h3><div class='pair'><figure><img src='runs/two_column_paper.png'><figcaption>input</figcaption></figure><figure><img src='runs/annotated_two_column_paper.png'><figcaption>layout + reading order</figcaption></figure></div><pre># Two-Stage Document Parsing
+
+Abstract
+We study document parsing
+with a layout stage and a
+recognition stage. The layout
+stage finds regions and the
+reading order of columns.
+
+Results show that column
+order matters for reading.
+A flat scan mixes the two
+columns line by line.
+
+Method
+Each region is cropped and
+read by the recognizer.
+Tables become HTML and
+formulas become LaTeX in
+the final Markdown output.
+
+We evaluate on synthetic
+pages with known order,
+tables and formulas, and
+report edit distances.
+
+$$E = mc^{2}$$
+</pre></section><section><h3>financial_merged_table</h3><div class='pair'><figure><img src='runs/financial_merged_table.png'><figcaption>input</figcaption></figure><figure><img src='runs/annotated_financial_merged_table.png'><figcaption>layout + reading order</figcaption></figure></div><pre># Quarterly Financial Summary
+
+&lt;table&gt;&lt;tr&gt;&lt;th colspan=&quot;4&quot;&gt;Financial Summary 2026&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Q1&lt;/th&gt;&lt;th&gt;Q2&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Income&lt;/td&gt;&lt;td&gt;Sales&lt;/td&gt;&lt;td&gt;1,250&lt;/td&gt;&lt;td&gt;1,480&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Services&lt;/td&gt;&lt;td&gt;640&lt;/td&gt;&lt;td&gt;705&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Cost&lt;/td&gt;&lt;td&gt;Salaries&lt;/td&gt;&lt;td&gt;520&lt;/td&gt;&lt;td&gt;530&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Rent&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+Notes: values are in thousand USD.
+Income and Cost span two rows each.
+</pre></section><section><h3>delivery_slip_rowspan</h3><div class='pair'><figure><img src='runs/delivery_slip_rowspan.png'><figcaption>input</figcaption></figure><figure><img src='runs/annotated_delivery_slip_rowspan.png'><figcaption>layout + reading order</figcaption></figure></div><pre># Delivery Order Slip
+
+&lt;table&gt;&lt;tr&gt;&lt;th&gt;Store&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Qty&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan=&quot;3&quot;&gt;Alpha Mart&lt;/td&gt;&lt;td&gt;Apples&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;36.00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Pears&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;28.00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Plums&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;15.50&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td rowspan=&quot;3&quot;&gt;Beta Foods&lt;/td&gt;&lt;td&gt;Rice&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;90.00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Beans&lt;/td&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;18.00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Flour&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;22.50&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+Each store name spans three item rows.
+Driver: sign after checking quantities.
+</pre></section><section><h3>mixed_table_and_columns</h3><div class='pair'><figure><img src='runs/mixed_table_and_columns.png'><figcaption>input</figcaption></figure><figure><img src='runs/annotated_mixed_table_and_columns.png'><figcaption>layout + reading order</figcaption></figure></div><pre># Warehouse Throughput Report
+
+&lt;table&gt;&lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;Site&lt;/th&gt;&lt;th rowspan=&quot;2&quot;&gt;Orders&lt;/th&gt;&lt;th rowspan=&quot;2&quot;&gt;Hours&lt;/th&gt;&lt;th colspan=&quot;2&quot;&gt;Quality&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Pass&lt;/th&gt;&lt;th&gt;Fail&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;North&lt;/td&gt;&lt;td&gt;1,204&lt;/td&gt;&lt;td&gt;38&lt;/td&gt;&lt;td&gt;98%&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;South&lt;/td&gt;&lt;td&gt;986&lt;/td&gt;&lt;td&gt;35&lt;/td&gt;&lt;td&gt;97%&lt;/td&gt;&lt;td&gt;3%&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+Analysis Left
+North handled more orders
+than South in fewer extra
+hours. Pass rates stayed
+above 97% at both sites.
+
+Analysis Right
+Staffing can shift to the
+South site during peaks.
+Next quarter we will add
+one more packing lane.
+</pre></section><section><h3>math_formula_sheet</h3><div class='pair'><figure><img src='runs/math_formula_sheet.png'><figcaption>input</figcaption></figure><figure><img src='runs/annotated_math_formula_sheet.png'><figcaption>layout + reading order</figcaption></figure></div><pre># Algebra Formula Sheet
+
+Three display formulas are shown below.
+
+$$\frac{a+b}{c}$$
+
+$$x^{2} + y^{2} = z^{2}$$
+
+$$a_{1} + a_{2} = S$$
+</pre></section>
+</body></html>

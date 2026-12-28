@@ -1,0 +1,147 @@
+{
+  "documents": [
+    {
+      "document": "two_column_paper",
+      "two_stage": {
+        "reading_order": 1.0,
+        "text_ned": 0.0,
+        "table_teds_s": null,
+        "table_teds": null,
+        "formula_similarity": 1.0,
+        "seconds": 0.4386528899995028
+      },
+      "naive": {
+        "reading_order": 0.6,
+        "text_ned": 0.6235294117647059,
+        "table_teds_s": null,
+        "table_teds": null,
+        "formula_similarity": 0.5,
+        "seconds": 0.386063303994888
+      }
+    },
+    {
+      "document": "financial_merged_table",
+      "two_stage": {
+        "reading_order": 1.0,
+        "text_ned": 0.0,
+        "table_teds_s": 1.0,
+        "table_teds": 1.0,
+        "formula_similarity": null,
+        "seconds": 0.22045340700424276
+      },
+      "naive": {
+        "reading_order": 1.0,
+        "text_ned": 0.11009174311926606,
+        "table_teds_s": 0.23076923076923073,
+        "table_teds": 0.17137192232909482,
+        "formula_similarity": null,
+        "seconds": 0.443211108999094
+      }
+    },
+    {
+      "document": "delivery_slip_rowspan",
+      "two_stage": {
+        "reading_order": 1.0,
+        "text_ned": 0.0,
+        "table_teds_s": 1.0,
+        "table_teds": 1.0,
+        "formula_similarity": null,
+        "seconds": 0.21655112400185317
+      },
+      "naive": {
+        "reading_order": 1.0,
+        "text_ned": 0.19383259911894274,
+        "table_teds_s": 0.34375,
+        "table_teds": 0.22491324465008666,
+        "formula_similarity": null,
+        "seconds": 0.19286735200148541
+      }
+    },
+    {
+      "document": "mixed_table_and_columns",
+      "two_stage": {
+        "reading_order": 1.0,
+        "text_ned": 0.0,
+        "table_teds_s": 1.0,
+        "table_teds": 1.0,
+        "formula_similarity": null,
+        "seconds": 0.2841658670004108
+      },
+      "naive": {
+        "reading_order": 1.0,
+        "text_ned": 0.4835820895522388,
+        "table_teds_s": 0.21739130434782605,
+        "table_teds": 0.10408224102974106,
+        "formula_similarity": null,
+        "seconds": 0.2771126049992745
+      }
+    },
+    {
+      "document": "math_formula_sheet",
+      "two_stage": {
+        "reading_order": 1.0,
+        "text_ned": 0.019230769230769232,
+        "table_teds_s": null,
+        "table_teds": null,
+        "formula_similarity": 1.0,
+        "seconds": 0.08901652399799787
+      },
+      "naive": {
+        "reading_order": 0.1,
+        "text_ned": 0.18269230769230768,
+        "table_teds_s": null,
+        "table_teds": null,
+        "formula_similarity": 0.3092006033182504,
+        "seconds": 0.09326750499894843
+      }
+    }
+  ],
+  "region_mode": [
+    {
+      "name": "region_table",
+      "kind": "table",
+      "output": "<table><tr><th colspan=\"4\">Financial Summary 2026</th></tr><tr><th>Category</th><th>Item</th><th>Q1</th><th>Q2</th></tr><tr><td rowspan=\"2\">Income</td><td>Sales</td><td>1,250</td><td>1,480</td></tr><tr><td>Services</td><td>640</td><td>705</td></tr><tr><td rowspan=\"2\">Cost</td><td>Salaries</td><td>520</td><td>530</td></tr><tr><td>Rent</td><td>180</td><td>180</td></tr></table>",
+      "teds_s": 1.0,
+      "teds": 1.0
+    },
+    {
+      "name": "region_formula",
+      "kind": "formula",
+      "output": "\\frac{a+b}{c}",
+      "formula_similarity": 1.0,
+      "ground_truth": "\\frac{a + b}{c}"
+    },
+    {
+      "name": "region_text",
+      "kind": "text",
+      "output": "Region mode reads one crop\nwithout running layout.",
+      "text_ned": 0.0,
+      "ground_truth": "Region mode reads one crop\nwithout running layout."
+    }
+  ],
+  "aggregate": {
+    "two_stage": {
+      "reading_order": 1.0,
+      "text_ned": 0.0038461538461538464,
+      "table_teds_s": 1.0,
+      "table_teds": 1.0,
+      "formula_similarity": 1.0,
+      "pages_per_second": 4.0034376462580905,
+      "total_seconds": 1.2489266579868854
+    },
+    "naive": {
+      "reading_order": 0.74,
+      "text_ned": 0.3187456302494922,
+      "table_teds_s": 0.26397017837235226,
+      "table_teds": 0.16678913600297418,
+      "formula_similarity": 0.4046003016591252,
+      "pages_per_second": 3.590367204475316,
+      "total_seconds": 1.3926152160056517
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  }
+}

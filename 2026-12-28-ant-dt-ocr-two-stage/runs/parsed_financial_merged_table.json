@@ -1,0 +1,39 @@
+{
+  "regions": [
+    {
+      "bbox": [
+        297,
+        55,
+        944,
+        96
+      ],
+      "kind": "title",
+      "order": 1,
+      "content": "Quarterly Financial Summary"
+    },
+    {
+      "bbox": [
+        139,
+        169,
+        1102,
+        556
+      ],
+      "kind": "table",
+      "order": 2,
+      "content": "<table><tr><th colspan=\"4\">Financial Summary 2026</th></tr><tr><th>Category</th><th>Item</th><th>Q1</th><th>Q2</th></tr><tr><td rowspan=\"2\">Income</td><td>Sales</td><td>1,250</td><td>1,480</td></tr><tr><td>Services</td><td>640</td><td>705</td></tr><tr><td rowspan=\"2\">Cost</td><td>Salaries</td><td>520</td><td>530</td></tr><tr><td>Rent</td><td>180</td><td>180</td></tr></table>"
+    },
+    {
+      "bbox": [
+        142,
+        609,
+        681,
+        674
+      ],
+      "kind": "text",
+      "order": 3,
+      "content": "Notes: values are in thousand USD.\nIncome and Cost span two rows each."
+    }
+  ],
+  "markdown": "# Quarterly Financial Summary\n\n<table><tr><th colspan=\"4\">Financial Summary 2026</th></tr><tr><th>Category</th><th>Item</th><th>Q1</th><th>Q2</th></tr><tr><td rowspan=\"2\">Income</td><td>Sales</td><td>1,250</td><td>1,480</td></tr><tr><td>Services</td><td>640</td><td>705</td></tr><tr><td rowspan=\"2\">Cost</td><td>Salaries</td><td>520</td><td>530</td></tr><tr><td>Rent</td><td>180</td><td>180</td></tr></table>\n\nNotes: values are in thousand USD.\nIncome and Cost span two rows each.",
+  "num_regions": 3
+}

@@ -1,0 +1,61 @@
+{
+  "regions": [
+    {
+      "bbox": [
+        368,
+        58,
+        870,
+        96
+      ],
+      "kind": "title",
+      "order": 1,
+      "content": "Algebra Formula Sheet"
+    },
+    {
+      "bbox": [
+        121,
+        165,
+        724,
+        190
+      ],
+      "kind": "text",
+      "order": 2,
+      "content": "Three display formulas are shown below."
+    },
+    {
+      "bbox": [
+        566,
+        284,
+        674,
+        369
+      ],
+      "kind": "formula",
+      "order": 3,
+      "content": "\\frac{a+b}{c}"
+    },
+    {
+      "bbox": [
+        513,
+        539,
+        725,
+        576
+      ],
+      "kind": "formula",
+      "order": 4,
+      "content": "x^{2} + y^{2} = z^{2}"
+    },
+    {
+      "bbox": [
+        521,
+        776,
+        719,
+        808
+      ],
+      "kind": "formula",
+      "order": 5,
+      "content": "a_{1} + a_{2} = S"
+    }
+  ],
+  "markdown": "# Algebra Formula Sheet\n\nThree display formulas are shown below.\n\n$$\\frac{a+b}{c}$$\n\n$$x^{2} + y^{2} = z^{2}$$\n\n$$a_{1} + a_{2} = S$$",
+  "num_regions": 5
+}

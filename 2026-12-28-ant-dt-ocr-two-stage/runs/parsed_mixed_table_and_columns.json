@@ -1,0 +1,50 @@
+{
+  "regions": [
+    {
+      "bbox": [
+        295,
+        58,
+        942,
+        96
+      ],
+      "kind": "title",
+      "order": 1,
+      "content": "Warehouse Throughput Report"
+    },
+    {
+      "bbox": [
+        119,
+        159,
+        1122,
+        402
+      ],
+      "kind": "table",
+      "order": 2,
+      "content": "<table><tr><th rowspan=\"2\">Site</th><th rowspan=\"2\">Orders</th><th rowspan=\"2\">Hours</th><th colspan=\"2\">Quality</th></tr><tr><th>Pass</th><th>Fail</th></tr><tr><td>North</td><td>1,204</td><td>38</td><td>98%</td><td>2%</td></tr><tr><td>South</td><td>986</td><td>35</td><td>97%</td><td>3%</td></tr></table>"
+    },
+    {
+      "bbox": [
+        81,
+        475,
+        469,
+        655
+      ],
+      "kind": "text",
+      "order": 3,
+      "content": "Analysis Left\nNorth handled more orders\nthan South in fewer extra\nhours. Pass rates stayed\nabove 97% at both sites."
+    },
+    {
+      "bbox": [
+        681,
+        475,
+        1070,
+        660
+      ],
+      "kind": "text",
+      "order": 4,
+      "content": "Analysis Right\nStaffing can shift to the\nSouth site during peaks.\nNext quarter we will add\none more packing lane."
+    }
+  ],
+  "markdown": "# Warehouse Throughput Report\n\n<table><tr><th rowspan=\"2\">Site</th><th rowspan=\"2\">Orders</th><th rowspan=\"2\">Hours</th><th colspan=\"2\">Quality</th></tr><tr><th>Pass</th><th>Fail</th></tr><tr><td>North</td><td>1,204</td><td>38</td><td>98%</td><td>2%</td></tr><tr><td>South</td><td>986</td><td>35</td><td>97%</td><td>3%</td></tr></table>\n\nAnalysis Left\nNorth handled more orders\nthan South in fewer extra\nhours. Pass rates stayed\nabove 97% at both sites.\n\nAnalysis Right\nStaffing can shift to the\nSouth site during peaks.\nNext quarter we will add\none more packing lane.",
+  "num_regions": 4
+}

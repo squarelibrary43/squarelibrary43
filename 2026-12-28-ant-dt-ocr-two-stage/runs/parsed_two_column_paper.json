@@ -1,0 +1,72 @@
+{
+  "regions": [
+    {
+      "bbox": [
+        309,
+        55,
+        930,
+        96
+      ],
+      "kind": "title",
+      "order": 1,
+      "content": "Two-Stage Document Parsing"
+    },
+    {
+      "bbox": [
+        80,
+        175,
+        531,
+        400
+      ],
+      "kind": "text",
+      "order": 2,
+      "content": "Abstract\nWe study document parsing\nwith a layout stage and a\nrecognition stage. The layout\nstage finds regions and the\nreading order of columns."
+    },
+    {
+      "bbox": [
+        81,
+        455,
+        480,
+        600
+      ],
+      "kind": "text",
+      "order": 3,
+      "content": "Results show that column\norder matters for reading.\nA flat scan mixes the two\ncolumns line by line."
+    },
+    {
+      "bbox": [
+        681,
+        175,
+        1084,
+        400
+      ],
+      "kind": "text",
+      "order": 4,
+      "content": "Method\nEach region is cropped and\nread by the recognizer.\nTables become HTML and\nformulas become LaTeX in\nthe final Markdown output."
+    },
+    {
+      "bbox": [
+        680,
+        455,
+        1053,
+        600
+      ],
+      "kind": "text",
+      "order": 5,
+      "content": "We evaluate on synthetic\npages with known order,\ntables and formulas, and\nreport edit distances."
+    },
+    {
+      "bbox": [
+        558,
+        679,
+        682,
+        709
+      ],
+      "kind": "formula",
+      "order": 6,
+      "content": "E = mc^{2}"
+    }
+  ],
+  "markdown": "# Two-Stage Document Parsing\n\nAbstract\nWe study document parsing\nwith a layout stage and a\nrecognition stage. The layout\nstage finds regions and the\nreading order of columns.\n\nResults show that column\norder matters for reading.\nA flat scan mixes the two\ncolumns line by line.\n\nMethod\nEach region is cropped and\nread by the recognizer.\nTables become HTML and\nformulas become LaTeX in\nthe final Markdown output.\n\nWe evaluate on synthetic\npages with known order,\ntables and formulas, and\nreport edit distances.\n\n$$E = mc^{2}$$",
+  "num_regions": 6
+}
