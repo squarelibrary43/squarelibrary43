@@ -1,0 +1,265 @@
+{
+  "environment": {
+    "date": "2026-12-29 19:42 UTC+8",
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.12.120+-x86_64-with-glibc2.41",
+    "device": "CPU",
+    "seed": 42
+  },
+  "settings": {
+    "width": 128,
+    "height": 80,
+    "frames": 25,
+    "fps": 25.0,
+    "steps": 16
+  },
+  "parameters": {
+    "official": {
+      "published_total_params": 482000000000,
+      "published_active_params": 27000000000,
+      "published_active_ratio": 0.056016597510373446,
+      "published_weights_gb": 965,
+      "checkpoint_shards": 41,
+      "gpus": 8,
+      "gpu_memory_gb": 240,
+      "weights_per_gpu_gb": 146,
+      "peak_memory_per_gpu_gb": [
+        195,
+        233
+      ],
+      "analytical": {
+        "total_params": 482237251584,
+        "active_params_per_token": 26827063296,
+        "active_ratio": 0.0556304250820139,
+        "bf16_bytes": 964474503168,
+        "fp32_bytes": 1928949006336
+      }
+    },
+    "mini": {
+      "total_params": 1096848,
+      "weight_bytes": 4387392,
+      "active_params_by_modality": {
+        "text": 457104,
+        "video": 446864,
+        "audio": 448912
+      },
+      "active_params_per_token": 450960.0,
+      "active_ratio": 0.4111417443437924,
+      "process_peak_rss_bytes": 163586048
+    },
+    "parameter_reduction_factor": 439441.0164398349
+  },
+  "cfg": {
+    "cfg_free": {
+      "cfg_scale": 1.0,
+      "steps": 16,
+      "nfe": 16,
+      "sampling_seconds": 2.8057537900022,
+      "av_sync_pearson": 0.9162631120325583,
+      "video_rmse": 6.96162885560625e-07,
+      "audio_rmse": 7.787214144627796e-07,
+      "color_error": 0.06369011104106903
+    },
+    "cfg": {
+      "cfg_scale": 3.0,
+      "steps": 16,
+      "nfe": 32,
+      "sampling_seconds": 4.98866854699736,
+      "av_sync_pearson": 0.9162658493283686,
+      "video_rmse": 7.292802592928638e-07,
+      "audio_rmse": 8.215630487029557e-07,
+      "color_error": 0.06368979066610336
+    },
+    "speedup": 1.778013653505017,
+    "decoded_frame_psnr_between_methods_db": 94.43169075796118
+  },
+  "rope": {
+    "aligned": {
+      "mean_same_time_attention": 0.699360728263855,
+      "top1_same_time_accuracy": 1.0,
+      "expected_time_error_seconds": 0.04927452653646469,
+      "actual_dit_near_time_attention": 0.13734251428437172,
+      "actual_dit_expected_time_error_seconds": 0.32977534196012825
+    },
+    "unaligned": {
+      "mean_same_time_attention": 0.027505965903401375,
+      "top1_same_time_accuracy": 0.0,
+      "expected_time_error_seconds": 0.36086776852607727,
+      "actual_dit_near_time_attention": 0.1743059136052914,
+      "actual_dit_expected_time_error_seconds": 0.32352369798647057
+    },
+    "note": "Controlled probe uses equal temporal query/key features; actual DiT values come from layer 0 of the fixed random model. Audio token count differs in the actual DiT.",
+    "uniform_baseline": 0.14285714285714285
+  },
+  "mhc": {
+    "layers": 40,
+    "norm_history": {
+      "constrained": [
+        3.7337611210141746,
+        2.039005496596018,
+        1.907679529835739,
+        1.9064433560659921,
+        1.9064344621426752,
+        1.9064341458548142,
+        1.906434115769387,
+        1.9064341156257627,
+        1.9064341156250075,
+        1.9064341156249813,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249807,
+        1.9064341156249807,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249807,
+        1.9064341156249807,
+        1.9064341156249807,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249802,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249807,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249804,
+        1.9064341156249802,
+        1.9064341156249804,
+        1.9064341156249802,
+        1.9064341156249802,
+        1.9064341156249804,
+        1.9064341156249804
+      ],
+      "unconstrained": [
+        3.7337611210141746,
+        3.815270808530392,
+        3.9083254566256858,
+        4.032223601698701,
+        4.128225916543375,
+        4.297248360718136,
+        4.484006732211985,
+        4.739720805368049,
+        5.020950685907838,
+        5.3497635240091235,
+        5.751219989185653,
+        6.1224489480761655,
+        6.614888692137082,
+        7.18575320291534,
+        7.671645450417264,
+        8.379394055556883,
+        9.132256274575935,
+        9.952201874823485,
+        10.58415309609359,
+        11.645777424067468,
+        12.559831775032357,
+        13.466317783504909,
+        14.811677429815674,
+        16.438242766192097,
+        18.008842202135124,
+        20.134094110021728,
+        22.114686934255708,
+        24.388102065599192,
+        27.037191226579985,
+        30.015549653727682,
+        32.97260995524313,
+        36.560076774873,
+        39.138876571136706,
+        42.96669885452526,
+        47.098720213053966,
+        51.49610498650513,
+        56.0482696392736,
+        62.33254923807836,
+        68.20035483546845,
+        73.67392477122175,
+        82.19099854945941
+      ]
+    },
+    "constrained_final_norm": 1.9064341156249804,
+    "unconstrained_final_norm": 82.19099854945941,
+    "initial_norm": 3.7337611210141746,
+    "constrained_growth": 0.5105934883984087,
+    "unconstrained_growth": 22.01292366747192,
+    "constrained_max_spectral_norm": 1.0000000000000004,
+    "unconstrained_max_spectral_norm": 1.1229883945632309,
+    "max_row_sum_error": 5.969669203409467e-13,
+    "max_column_sum_error": 2.220446049250313e-16
+  },
+  "modes": {
+    "t2v": {
+      "end_to_end_seconds": 2.9671248919985374,
+      "sampling_seconds": 2.8750104030041257,
+      "nfe": 16,
+      "av_sync_pearson": 0.9162631120325583,
+      "active_param_ratio": 0.4078564732415296,
+      "reference_tokens": {
+        "video": 0,
+        "audio": 0
+      },
+      "moe_normalized_entropy": 0.925941438385188,
+      "moe_load_cv": 0.6774073738004848,
+      "frame0_psnr_vs_i2v_image_db": 16.77034630758043
+    },
+    "i2v": {
+      "end_to_end_seconds": 2.526594048998959,
+      "sampling_seconds": 2.4232808369997656,
+      "nfe": 16,
+      "av_sync_pearson": 0.4535714386907331,
+      "active_param_ratio": 0.4078564732415296,
+      "reference_tokens": {
+        "video": 0,
+        "audio": 0
+      },
+      "moe_normalized_entropy": 0.903774325955817,
+      "moe_load_cv": 0.7907510577578201,
+      "frame0_psnr_db": 99.0,
+      "frame0_exact": true,
+      "frame0_coarse_latent_psnr_db": 23.212847353408428
+    },
+    "r2v": {
+      "end_to_end_seconds": 2.7133976249970146,
+      "sampling_seconds": 2.5980858280017856,
+      "nfe": 16,
+      "av_sync_pearson": 0.9717283524634415,
+      "active_param_ratio": 0.40786843665881295,
+      "reference_tokens": {
+        "video": 4,
+        "audio": 4
+      },
+      "moe_normalized_entropy": 0.9304563488422626,
+      "moe_load_cv": 0.6459674013573574,
+      "color_error": 0.07244756817817688,
+      "baseline_color_error": 0.25259271264076233,
+      "reference_motif": "stripes",
+      "spectral_cosine": 0.9539379347381782,
+      "baseline_spectral_cosine": 0.8448494721056256,
+      "reference_frequency_hz": 330.0636291503906,
+      "generated_frequency_hz": 329.7271728515625,
+      "baseline_frequency_hz": 197.16339111328125,
+      "reference_tempo_bps": 2.5,
+      "generated_tempo_bps": 2.5,
+      "baseline_tempo_bps": 3.0303030303030303
+    }
+  },
+  "decoders": {
+    "turbo_seconds": 0.06069200400088448,
+    "standard_seconds": 0.27412655700027244,
+    "speedup": 4.516683235509533,
+    "repeats": 3,
+    "aggregation": "median",
+    "turbo_vs_standard_psnr_db": 30.99905511760334
+  },
+  "sync_control": {
+    "original": 0.9162631120325583,
+    "circularly_shifted_audio": -0.1792398703818014
+  },
+  "total_seconds": 17.901076353999088
+}
