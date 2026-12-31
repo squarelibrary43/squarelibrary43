@@ -1,0 +1,468 @@
+{
+  "timestamp": "2026-12-31T19:56:20+08:00",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "device": "CPU"
+  },
+  "checkpoint_sha256": "51885f8d51a28fa7b851ac7732c6cd97363a7b5b6ecef46303ce6cd0df9d103a",
+  "parameters": 56505,
+  "test_prompts": 40,
+  "max_new_tokens": 24,
+  "block_size": 8,
+  "timing_repeats": 3,
+  "training": {
+    "seed": 7,
+    "steps": 450,
+    "refine_steps": 400,
+    "batch_size": 32,
+    "train_seconds": 14.467218714999035,
+    "train_size": 400
+  },
+  "modes": {
+    "standard_ar": {
+      "generated_tokens": 960,
+      "backbone_passes": 960,
+      "draft_passes": 0,
+      "verify_passes": 0,
+      "cycles": 960,
+      "tokens_per_backbone_pass": 1.0,
+      "tokens_per_verify_cycle": null,
+      "accepted_draft_tokens": 0,
+      "mean_accepted_tokens_per_cycle": 0.0,
+      "draft_acceptance_rate": null,
+      "wall_clock_ms": 186.3206500202068,
+      "exact_ar_match_rate": 1.0,
+      "gold_exact_match_rate": 0.85,
+      "gold_token_accuracy": 0.9645833333333333,
+      "correction_changes": 0,
+      "wall_clock_runs_ms": [
+        186.3206500202068,
+        193.53060003049904,
+        184.44965999515262
+      ],
+      "wall_clock_speedup": 1.0
+    },
+    "naive_block_diffusion": {
+      "generated_tokens": 960,
+      "backbone_passes": 120,
+      "draft_passes": 120,
+      "verify_passes": 0,
+      "cycles": 120,
+      "tokens_per_backbone_pass": 8.0,
+      "tokens_per_verify_cycle": null,
+      "accepted_draft_tokens": 0,
+      "mean_accepted_tokens_per_cycle": 0.0,
+      "draft_acceptance_rate": null,
+      "wall_clock_ms": 25.48763799131848,
+      "exact_ar_match_rate": 0.1,
+      "gold_exact_match_rate": 0.1,
+      "gold_token_accuracy": 0.8270833333333333,
+      "correction_changes": 0,
+      "wall_clock_runs_ms": [
+        24.862584970833268,
+        30.406042009417433,
+        25.48763799131848
+      ],
+      "wall_clock_speedup": 7.310236047909609
+    },
+    "self_spec_base": {
+      "generated_tokens": 960,
+      "backbone_passes": 343,
+      "draft_passes": 168,
+      "verify_passes": 175,
+      "cycles": 175,
+      "tokens_per_backbone_pass": 2.7988338192419824,
+      "tokens_per_verify_cycle": 5.485714285714286,
+      "accepted_draft_tokens": 810,
+      "mean_accepted_tokens_per_cycle": 4.628571428571429,
+      "draft_acceptance_rate": 0.6428571428571429,
+      "wall_clock_ms": 74.18555700860452,
+      "exact_ar_match_rate": 1.0,
+      "gold_exact_match_rate": 0.85,
+      "gold_token_accuracy": 0.9645833333333333,
+      "correction_changes": 0,
+      "wall_clock_runs_ms": [
+        74.18555700860452,
+        82.3587539998698,
+        72.47961099346867
+      ],
+      "wall_clock_speedup": 2.5115488449941292
+    },
+    "self_spec_full": {
+      "generated_tokens": 960,
+      "backbone_passes": 307,
+      "draft_passes": 150,
+      "verify_passes": 157,
+      "cycles": 157,
+      "tokens_per_backbone_pass": 3.1270358306188926,
+      "tokens_per_verify_cycle": 6.114649681528663,
+      "accepted_draft_tokens": 829,
+      "mean_accepted_tokens_per_cycle": 5.280254777070064,
+      "draft_acceptance_rate": 0.7388591800356507,
+      "wall_clock_ms": 139.94697500311304,
+      "exact_ar_match_rate": 1.0,
+      "gold_exact_match_rate": 0.85,
+      "gold_token_accuracy": 0.9645833333333333,
+      "correction_changes": 62,
+      "wall_clock_runs_ms": [
+        150.60931301559322,
+        139.94697500311304,
+        114.4695610346389
+      ],
+      "wall_clock_speedup": 1.3313660407169374
+    }
+  },
+  "ablations": {
+    "full_without_soldiff": {
+      "generated_tokens": 960,
+      "backbone_passes": 315,
+      "draft_passes": 153,
+      "verify_passes": 162,
+      "cycles": 162,
+      "tokens_per_backbone_pass": 3.0476190476190474,
+      "tokens_per_verify_cycle": 5.925925925925926,
+      "accepted_draft_tokens": 821,
+      "mean_accepted_tokens_per_cycle": 5.067901234567901,
+      "draft_acceptance_rate": 0.7170305676855895,
+      "wall_clock_ms": 98.35293201467721,
+      "exact_ar_match_rate": 1.0,
+      "gold_exact_match_rate": 0.85,
+      "gold_token_accuracy": 0.9645833333333333,
+      "correction_changes": 58,
+      "wall_clock_speedup": 1.8944086994010731
+    }
+  },
+  "checks": {
+    "same_weights": true,
+    "self_spec_base_exact": true,
+    "self_spec_full_exact": true,
+    "naive_diffusion_drift": true,
+    "full_over_2_tokens_per_pass": true,
+    "full_higher_acceptance": true,
+    "full_fewer_passes": true
+  },
+  "examples": [
+    {
+      "prompt": "<bos> calc 2 2 3",
+      "gold": "( 2 + 3 = 5 0 ) ( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 )",
+      "standard_ar": "( 2 + 3 = 5 0 ) ( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 )",
+      "naive_block_diffusion": "( 2 + 3 = 5 6 ) ( 3 + 3 = 0 1 ) ( 0 + 3 = 7 2 )",
+      "self_spec_base": "( 2 + 3 = 5 0 ) ( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 )",
+      "self_spec_full": "( 2 + 3 = 5 0 ) ( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 )"
+    },
+    {
+      "prompt": "<bos> code 3 4 1",
+      "gold": "{ 3 4 ; 5 6 4 } { 7 0 ; 1 2 4 } { 3 4 ; 5 6 4 }",
+      "standard_ar": "{ 3 4 ; 5 6 4 } { 7 0 ; 1 2 4 } { 3 4 ; 5 6 4 }",
+      "naive_block_diffusion": "{ 3 6 ; 7 2 4 } { 7 2 ; 5 6 4 } { 3 6 ; 1 2 4 }",
+      "self_spec_base": "{ 3 4 ; 5 6 4 } { 7 0 ; 1 2 4 } { 3 4 ; 5 6 4 }",
+      "self_spec_full": "{ 3 4 ; 5 6 4 } { 7 0 ; 1 2 4 } { 3 4 ; 5 6 4 }"
+    },
+    {
+      "prompt": "<bos> code 7 4 2",
+      "gold": "{ 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 }",
+      "standard_ar": "{ 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 }",
+      "naive_block_diffusion": "{ 7 5 ; 3 5 4 } { 7 1 ; 3 1 4 } { 7 5 ; 3 5 4 }",
+      "self_spec_base": "{ 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 }",
+      "self_spec_full": "{ 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 } { 7 1 ; 3 5 4 }"
+    },
+    {
+      "prompt": "<bos> json 3 2 3",
+      "gold": "{ 3 : 6 , 1 2 } { 4 : 7 , 2 2 } { 5 : 0 , 3 2 }",
+      "standard_ar": "{ 3 : 6 , 1 2 } { 4 : 7 , 2 2 } { 5 : 0 , 3 2 }",
+      "naive_block_diffusion": "{ 3 : 2 , 1 2 } { 0 : 7 , 6 2 } { 5 : 4 , 3 2 }",
+      "self_spec_base": "{ 3 : 6 , 1 2 } { 4 : 7 , 2 2 } { 5 : 0 , 3 2 }",
+      "self_spec_full": "{ 3 : 6 , 1 2 } { 4 : 7 , 2 2 } { 5 : 0 , 3 2 }"
+    },
+    {
+      "prompt": "<bos> json 0 1 0",
+      "gold": "[ 0 : 7 , 6 1 ] [ 5 : 4 , 3 1 ] [ 2 : 1 , 0 1 ]",
+      "standard_ar": "[ 0 : 7 , 6 1 ] [ 5 : 4 , 3 1 ] [ 2 : 1 , 0 1 ]",
+      "naive_block_diffusion": "[ 0 : 6 , 6 1 ] [ 5 : 4 , 4 1 ] [ 2 : 1 , 0 1 ]",
+      "self_spec_base": "[ 0 : 7 , 6 1 ] [ 5 : 4 , 3 1 ] [ 2 : 1 , 0 1 ]",
+      "self_spec_full": "[ 0 : 7 , 6 1 ] [ 5 : 4 , 3 1 ] [ 2 : 1 , 0 1 ]"
+    },
+    {
+      "prompt": "<bos> json 7 1 0",
+      "gold": "[ 7 : 6 , 5 1 ] [ 4 : 3 , 2 1 ] [ 1 : 0 , 7 1 ]",
+      "standard_ar": "[ 7 : 6 , 5 1 ] [ 4 : 3 , 2 1 ] [ 1 : 0 , 7 1 ]",
+      "naive_block_diffusion": "[ 7 : 2 , 1 1 ] [ 0 : 3 , 5 1 ] [ 5 : 4 , 7 1 ]",
+      "self_spec_base": "[ 7 : 6 , 5 1 ] [ 4 : 3 , 2 1 ] [ 1 : 0 , 7 1 ]",
+      "self_spec_full": "[ 7 : 6 , 5 1 ] [ 4 : 3 , 2 1 ] [ 1 : 0 , 7 1 ]"
+    },
+    {
+      "prompt": "<bos> code 2 0 0",
+      "gold": "( 2 1 ; 0 7 0 ) ( 6 5 ; 4 3 0 ) ( 2 1 ; 0 7 0 )",
+      "standard_ar": "( 2 1 ; 0 7 0 ) ( 6 5 ; 4 3 0 ) ( 2 1 ; 0 7 0 )",
+      "naive_block_diffusion": "( 2 3 ; 4 7 0 ) ( 6 5 ; 6 3 0 ) ( 2 1 ; 2 7 0 )",
+      "self_spec_base": "( 2 1 ; 0 7 0 ) ( 6 5 ; 4 3 0 ) ( 2 1 ; 0 7 0 )",
+      "self_spec_full": "( 2 1 ; 0 7 0 ) ( 6 5 ; 4 3 0 ) ( 2 1 ; 0 7 0 )"
+    },
+    {
+      "prompt": "<bos> code 4 4 2",
+      "gold": "{ 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 }",
+      "standard_ar": "{ 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 }",
+      "naive_block_diffusion": "{ 4 6 ; 0 2 4 } { 4 6 ; 0 6 4 } { 4 6 ; 0 2 4 }",
+      "self_spec_base": "{ 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 }",
+      "self_spec_full": "{ 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 } { 4 6 ; 0 2 4 }"
+    },
+    {
+      "prompt": "<bos> calc 0 3 2",
+      "gold": "( 0 + 2 = 2 4 ) ( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 )",
+      "standard_ar": "( 0 + 2 = 2 4 ) ( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 )",
+      "naive_block_diffusion": "( 0 + 2 = 6 4 ) ( 3 + 2 = 0 2 ) ( 4 + 2 = 6 0 )",
+      "self_spec_base": "( 0 + 2 = 2 4 ) ( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 )",
+      "self_spec_full": "( 0 + 2 = 2 4 ) ( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 )"
+    },
+    {
+      "prompt": "<bos> json 3 2 0",
+      "gold": "[ 3 : 2 , 1 2 ] [ 0 : 7 , 6 2 ] [ 5 : 4 , 3 2 ]",
+      "standard_ar": "[ 3 : 6 , 1 2 ] [ 0 : 5 , 4 2 ] [ 5 : 2 , 3 2 ]",
+      "naive_block_diffusion": "[ 3 : 2 , 7 2 ] [ 6 : 5 , 6 2 ] [ 7 : 6 , 3 2 ]",
+      "self_spec_base": "[ 3 : 6 , 1 2 ] [ 0 : 5 , 4 2 ] [ 5 : 2 , 3 2 ]",
+      "self_spec_full": "[ 3 : 6 , 1 2 ] [ 0 : 5 , 4 2 ] [ 5 : 2 , 3 2 ]"
+    },
+    {
+      "prompt": "<bos> code 5 6 0",
+      "gold": "( 5 4 ; 3 2 6 ) ( 1 0 ; 7 6 6 ) ( 5 4 ; 3 2 6 )",
+      "standard_ar": "( 5 4 ; 3 2 6 ) ( 1 0 ; 7 6 6 ) ( 5 4 ; 3 2 6 )",
+      "naive_block_diffusion": "( 5 7 ; 7 0 6 ) ( 1 3 ; 3 4 6 ) ( 5 7 ; 1 0 6 )",
+      "self_spec_base": "( 5 4 ; 3 2 6 ) ( 1 0 ; 7 6 6 ) ( 5 4 ; 3 2 6 )",
+      "self_spec_full": "( 5 4 ; 3 2 6 ) ( 1 0 ; 7 6 6 ) ( 5 4 ; 3 2 6 )"
+    },
+    {
+      "prompt": "<bos> json 4 5 2",
+      "gold": "{ 4 : 6 , 0 5 } { 2 : 4 , 6 5 } { 0 : 2 , 4 5 }",
+      "standard_ar": "{ 4 : 6 , 0 5 } { 2 : 4 , 6 5 } { 0 : 2 , 4 5 }",
+      "naive_block_diffusion": "{ 4 : 2 , 0 5 } { 6 : 0 , 6 5 } { 0 : 6 , 4 5 }",
+      "self_spec_base": "{ 4 : 6 , 0 5 } { 2 : 4 , 6 5 } { 0 : 2 , 4 5 }",
+      "self_spec_full": "{ 4 : 6 , 0 5 } { 2 : 4 , 6 5 } { 0 : 2 , 4 5 }"
+    },
+    {
+      "prompt": "<bos> calc 4 4 3",
+      "gold": "( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 )",
+      "standard_ar": "( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 )",
+      "naive_block_diffusion": "( 4 + 3 = 5 6 ) ( 7 + 3 = 0 1 ) ( 2 + 3 = 3 4 )",
+      "self_spec_base": "( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 )",
+      "self_spec_full": "( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 )"
+    },
+    {
+      "prompt": "<bos> calc 6 2 2",
+      "gold": "( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 ) ( 2 + 2 = 4 6 )",
+      "standard_ar": "( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 ) ( 2 + 2 = 4 6 )",
+      "naive_block_diffusion": "( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 ) ( 2 + 2 = 4 6 )",
+      "self_spec_base": "( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 ) ( 2 + 2 = 4 6 )",
+      "self_spec_full": "( 6 + 2 = 0 2 ) ( 4 + 2 = 6 0 ) ( 2 + 2 = 4 6 )"
+    },
+    {
+      "prompt": "<bos> calc 5 0 3",
+      "gold": "( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 )",
+      "standard_ar": "( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 )",
+      "naive_block_diffusion": "( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 )",
+      "self_spec_base": "( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 )",
+      "self_spec_full": "( 5 + 3 = 0 3 ) ( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 )"
+    },
+    {
+      "prompt": "<bos> code 1 7 3",
+      "gold": "{ 1 4 ; 7 2 7 } { 5 0 ; 3 6 7 } { 1 4 ; 7 2 7 }",
+      "standard_ar": "{ 1 4 ; 7 2 7 } { 5 0 ; 3 6 7 } { 1 4 ; 7 2 7 }",
+      "naive_block_diffusion": "{ 1 4 ; 5 4 7 } { 5 0 ; 7 0 7 } { 1 4 ; 3 4 7 }",
+      "self_spec_base": "{ 1 4 ; 7 2 7 } { 5 0 ; 3 6 7 } { 1 4 ; 7 2 7 }",
+      "self_spec_full": "{ 1 4 ; 7 2 7 } { 5 0 ; 3 6 7 } { 1 4 ; 7 2 7 }"
+    },
+    {
+      "prompt": "<bos> json 1 1 3",
+      "gold": "{ 1 : 4 , 7 1 } { 2 : 5 , 0 1 } { 3 : 6 , 1 1 }",
+      "standard_ar": "{ 1 : 4 , 7 1 } { 2 : 5 , 0 1 } { 3 : 6 , 1 1 }",
+      "naive_block_diffusion": "{ 1 : 4 , 4 1 } { 2 : 5 , 0 1 } { 6 : 6 , 1 1 }",
+      "self_spec_base": "{ 1 : 4 , 7 1 } { 2 : 5 , 0 1 } { 3 : 6 , 1 1 }",
+      "self_spec_full": "{ 1 : 4 , 7 1 } { 2 : 5 , 0 1 } { 3 : 6 , 1 1 }"
+    },
+    {
+      "prompt": "<bos> json 3 5 2",
+      "gold": "{ 3 : 5 , 7 5 } { 1 : 3 , 5 5 } { 7 : 1 , 3 5 }",
+      "standard_ar": "{ 3 : 5 , 7 5 } { 1 : 3 , 5 5 } { 7 : 1 , 3 5 }",
+      "naive_block_diffusion": "{ 3 : 5 , 7 5 } { 1 : 3 , 1 5 } { 7 : 1 , 3 5 }",
+      "self_spec_base": "{ 3 : 5 , 7 5 } { 1 : 3 , 5 5 } { 7 : 1 , 3 5 }",
+      "self_spec_full": "{ 3 : 5 , 7 5 } { 1 : 3 , 5 5 } { 7 : 1 , 3 5 }"
+    },
+    {
+      "prompt": "<bos> code 1 6 3",
+      "gold": "{ 1 4 ; 7 2 6 } { 5 0 ; 3 6 6 } { 1 4 ; 7 2 6 }",
+      "standard_ar": "{ 1 4 ; 7 2 6 } { 5 0 ; 3 6 6 } { 1 4 ; 7 2 6 }",
+      "naive_block_diffusion": "{ 1 4 ; 5 4 6 } { 5 0 ; 7 0 6 } { 1 4 ; 3 4 6 }",
+      "self_spec_base": "{ 1 4 ; 7 2 6 } { 5 0 ; 3 6 6 } { 1 4 ; 7 2 6 }",
+      "self_spec_full": "{ 1 4 ; 7 2 6 } { 5 0 ; 3 6 6 } { 1 4 ; 7 2 6 }"
+    },
+    {
+      "prompt": "<bos> code 4 4 0",
+      "gold": "( 4 3 ; 2 1 4 ) ( 0 7 ; 6 5 4 ) ( 4 3 ; 2 1 4 )",
+      "standard_ar": "( 4 3 ; 2 1 4 ) ( 0 7 ; 6 5 4 ) ( 4 3 ; 2 1 4 )",
+      "naive_block_diffusion": "( 4 7 ; 6 5 4 ) ( 0 3 ; 2 1 4 ) ( 4 7 ; 6 5 4 )",
+      "self_spec_base": "( 4 3 ; 2 1 4 ) ( 0 7 ; 6 5 4 ) ( 4 3 ; 2 1 4 )",
+      "self_spec_full": "( 4 3 ; 2 1 4 ) ( 0 7 ; 6 5 4 ) ( 4 3 ; 2 1 4 )"
+    },
+    {
+      "prompt": "<bos> json 2 3 1",
+      "gold": "{ 2 : 3 , 4 3 } { 5 : 6 , 7 3 } { 0 : 1 , 2 3 }",
+      "standard_ar": "{ 2 : 4 , 6 3 } { 0 : 2 , 0 3 } { 6 : 4 , 2 3 }",
+      "naive_block_diffusion": "{ 2 : 5 , 0 3 } { 3 : 6 , 1 3 } { 4 : 7 , 2 3 }",
+      "self_spec_base": "{ 2 : 4 , 6 3 } { 0 : 2 , 0 3 } { 6 : 4 , 2 3 }",
+      "self_spec_full": "{ 2 : 4 , 6 3 } { 0 : 2 , 0 3 } { 6 : 4 , 2 3 }"
+    },
+    {
+      "prompt": "<bos> code 0 0 1",
+      "gold": "{ 0 1 ; 2 3 0 } { 4 5 ; 6 7 0 } { 0 1 ; 2 3 0 }",
+      "standard_ar": "{ 0 1 ; 2 3 0 } { 4 5 ; 6 7 0 } { 0 1 ; 2 3 0 }",
+      "naive_block_diffusion": "{ 0 1 ; 6 1 0 } { 4 5 ; 2 5 0 } { 0 1 ; 6 1 0 }",
+      "self_spec_base": "{ 0 1 ; 2 3 0 } { 4 5 ; 6 7 0 } { 0 1 ; 2 3 0 }",
+      "self_spec_full": "{ 0 1 ; 2 3 0 } { 4 5 ; 6 7 0 } { 0 1 ; 2 3 0 }"
+    },
+    {
+      "prompt": "<bos> calc 6 0 3",
+      "gold": "( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 ) ( 0 + 3 = 3 6 )",
+      "standard_ar": "( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 ) ( 0 + 3 = 3 6 )",
+      "naive_block_diffusion": "( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 ) ( 0 + 3 = 3 6 )",
+      "self_spec_base": "( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 ) ( 0 + 3 = 3 6 )",
+      "self_spec_full": "( 6 + 3 = 1 4 ) ( 7 + 3 = 2 5 ) ( 0 + 3 = 3 6 )"
+    },
+    {
+      "prompt": "<bos> json 5 7 2",
+      "gold": "{ 5 : 7 , 1 7 } { 3 : 5 , 7 7 } { 1 : 3 , 5 7 }",
+      "standard_ar": "{ 5 : 7 , 1 7 } { 3 : 5 , 7 7 } { 1 : 3 , 5 7 }",
+      "naive_block_diffusion": "{ 5 : 3 , 3 7 } { 7 : 1 , 7 7 } { 1 : 7 , 5 7 }",
+      "self_spec_base": "{ 5 : 7 , 1 7 } { 3 : 5 , 7 7 } { 1 : 3 , 5 7 }",
+      "self_spec_full": "{ 5 : 7 , 1 7 } { 3 : 5 , 7 7 } { 1 : 3 , 5 7 }"
+    },
+    {
+      "prompt": "<bos> json 5 1 3",
+      "gold": "{ 5 : 0 , 3 1 } { 6 : 1 , 4 1 } { 7 : 2 , 5 1 }",
+      "standard_ar": "{ 5 : 0 , 3 1 } { 6 : 1 , 4 1 } { 7 : 2 , 5 1 }",
+      "naive_block_diffusion": "{ 5 : 3 , 3 1 } { 2 : 1 , 7 1 } { 7 : 6 , 5 1 }",
+      "self_spec_base": "{ 5 : 0 , 3 1 } { 6 : 1 , 4 1 } { 7 : 2 , 5 1 }",
+      "self_spec_full": "{ 5 : 0 , 3 1 } { 6 : 1 , 4 1 } { 7 : 2 , 5 1 }"
+    },
+    {
+      "prompt": "<bos> calc 4 2 0",
+      "gold": "[ 4 - 1 = 3 2 ] [ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ]",
+      "standard_ar": "[ 4 - 1 = 3 2 ] [ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ]",
+      "naive_block_diffusion": "[ 4 - 1 = 1 2 ] [ 7 - 1 = 0 5 ] [ 6 - 1 = 3 4 ]",
+      "self_spec_base": "[ 4 - 1 = 3 2 ] [ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ]",
+      "self_spec_full": "[ 4 - 1 = 3 2 ] [ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ]"
+    },
+    {
+      "prompt": "<bos> code 7 5 3",
+      "gold": "{ 7 2 ; 5 0 5 } { 3 6 ; 1 4 5 } { 7 2 ; 5 0 5 }",
+      "standard_ar": "{ 7 2 ; 5 0 5 } { 3 6 ; 1 4 5 } { 7 2 ; 5 0 5 }",
+      "naive_block_diffusion": "{ 7 2 ; 5 0 5 } { 3 6 ; 1 4 5 } { 7 2 ; 5 0 5 }",
+      "self_spec_base": "{ 7 2 ; 5 0 5 } { 3 6 ; 1 4 5 } { 7 2 ; 5 0 5 }",
+      "self_spec_full": "{ 7 2 ; 5 0 5 } { 3 6 ; 1 4 5 } { 7 2 ; 5 0 5 }"
+    },
+    {
+      "prompt": "<bos> json 1 4 2",
+      "gold": "{ 1 : 3 , 5 4 } { 7 : 1 , 3 4 } { 5 : 7 , 1 4 }",
+      "standard_ar": "{ 1 : 3 , 5 4 } { 7 : 1 , 3 4 } { 5 : 7 , 1 4 }",
+      "naive_block_diffusion": "{ 1 : 7 , 5 4 } { 3 : 1 , 3 4 } { 5 : 7 , 1 4 }",
+      "self_spec_base": "{ 1 : 3 , 5 4 } { 7 : 1 , 3 4 } { 5 : 7 , 1 4 }",
+      "self_spec_full": "{ 1 : 3 , 5 4 } { 7 : 1 , 3 4 } { 5 : 7 , 1 4 }"
+    },
+    {
+      "prompt": "<bos> code 3 5 2",
+      "gold": "{ 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 }",
+      "standard_ar": "{ 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 }",
+      "naive_block_diffusion": "{ 3 5 ; 7 5 5 } { 7 1 ; 7 1 5 } { 3 5 ; 7 5 5 }",
+      "self_spec_base": "{ 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 }",
+      "self_spec_full": "{ 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 } { 3 5 ; 7 1 5 }"
+    },
+    {
+      "prompt": "<bos> json 3 1 2",
+      "gold": "{ 3 : 5 , 7 1 } { 1 : 3 , 5 1 } { 7 : 1 , 3 1 }",
+      "standard_ar": "{ 3 : 5 , 7 1 } { 1 : 3 , 5 1 } { 7 : 1 , 3 1 }",
+      "naive_block_diffusion": "{ 3 : 5 , 1 1 } { 1 : 3 , 1 1 } { 7 : 7 , 3 1 }",
+      "self_spec_base": "{ 3 : 5 , 7 1 } { 1 : 3 , 5 1 } { 7 : 1 , 3 1 }",
+      "self_spec_full": "{ 3 : 5 , 7 1 } { 1 : 3 , 5 1 } { 7 : 1 , 3 1 }"
+    },
+    {
+      "prompt": "<bos> json 7 6 1",
+      "gold": "{ 7 : 0 , 1 6 } { 2 : 3 , 4 6 } { 5 : 6 , 7 6 }",
+      "standard_ar": "{ 7 : 0 , 1 6 } { 2 : 3 , 4 6 } { 5 : 6 , 7 6 }",
+      "naive_block_diffusion": "{ 7 : 2 , 0 6 } { 6 : 3 , 6 6 } { 4 : 6 , 7 6 }",
+      "self_spec_base": "{ 7 : 0 , 1 6 } { 2 : 3 , 4 6 } { 5 : 6 , 7 6 }",
+      "self_spec_full": "{ 7 : 0 , 1 6 } { 2 : 3 , 4 6 } { 5 : 6 , 7 6 }"
+    },
+    {
+      "prompt": "<bos> json 5 4 3",
+      "gold": "{ 5 : 0 , 3 4 } { 6 : 1 , 4 4 } { 7 : 2 , 5 4 }",
+      "standard_ar": "{ 5 : 6 , 1 4 } { 0 : 3 , 2 4 } { 5 : 4 , 5 4 }",
+      "naive_block_diffusion": "{ 5 : 3 , 3 4 } { 2 : 1 , 7 4 } { 7 : 6 , 5 4 }",
+      "self_spec_base": "{ 5 : 6 , 1 4 } { 0 : 3 , 2 4 } { 5 : 4 , 5 4 }",
+      "self_spec_full": "{ 5 : 6 , 1 4 } { 0 : 3 , 2 4 } { 5 : 4 , 5 4 }"
+    },
+    {
+      "prompt": "<bos> calc 1 2 0",
+      "gold": "[ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ] [ 3 - 1 = 2 1 ]",
+      "standard_ar": "[ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ] [ 3 - 1 = 2 1 ]",
+      "naive_block_diffusion": "[ 1 - 1 = 4 3 ] [ 2 - 1 = 5 0 ] [ 7 - 1 = 6 1 ]",
+      "self_spec_base": "[ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ] [ 3 - 1 = 2 1 ]",
+      "self_spec_full": "[ 1 - 1 = 0 7 ] [ 6 - 1 = 5 4 ] [ 3 - 1 = 2 1 ]"
+    },
+    {
+      "prompt": "<bos> code 6 7 0",
+      "gold": "( 6 5 ; 4 3 7 ) ( 2 1 ; 0 7 7 ) ( 6 5 ; 4 3 7 )",
+      "standard_ar": "( 6 5 ; 4 3 7 ) ( 2 1 ; 0 7 7 ) ( 6 5 ; 4 3 7 )",
+      "naive_block_diffusion": "( 6 1 ; 4 3 7 ) ( 2 5 ; 0 7 7 ) ( 6 1 ; 4 3 7 )",
+      "self_spec_base": "( 6 5 ; 4 3 7 ) ( 2 1 ; 0 7 7 ) ( 6 5 ; 4 3 7 )",
+      "self_spec_full": "( 6 5 ; 4 3 7 ) ( 2 1 ; 0 7 7 ) ( 6 5 ; 4 3 7 )"
+    },
+    {
+      "prompt": "<bos> code 5 1 3",
+      "gold": "{ 5 0 ; 3 6 1 } { 1 4 ; 7 2 1 } { 5 0 ; 3 6 1 }",
+      "standard_ar": "{ 5 6 ; 1 4 1 } { 5 6 ; 7 2 1 } { 5 6 ; 3 4 1 }",
+      "naive_block_diffusion": "{ 5 6 ; 7 0 1 } { 1 6 ; 3 4 1 } { 5 2 ; 7 0 1 }",
+      "self_spec_base": "{ 5 6 ; 1 4 1 } { 5 6 ; 7 2 1 } { 5 6 ; 3 4 1 }",
+      "self_spec_full": "{ 5 6 ; 1 4 1 } { 5 6 ; 7 2 1 } { 5 6 ; 3 4 1 }"
+    },
+    {
+      "prompt": "<bos> json 5 0 1",
+      "gold": "{ 5 : 6 , 7 0 } { 0 : 1 , 2 0 } { 3 : 4 , 5 0 }",
+      "standard_ar": "{ 5 : 6 , 7 0 } { 0 : 1 , 2 0 } { 3 : 4 , 5 0 }",
+      "naive_block_diffusion": "{ 5 : 2 , 3 0 } { 0 : 1 , 6 0 } { 7 : 4 , 5 0 }",
+      "self_spec_base": "{ 5 : 6 , 7 0 } { 0 : 1 , 2 0 } { 3 : 4 , 5 0 }",
+      "self_spec_full": "{ 5 : 6 , 7 0 } { 0 : 1 , 2 0 } { 3 : 4 , 5 0 }"
+    },
+    {
+      "prompt": "<bos> json 4 3 1",
+      "gold": "{ 4 : 5 , 6 3 } { 7 : 0 , 1 3 } { 2 : 3 , 4 3 }",
+      "standard_ar": "{ 4 : 5 , 6 3 } { 7 : 0 , 1 3 } { 2 : 3 , 4 3 }",
+      "naive_block_diffusion": "{ 4 : 7 , 7 3 } { 5 : 0 , 3 3 } { 3 : 1 , 4 3 }",
+      "self_spec_base": "{ 4 : 5 , 6 3 } { 7 : 0 , 1 3 } { 2 : 3 , 4 3 }",
+      "self_spec_full": "{ 4 : 5 , 6 3 } { 7 : 0 , 1 3 } { 2 : 3 , 4 3 }"
+    },
+    {
+      "prompt": "<bos> json 6 6 0",
+      "gold": "[ 6 : 5 , 4 6 ] [ 3 : 2 , 1 6 ] [ 0 : 7 , 6 6 ]",
+      "standard_ar": "[ 6 : 3 , 2 6 ] [ 1 : 0 , 7 6 ] [ 2 : 5 , 6 6 ]",
+      "naive_block_diffusion": "[ 6 : 3 , 4 6 ] [ 1 : 2 , 7 6 ] [ 0 : 5 , 6 6 ]",
+      "self_spec_base": "[ 6 : 3 , 2 6 ] [ 1 : 0 , 7 6 ] [ 2 : 5 , 6 6 ]",
+      "self_spec_full": "[ 6 : 3 , 2 6 ] [ 1 : 0 , 7 6 ] [ 2 : 5 , 6 6 ]"
+    },
+    {
+      "prompt": "<bos> calc 3 6 3",
+      "gold": "( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 )",
+      "standard_ar": "( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 )",
+      "naive_block_diffusion": "( 3 + 3 = 2 1 ) ( 0 + 3 = 7 6 ) ( 1 + 3 = 4 3 )",
+      "self_spec_base": "( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 )",
+      "self_spec_full": "( 3 + 3 = 6 1 ) ( 4 + 3 = 7 2 ) ( 5 + 3 = 0 3 )"
+    },
+    {
+      "prompt": "<bos> json 3 7 1",
+      "gold": "{ 3 : 4 , 5 7 } { 6 : 7 , 0 7 } { 1 : 2 , 3 7 }",
+      "standard_ar": "{ 3 : 4 , 5 7 } { 2 : 7 , 0 7 } { 1 : 6 , 3 7 }",
+      "naive_block_diffusion": "{ 3 : 2 , 2 7 } { 0 : 7 , 0 7 } { 1 : 4 , 3 7 }",
+      "self_spec_base": "{ 3 : 4 , 5 7 } { 2 : 7 , 0 7 } { 1 : 6 , 3 7 }",
+      "self_spec_full": "{ 3 : 4 , 5 7 } { 2 : 7 , 0 7 } { 1 : 6 , 3 7 }"
+    }
+  ]
+}
