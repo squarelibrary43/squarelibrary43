@@ -1,0 +1,50 @@
+[
+  {
+    "query": "boundary(k6)",
+    "gold": "v4",
+    "full_kv": "v4",
+    "naive_drop": "=",
+    "retrofit": "v4",
+    "scratch": "v4"
+  },
+  {
+    "query": "retired(Q1)",
+    "gold": "v6",
+    "full_kv": "v6",
+    "naive_drop": "v1",
+    "retrofit": "v6",
+    "scratch": "v6"
+  },
+  {
+    "query": "retired(k7)",
+    "gold": "v1",
+    "full_kv": "v1",
+    "naive_drop": "v1",
+    "retrofit": "v1",
+    "scratch": "v1"
+  },
+  {
+    "query": "retired(Q2)",
+    "gold": "v4",
+    "full_kv": "v1",
+    "naive_drop": "=",
+    "retrofit": "v6",
+    "scratch": "v6"
+  },
+  {
+    "query": "2-hop(p0)",
+    "gold": "v1",
+    "full_kv": "v6",
+    "naive_drop": "=",
+    "retrofit": "v6",
+    "scratch": "v4"
+  },
+  {
+    "query": "2-hop(p1)",
+    "gold": "v6",
+    "full_kv": "v6",
+    "naive_drop": "v5",
+    "retrofit": "v6",
+    "scratch": "v6"
+  }
+]

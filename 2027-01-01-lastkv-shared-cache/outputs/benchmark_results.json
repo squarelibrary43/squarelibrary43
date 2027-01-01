@@ -1,0 +1,103 @@
+{
+  "config": {
+    "n_layers": 10,
+    "d_model": 24,
+    "n_heads": 4,
+    "d_ff": 48,
+    "chunk_size": 8,
+    "seq_len": 64,
+    "num_params": 48448,
+    "base_steps": 440,
+    "retrofit_steps": 110,
+    "n_train": 900,
+    "n_test": 180
+  },
+  "models": {
+    "full_kv": {
+      "overall_query_acc": 0.5583333333333333,
+      "boundary_acc": 1.0,
+      "retired_long_range_acc": 0.5703703703703704,
+      "two_hop_acc": 0.3194444444444444,
+      "query_loss": 1.2430872833419004,
+      "total_loss": 1.1291356854940102,
+      "train_sec": 97.27
+    },
+    "naive_zero_shot_drop": {
+      "overall_query_acc": 0.08518518518518518,
+      "boundary_acc": 0.027777777777777776,
+      "retired_long_range_acc": 0.09259259259259259,
+      "two_hop_acc": 0.10277777777777777,
+      "query_loss": 4.64134643813636,
+      "total_loss": 4.694710495069955
+    },
+    "lastkv_retrofit": {
+      "overall_query_acc": 0.4425925925925926,
+      "boundary_acc": 1.0,
+      "retired_long_range_acc": 0.3925925925925926,
+      "two_hop_acc": 0.2388888888888889,
+      "query_loss": 1.4463967249253957,
+      "total_loss": 1.3039555112974681,
+      "train_sec": 23.98,
+      "mean_boundary_alpha": 0.3496
+    },
+    "lastkv_scratch": {
+      "overall_query_acc": 0.5287037037037037,
+      "boundary_acc": 1.0,
+      "retired_long_range_acc": 0.5388888888888889,
+      "two_hop_acc": 0.2777777777777778,
+      "query_loss": 1.238981628700749,
+      "total_loss": 1.1232622866024944,
+      "train_sec": 96.54,
+      "mean_boundary_alpha": 0.5051
+    },
+    "lastkv_no_blend": {
+      "overall_query_acc": 0.5453703703703704,
+      "boundary_acc": 1.0,
+      "retired_long_range_acc": 0.587037037037037,
+      "two_hop_acc": 0.25555555555555554,
+      "query_loss": 1.1218400349599276,
+      "total_loss": 1.0252349727699015,
+      "train_sec": 90.28
+    }
+  },
+  "streaming_max_abs_diff": 1.0658141036401503e-14,
+  "kv_memory_scaling": [
+    {
+      "seq_len": 64,
+      "full_kv_entries": 640,
+      "lastkv_entries": 136,
+      "full_kv_bf16_bytes": 61440,
+      "lastkv_bf16_bytes": 13056,
+      "reduction_pct": 78.75,
+      "compression_ratio": 4.71
+    },
+    {
+      "seq_len": 256,
+      "full_kv_entries": 2560,
+      "lastkv_entries": 328,
+      "full_kv_bf16_bytes": 245760,
+      "lastkv_bf16_bytes": 31488,
+      "reduction_pct": 87.19,
+      "compression_ratio": 7.8
+    },
+    {
+      "seq_len": 1024,
+      "full_kv_entries": 10240,
+      "lastkv_entries": 1096,
+      "full_kv_bf16_bytes": 983040,
+      "lastkv_bf16_bytes": 105216,
+      "reduction_pct": 89.3,
+      "compression_ratio": 9.34
+    },
+    {
+      "seq_len": 4096,
+      "full_kv_entries": 40960,
+      "lastkv_entries": 4168,
+      "full_kv_bf16_bytes": 3932160,
+      "lastkv_bf16_bytes": 400128,
+      "reduction_pct": 89.82,
+      "compression_ratio": 9.83
+    }
+  ],
+  "total_runtime_sec": 314.5
+}
