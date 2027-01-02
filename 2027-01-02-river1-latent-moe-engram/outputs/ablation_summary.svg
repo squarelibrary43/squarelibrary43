@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="440" y="28" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#0f172a">Mini-River-1 5-Way Ablation: API N-gram Recall vs Long-Range KV Retrieval</text>
+<text x="440" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#475569">Identical 120-step training budget on CPU (pure NumPy, zero API key)</text>
+<line x1="64" y1="284.0" x2="850" y2="284.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="288.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#64748b">0%</text>
+<line x1="64" y1="227.0" x2="850" y2="227.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="231.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#64748b">25%</text>
+<line x1="64" y1="170.0" x2="850" y2="170.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="174.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#64748b">50%</text>
+<line x1="64" y1="113.0" x2="850" y2="113.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="117.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#64748b">75%</text>
+<line x1="64" y1="56.0" x2="850" y2="56.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="56" y="60.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10.5" fill="#64748b">100%</text>
+<rect x="102.6" y="135.3" width="38.0" height="148.7" rx="3" fill="#2563eb"/>
+<text x="121.6" y="130.3" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">65.2%</text>
+<rect x="144.6" y="274.2" width="38.0" height="9.8" rx="3" fill="#10b981"/>
+<text x="163.6" y="269.2" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">4.3%</text>
+<text x="142.6" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#0f172a">Mini-River-1</text>
+<text x="142.6" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">CE=1.989 | 192B/tok</text>
+<rect x="259.8" y="262.6" width="38.0" height="21.4" rx="3" fill="#2563eb"/>
+<text x="278.8" y="257.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">9.4%</text>
+<rect x="301.8" y="253.7" width="38.0" height="30.3" rx="3" fill="#10b981"/>
+<text x="320.8" y="248.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">13.3%</text>
+<text x="299.8" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#0f172a">No-Engram</text>
+<text x="299.8" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">CE=2.774 | 192B/tok</text>
+<rect x="417.0" y="97.9" width="38.0" height="186.1" rx="3" fill="#2563eb"/>
+<text x="436.0" y="92.9" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">81.6%</text>
+<rect x="459.0" y="271.5" width="38.0" height="12.5" rx="3" fill="#10b981"/>
+<text x="478.0" y="266.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">5.5%</text>
+<text x="457.0" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#0f172a">No-Balance Routing</text>
+<text x="457.0" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">CE=1.805 | 192B/tok</text>
+<rect x="574.2" y="142.4" width="38.0" height="141.6" rx="3" fill="#2563eb"/>
+<text x="593.2" y="137.4" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">62.1%</text>
+<rect x="616.2" y="267.1" width="38.0" height="16.9" rx="3" fill="#10b981"/>
+<text x="635.2" y="262.1" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">7.4%</text>
+<text x="614.2" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#0f172a">Aux-Loss Routing</text>
+<text x="614.2" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">CE=2.040 | 192B/tok</text>
+<rect x="731.4" y="171.8" width="38.0" height="112.2" rx="3" fill="#2563eb"/>
+<text x="750.4" y="166.8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">49.2%</text>
+<rect x="773.4" y="257.3" width="38.0" height="26.7" rx="3" fill="#10b981"/>
+<text x="792.4" y="252.3" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">11.7%</text>
+<text x="771.4" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#0f172a">Full-Width MoE</text>
+<text x="771.4" y="318" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">CE=2.108 | 384B/tok</text>
+<rect x="64" y="338" width="12" height="12" rx="2" fill="#2563eb"/>
+<text x="82" y="348" font-family="system-ui,sans-serif" font-size="11.5" fill="#1e293b">API 3-gram Recall Acc (%)</text>
+<rect x="284" y="338" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="302" y="348" font-family="system-ui,sans-serif" font-size="11.5" fill="#1e293b">Long-Range KV Retrieval Acc (%) [dist &gt; W=8]</text>
+</svg>

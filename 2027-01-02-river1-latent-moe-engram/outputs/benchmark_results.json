@@ -1,0 +1,240 @@
+{
+  "steps": 120,
+  "batch_size": 24,
+  "seq_len": 32,
+  "river1_scale_math": {
+    "kv_cache": {
+      "mla_fp8_bytes_per_token": 576.0,
+      "gqa_fp8_bytes_per_token": 8192.0,
+      "compression_ratio": 14.222222222222221
+    },
+    "latent_dispatch": {
+      "full_width_dim": 8192.0,
+      "latent_dim": 4096.0,
+      "traffic_reduction_ratio": 2.0,
+      "traffic_saved_pct": 50.0
+    }
+  },
+  "variants": [
+    {
+      "name": "Mini-River-1 (Full)",
+      "elapsed_s": 12.82,
+      "params": {
+        "total_params": 281200,
+        "active_params": 95472,
+        "sparsity_ratio": 2.95,
+        "engram_params": 66112,
+        "moe_params": 178176
+      },
+      "dispatch_bytes_per_token_bf16": 192,
+      "metrics": {
+        "val_ce_all": 1.9887,
+        "val_ce_api": 1.1222,
+        "val_ce_kv": 2.8552,
+        "val_acc_all_pct": 34.77,
+        "val_acc_api_pct": 65.23,
+        "val_acc_kv_pct": 4.3
+      },
+      "routing": {
+        "max_to_mean_load": 1.9619,
+        "load_cv": 0.3514,
+        "active_experts_avg": 16.0,
+        "n_experts": 16,
+        "mean_histogram": [
+          0.06595,
+          0.04568,
+          0.07242,
+          0.06384,
+          0.06812,
+          0.05725,
+          0.06003,
+          0.09308,
+          0.05826,
+          0.07397,
+          0.06448,
+          0.06393,
+          0.03931,
+          0.06082,
+          0.05441,
+          0.05844
+        ]
+      }
+    },
+    {
+      "name": "No-Engram Ablation",
+      "elapsed_s": 11.05,
+      "params": {
+        "total_params": 215088,
+        "active_params": 86064,
+        "sparsity_ratio": 2.5,
+        "engram_params": 0,
+        "moe_params": 178176
+      },
+      "dispatch_bytes_per_token_bf16": 192,
+      "metrics": {
+        "val_ce_all": 2.774,
+        "val_ce_api": 2.7541,
+        "val_ce_kv": 2.7938,
+        "val_acc_all_pct": 11.33,
+        "val_acc_api_pct": 9.38,
+        "val_acc_kv_pct": 13.28
+      },
+      "routing": {
+        "max_to_mean_load": 1.79,
+        "load_cv": 0.322,
+        "active_experts_avg": 15.75,
+        "n_experts": 16,
+        "mean_histogram": [
+          0.06284,
+          0.04807,
+          0.0694,
+          0.06262,
+          0.06503,
+          0.05313,
+          0.09625,
+          0.06607,
+          0.06766,
+          0.08167,
+          0.05151,
+          0.05496,
+          0.05151,
+          0.06201,
+          0.05896,
+          0.04831
+        ]
+      }
+    },
+    {
+      "name": "No-Balance Routing",
+      "elapsed_s": 11.66,
+      "params": {
+        "total_params": 281200,
+        "active_params": 95472,
+        "sparsity_ratio": 2.95,
+        "engram_params": 66112,
+        "moe_params": 178176
+      },
+      "dispatch_bytes_per_token_bf16": 192,
+      "metrics": {
+        "val_ce_all": 1.805,
+        "val_ce_api": 0.7472,
+        "val_ce_kv": 2.8627,
+        "val_acc_all_pct": 43.55,
+        "val_acc_api_pct": 81.64,
+        "val_acc_kv_pct": 5.47
+      },
+      "routing": {
+        "max_to_mean_load": 4.0781,
+        "load_cv": 1.2339,
+        "active_experts_avg": 15.5,
+        "n_experts": 16,
+        "mean_histogram": [
+          0.15714,
+          0.15057,
+          0.0452,
+          0.05002,
+          0.06137,
+          0.02914,
+          0.00894,
+          0.00586,
+          0.0358,
+          0.02719,
+          0.08835,
+          0.07516,
+          0.0527,
+          0.03152,
+          0.11737,
+          0.06366
+        ]
+      }
+    },
+    {
+      "name": "Aux-Loss Routing",
+      "elapsed_s": 11.61,
+      "params": {
+        "total_params": 281200,
+        "active_params": 95472,
+        "sparsity_ratio": 2.95,
+        "engram_params": 66112,
+        "moe_params": 178176
+      },
+      "dispatch_bytes_per_token_bf16": 192,
+      "metrics": {
+        "val_ce_all": 2.04,
+        "val_ce_api": 1.2378,
+        "val_ce_kv": 2.8423,
+        "val_acc_all_pct": 34.77,
+        "val_acc_api_pct": 62.11,
+        "val_acc_kv_pct": 7.42
+      },
+      "routing": {
+        "max_to_mean_load": 1.6553,
+        "load_cv": 0.3014,
+        "active_experts_avg": 16.0,
+        "n_experts": 16,
+        "mean_histogram": [
+          0.05914,
+          0.06937,
+          0.06729,
+          0.06635,
+          0.07675,
+          0.05386,
+          0.06128,
+          0.0459,
+          0.0715,
+          0.06677,
+          0.08047,
+          0.05075,
+          0.05753,
+          0.05417,
+          0.05872,
+          0.06015
+        ]
+      }
+    },
+    {
+      "name": "Full-Width MoE",
+      "elapsed_s": 13.25,
+      "params": {
+        "total_params": 419440,
+        "active_params": 104688,
+        "sparsity_ratio": 4.01,
+        "engram_params": 66112,
+        "moe_params": 316416
+      },
+      "dispatch_bytes_per_token_bf16": 384,
+      "metrics": {
+        "val_ce_all": 2.1077,
+        "val_ce_api": 1.4915,
+        "val_ce_kv": 2.7238,
+        "val_acc_all_pct": 30.47,
+        "val_acc_api_pct": 49.22,
+        "val_acc_kv_pct": 11.72
+      },
+      "routing": {
+        "max_to_mean_load": 1.6851,
+        "load_cv": 0.2809,
+        "active_experts_avg": 16.0,
+        "n_experts": 16,
+        "mean_histogram": [
+          0.04715,
+          0.06378,
+          0.06183,
+          0.04938,
+          0.05801,
+          0.0647,
+          0.05984,
+          0.07507,
+          0.05139,
+          0.06686,
+          0.07468,
+          0.09103,
+          0.0607,
+          0.07816,
+          0.04443,
+          0.05298
+        ]
+      }
+    }
+  ]
+}
